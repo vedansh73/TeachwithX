@@ -1,0 +1,2178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VEDA HUB — Home, Videos, Shorts, Courses &amp; Q&amp;A</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --surface-2: #f1f5f9;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --discord: #5865f2;
+      --yt: #dc2626;
+      --radius: 16px;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 14px 32px rgba(15, 23, 42, 0.1);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* CONTINUOUS FLOATING BACKGROUND */
+    .floating-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .float-shape {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(55px);
+      opacity: 0.55;
+      will-change: transform;
+    }
+
+    .shape-1 {
+      width: 320px; height: 320px;
+      background: rgba(37, 99, 235, 0.14);
+      top: 6%; left: -60px;
+      animation: floatOne 14s ease-in-out infinite alternate;
+    }
+
+    .shape-2 {
+      width: 280px; height: 280px;
+      background: rgba(6, 182, 212, 0.15);
+      top: 38%; right: -70px;
+      animation: floatTwo 17s ease-in-out infinite alternate;
+    }
+
+    .shape-3 {
+      width: 240px; height: 240px;
+      background: rgba(99, 102, 241, 0.13);
+      bottom: 8%; left: 18%;
+      animation: floatThree 15s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatOne {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(45px, -35px, 0) scale(1.08); }
+      100% { transform: translate3d(20px, 35px, 0) scale(0.96); }
+    }
+
+    @keyframes floatTwo {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(-50px, -25px, 0) scale(1.06); }
+      100% { transform: translate3d(-20px, 40px, 0) scale(0.97); }
+    }
+
+    @keyframes floatThree {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(38px, 28px, 0) scale(1.09); }
+      100% { transform: translate3d(-30px, -24px, 0) scale(0.95); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(8px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.25); }
+      50% { box-shadow: 0 0 0 8px rgba(37, 99, 235, 0); }
+    }
+
+    header, .page-view, footer, .modal { position: relative; }
+
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* HEADER */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 68px;
+      flex-wrap: wrap;
+      padding: 8px 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.25rem;
+      font-weight: 800;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .brand span.accent { color: var(--primary); }
+
+    .badge {
+      font-size: 0.72rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      font-weight: 700;
+    }
+
+    .badge.admin {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: #bfdbfe;
+    }
+
+    .page-tabs {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--surface);
+      padding: 5px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      padding: 7px 12px;
+      border-radius: 9px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.2s var(--ease);
+    }
+
+    .tab-btn:hover { color: var(--text); background: #fff; }
+    .tab-btn.active { background: var(--primary); color: #fff; }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease), background 0.2s var(--ease);
+    }
+
+    .btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: var(--shadow-sm); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+    .btn-outline { background: #fff; color: var(--text); border-color: var(--border); }
+    .btn-outline:hover:not(:disabled) { background: var(--surface); }
+    .btn-discord { background: var(--discord); color: #fff; }
+    .btn-yt { background: var(--yt); color: #fff; }
+
+    .btn-liked {
+      background: #eff6ff;
+      color: var(--primary);
+      border-color: #93c5fd;
+    }
+
+    .btn-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: #fecaca;
+      padding: 5px 10px;
+      font-size: 0.78rem;
+    }
+    .btn-danger:hover { background: var(--danger); color: #fff; }
+
+    .btn-warn {
+      background: #fffbeb;
+      color: #b45309;
+      border-color: #fde68a;
+      padding: 5px 10px;
+      font-size: 0.78rem;
+    }
+    .btn-warn:hover { background: #f59e0b; color: #fff; }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      font-size: 0.92rem;
+      color: var(--text);
+      background: #fff;
+      outline: none;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.13);
+    }
+
+    .page-view { display: none; padding: 28px 0 60px; z-index: 1; }
+    .page-view.active { display: block; animation: fadeUp 0.42s var(--ease) both; }
+
+    /* HOME PAGE */
+    .hero-card {
+      background: linear-gradient(135deg, rgba(239, 246, 255, 0.95), rgba(255, 255, 255, 0.96));
+      border: 1px solid #bfdbfe;
+      border-radius: 20px;
+      padding: 32px 26px;
+      box-shadow: var(--shadow-md);
+      animation: fadeUp 0.45s var(--ease) both;
+      margin-bottom: 24px;
+    }
+
+    .hero-pill {
+      display: inline-block;
+      background: #fff;
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      animation: pulseGlow 2.6s infinite;
+    }
+
+    .hero-title {
+      font-size: clamp(1.7rem, 3.6vw, 2.5rem);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    .hero-sub {
+      color: var(--muted);
+      max-width: 720px;
+      font-size: 0.98rem;
+      margin-bottom: 20px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+
+    .stat-card {
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+      animation: fadeUp 0.5s var(--ease) both;
+    }
+
+    .stat-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+    .stat-num { font-size: 1.85rem; font-weight: 800; color: var(--primary); }
+    .stat-label { color: var(--muted); font-size: 0.88rem; font-weight: 600; }
+
+    .home-section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* ADMIN PANEL */
+    .admin-panel {
+      display: none;
+      background: rgba(248, 250, 252, 0.96);
+      border: 1px solid #bfdbfe;
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+
+    .admin-panel.open { display: block; animation: popIn 0.28s var(--ease) both; }
+
+    .admin-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 20px;
+      margin-top: 12px;
+    }
+
+    .admin-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .admin-card h4 { font-size: 0.98rem; margin-bottom: 10px; }
+    .form-stack { display: grid; gap: 10px; }
+
+    .muted-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 210px;
+      overflow-y: auto;
+    }
+
+    .muted-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 10px;
+      font-size: 0.86rem;
+    }
+
+    /* TOOLBAR & MEDIA GRIDS */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .toolbar h2 { font-size: 1.5rem; letter-spacing: -0.02em; }
+    .search-box { max-width: 310px; }
+
+    .videos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 22px;
+    }
+
+    .shorts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 22px;
+    }
+
+    .video-card {
+      background: rgba(255, 255, 255, 0.97);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      animation: fadeUp 0.45s var(--ease) both;
+      transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+    }
+
+    .video-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+
+    .player-box {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%;
+      background: #0f172a;
+    }
+
+    .short-card .player-box {
+      padding-top: 145%;
+    }
+
+    .player-box iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .video-body { padding: 15px; display: flex; flex-direction: column; gap: 10px; }
+    .video-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .video-title { font-size: 1.04rem; font-weight: 700; }
+    .video-desc { color: var(--muted); font-size: 0.88rem; white-space: pre-wrap; }
+
+    .action-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    /* COMMENTS */
+    .comments-box {
+      display: none;
+      margin-top: 4px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .comments-box.open { display: block; animation: popIn 0.24s var(--ease) both; }
+
+    .profile-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .comment-form { display: flex; gap: 8px; margin-bottom: 10px; }
+
+    .comments-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 240px;
+      overflow-y: auto;
+    }
+
+    .comment-item {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+
+    .avatar-img {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1px solid #cbd5e1;
+    }
+
+    .avatar-fallback {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+      background: #dbeafe;
+      color: var(--primary);
+    }
+
+    .comment-main { flex: 1; min-width: 0; }
+    .comment-meta { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .comment-author { font-size: 0.84rem; font-weight: 700; }
+    .comment-time { font-size: 0.72rem; color: var(--muted); }
+    .comment-text { font-size: 0.87rem; color: #1e293b; margin-top: 2px; word-break: break-word; }
+
+    /* TEXT COURSES + TELL ANSWER Q&A + QUESTION COMMENTS */
+    .course-layout {
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .course-sidebar {
+      position: sticky;
+      top: 86px;
+      background: rgba(248, 250, 252, 0.96);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .course-nav-btn {
+      width: 100%;
+      text-align: left;
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 12px 14px;
+      border-radius: 11px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .course-nav-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .course-reader {
+      background: rgba(255, 255, 255, 0.97);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .reader-top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .lesson-block {
+      margin-bottom: 18px;
+      padding: 16px 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .lesson-block h3 { font-size: 1.1rem; margin-bottom: 6px; }
+    .lesson-block p { color: #334155; font-size: 0.94rem; margin-bottom: 8px; }
+
+    pre.code-box {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.84rem;
+      overflow-x: auto;
+      margin-top: 6px;
+    }
+
+    .qa-box {
+      display: none;
+      margin-top: 22px;
+      padding: 20px;
+      background: var(--surface);
+      border: 1px solid #bfdbfe;
+      border-radius: 14px;
+    }
+
+    .qa-box.open { display: block; animation: popIn 0.25s var(--ease) both; }
+
+    .qa-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 14px;
+    }
+
+    .qa-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .qa-q-title { font-weight: 700; font-size: 0.98rem; margin-bottom: 4px; }
+    .qa-q-meta { font-size: 0.76rem; color: var(--muted); margin-bottom: 10px; }
+
+    .ans-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin: 8px 0 10px;
+      padding-left: 10px;
+      border-left: 3px solid #93c5fd;
+    }
+
+    .ans-item {
+      background: var(--surface);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.88rem;
+    }
+
+    .ans-form { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+
+    .qa-comments-wrap {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .qa-comments-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .qa-comments-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 8px;
+      max-height: 160px;
+      overflow-y: auto;
+    }
+
+    .qa-comment-item {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 9px;
+      font-size: 0.84rem;
+    }
+
+    /* COMMUNITY */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .info-card {
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* MODALS */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 16px;
+    }
+
+    .modal.open { display: flex; }
+
+    .modal-card {
+      width: 100%;
+      max-width: 540px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+
+    .chat-feed {
+      height: 300px;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .chat-msg {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px;
+    }
+
+    .chat-msg.mine { border-color: #93c5fd; background: #eff6ff; }
+
+    .mute-banner {
+      display: none;
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid #fecaca;
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .mute-banner.show { display: block; }
+
+    .empty-box {
+      text-align: center;
+      padding: 36px 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      color: var(--muted);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      background: rgba(248, 250, 252, 0.94);
+      padding: 24px 0;
+      z-index: 1;
+    }
+
+    .footer-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 900px) {
+      .course-layout, .admin-grid, .info-grid, .stats-grid { grid-template-columns: 1fr; }
+      .course-sidebar { position: static; }
+    }
+
+    @media (max-width: 600px) {
+      .profile-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="floating-bg" aria-hidden="true">
+    <div class="float-shape shape-1"></div>
+    <div class="float-shape shape-2"></div>
+    <div class="float-shape shape-3"></div>
+  </div>
+
+  <header>
+    <div class="container nav-wrap">
+      <div class="brand" id="logoBtn" title="5 clicks or Ctrl+Shift+L for Admin">
+        <span>VEDA <span class="accent">HUB</span></span>
+        <span class="badge" id="roleBadge">Viewer</span>
+      </div>
+
+      <div class="page-tabs" role="tablist">
+        <button type="button" class="tab-btn active" data-page="home">Home</button>
+        <button type="button" class="tab-btn" data-page="videos">Videos</button>
+        <button type="button" class="tab-btn" data-page="shorts">Short Videos</button>
+        <button type="button" class="tab-btn" data-page="courses">Text Courses</button>
+        <button type="button" class="tab-btn" data-page="community">Community</button>
+      </div>
+
+      <div class="nav-actions">
+        <button type="button" class="btn btn-primary" id="openChatBtn">Personal Message</button>
+        <a href="https://discord.gg/Qrr8HNWqN" target="_blank" rel="noopener noreferrer" class="btn btn-discord">Discord</a>
+        <a href="https://www.youtube.com/@vedanshsrivastava182" target="_blank" rel="noopener noreferrer" class="btn btn-yt">YouTube</a>
+        <button type="button" class="btn btn-outline" id="adminLogoutBtn" style="display:none;">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container" style="padding-top:18px; position:relative; z-index:2;">
+    <!-- ADMIN PANEL -->
+    <div class="admin-panel" id="adminPanel">
+      <h3>Admin Control Panel</h3>
+      <div class="admin-grid">
+        <div class="admin-card">
+          <h4>Upload / Publish Video or Short Video</h4>
+          <form id="addMediaForm" class="form-stack">
+            <select id="mediaType">
+              <option value="video">Video (16:9)</option>
+              <option value="short">Short Video (9:16)</option>
+            </select>
+            <input type="text" id="vidTitle" placeholder="Title *" required />
+            <input type="text" id="vidUrlOrId" placeholder="YouTube Link / Shorts Link or 11-char ID *" required />
+            <textarea id="vidDesc" rows="2" placeholder="Description (optional)"></textarea>
+            <button type="submit" class="btn btn-primary">Publish</button>
+          </form>
+        </div>
+
+        <div class="admin-card">
+          <h4>Muted Users</h4>
+          <div class="muted-list" id="mutedUsersList">
+            <div style="color:var(--muted); font-size:0.85rem;">No muted users right now.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 0: HOME (DEFAULT FIRST PAGE) -->
+  <section id="page-home" class="page-view active">
+    <div class="container">
+      <div class="hero-card">
+        <span class="hero-pill">Welcome to VEDA HUB</span>
+        <h1 class="hero-title">Learn, Watch Videos &amp; Shorts, and Ask Anything</h1>
+        <p class="hero-sub">
+          Explore full videos, vertical short videos, structured text courses with interactive Q&amp;A and comments, plus direct community messaging. Unique usernames ensure every member has their own identity.
+        </p>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-primary" data-page="videos">Watch Videos</button>
+          <button type="button" class="btn btn-outline" data-page="shorts">Short Videos</button>
+          <button type="button" class="btn btn-outline" data-page="courses">Text Courses</button>
+          <button type="button" class="btn btn-outline" id="homeChatBtn">Personal Message</button>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card" style="animation-delay:0.05s;">
+          <div class="stat-num" id="homeVideoCount">0</div>
+          <div class="stat-label">Published Videos</div>
+        </div>
+        <div class="stat-card" style="animation-delay:0.12s;">
+          <div class="stat-num" id="homeShortCount">0</div>
+          <div class="stat-label">Short Videos</div>
+        </div>
+        <div class="stat-card" style="animation-delay:0.18s;">
+          <div class="stat-num" id="homeCourseCount">5</div>
+          <div class="stat-label">Text Courses + Q&amp;A</div>
+        </div>
+      </div>
+
+      <div class="home-section-head">
+        <h2>Latest Featured</h2>
+        <button type="button" class="btn btn-outline" data-page="videos">View All Videos</button>
+      </div>
+      <div class="videos-grid" id="homeFeaturedGrid"></div>
+      <div class="empty-box" id="homeEmptyFeatured" style="display:none;">No featured videos yet.</div>
+    </div>
+  </section>
+
+  <!-- PAGE 1: VIDEOS -->
+  <section id="page-videos" class="page-view">
+    <div class="container">
+      <div class="toolbar">
+        <h2>Videos</h2>
+        <input type="search" id="searchVideosInput" class="search-box" placeholder="Search videos..." />
+      </div>
+      <div class="videos-grid" id="videosGrid"></div>
+      <div class="empty-box" id="emptyVideos" style="display:none;">No videos published yet.</div>
+    </div>
+  </section>
+
+  <!-- PAGE 2: SHORT VIDEOS -->
+  <section id="page-shorts" class="page-view">
+    <div class="container">
+      <div class="toolbar">
+        <h2>Short Videos</h2>
+        <input type="search" id="searchShortsInput" class="search-box" placeholder="Search short videos..." />
+      </div>
+      <div class="shorts-grid" id="shortsGrid"></div>
+      <div class="empty-box" id="emptyShorts" style="display:none;">No short videos published yet.</div>
+    </div>
+  </section>
+
+  <!-- PAGE 3: TEXT COURSES + TELL ANSWER Q&A + COMMENTS -->
+  <section id="page-courses" class="page-view">
+    <div class="container course-layout">
+      <aside class="course-sidebar" id="courseSidebar"></aside>
+      <article class="course-reader" id="courseReader"></article>
+    </div>
+  </section>
+
+  <!-- PAGE 4: COMMUNITY -->
+  <section id="page-community" class="page-view">
+    <div class="container">
+      <div class="info-grid">
+        <div class="info-card">
+          <h3 style="margin-bottom:8px;">Personal Message</h3>
+          <p style="color:var(--muted); font-size:0.92rem; margin-bottom:14px;">Claim your unique name and optional logo/DP URL to message directly.</p>
+          <button type="button" class="btn btn-primary" id="commChatBtn">Open Personal Message</button>
+        </div>
+        <div class="info-card">
+          <h3 style="margin-bottom:8px;">Discord</h3>
+          <p style="color:var(--muted); font-size:0.92rem; margin-bottom:14px;">Join community discussions and share projects.</p>
+          <a href="https://discord.gg/Qrr8HNWqN" target="_blank" rel="noopener noreferrer" class="btn btn-discord">Join Discord</a>
+        </div>
+        <div class="info-card">
+          <h3 style="margin-bottom:8px;">YouTube</h3>
+          <p style="color:var(--muted); font-size:0.92rem; margin-bottom:14px;">Watch tutorials and video updates on YouTube.</p>
+          <a href="https://www.youtube.com/@vedanshsrivastava182" target="_blank" rel="noopener noreferrer" class="btn btn-yt">Visit YouTube</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-wrap">
+      <span>© <span id="year"></span> VEDA HUB</span>
+      <div class="nav-actions">
+        <button type="button" class="btn btn-outline" data-page="home">Home</button>
+        <button type="button" class="btn btn-outline" data-page="videos">Videos</button>
+        <button type="button" class="btn btn-outline" data-page="shorts">Short Videos</button>
+        <button type="button" class="btn btn-outline" data-page="courses">Text Courses</button>
+        <a href="https://discord.gg/Qrr8HNWqN" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Discord</a>
+        <a href="https://www.youtube.com/@vedanshsrivastava182" target="_blank" rel="noopener noreferrer" class="btn btn-outline">YouTube</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- PERSONAL MESSAGE MODAL -->
+  <div class="modal" id="chatModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Personal Message</h3>
+        <button type="button" class="btn btn-outline" id="closeChatBtn">Close</button>
+      </div>
+
+      <div class="profile-row">
+        <input type="text" id="chatNameInput" placeholder="Unique Name *" maxlength="30" />
+        <input type="url" id="chatLogoInput" placeholder="Logo / DP URL (optional)" />
+      </div>
+
+      <div class="chat-feed" id="chatFeed">
+        <div style="color:var(--muted); font-size:0.88rem;">Loading messages...</div>
+      </div>
+
+      <div class="mute-banner" id="muteBanner">
+        You are currently muted and cannot send messages.
+      </div>
+
+      <form id="chatForm" style="display:flex; gap:8px;">
+        <input type="text" id="chatMsgInput" placeholder="Write your message..." maxlength="600" required />
+        <button type="submit" class="btn btn-primary" id="chatSendBtn">Send</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ADMIN LOGIN MODAL -->
+  <div class="modal" id="loginModal">
+    <div class="modal-card" style="max-width: 400px;">
+      <div class="modal-head">
+        <h3>Admin Sign In</h3>
+        <button type="button" class="btn btn-outline" id="closeLoginBtn">Cancel</button>
+      </div>
+      <form id="loginForm" class="form-stack">
+        <input type="email" id="adminEmail" placeholder="Admin Email" required />
+        <input type="password" id="adminPassword" placeholder="Password" required />
+        <button type="submit" class="btn btn-primary">Login</button>
+      </form>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-analytics.js";
+    import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+    import {
+      getFirestore, collection, doc, getDoc, addDoc, setDoc, updateDoc, deleteDoc,
+      onSnapshot, query, orderBy, serverTimestamp, increment
+    } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+    const ADMIN_UID = "dWCG8hK7BUTD1hcvk3NVqSg7pJA2";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDbssJ37MopwWHijjihNYvyQyKcGd9nEW4",
+      authDomain: "website-3370c.firebaseapp.com",
+      projectId: "website-3370c",
+      storageBucket: "website-3370c.firebasestorage.app",
+      messagingSenderId: "130772213121",
+      appId: "1:130772213121:web:2c3bd8fd9be8dd684a1c80",
+      measurementId: "G-RN1GLP7RC0"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    getAnalytics(app);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // PAGE NAVIGATION
+    const pageViews = document.querySelectorAll(".page-view");
+    const tabButtons = document.querySelectorAll(".tab-btn");
+
+    function switchPage(pageName) {
+      pageViews.forEach((v) => v.classList.remove("active"));
+      const target = document.getElementById("page-" + pageName);
+      if (target) target.classList.add("active");
+      tabButtons.forEach((b) => b.classList.toggle("active", b.dataset.page === pageName));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    tabButtons.forEach((btn) => btn.addEventListener("click", () => switchPage(btn.dataset.page)));
+    document.querySelectorAll("[data-page]").forEach((el) => {
+      if (!el.classList.contains("tab-btn")) {
+        el.addEventListener("click", () => switchPage(el.dataset.page));
+      }
+    });
+
+    // TEXT COURSES DATA
+    const COURSES = [
+      {
+        id: "coding",
+        title: "Coding & Web Logic",
+        summary: "Core programming structure, state management, clean functions, and safe DOM rendering.",
+        lessons: [
+          {
+            heading: "1. Clean Functions & Edge Cases",
+            text: "Break logic into small functions and handle empty or unexpected inputs safely.",
+            code: `function cleanText(val) {\n  return typeof val === "string" ? val.trim() : "";\n}`
+          },
+          {
+            heading: "2. Async/Await & Error Handling",
+            text: "Use try/catch around asynchronous calls so network issues never crash your UI.",
+            code: `async function loadData(fn) {\n  try { return await fn(); } catch (e) { return null; }\n}`
+          }
+        ]
+      },
+      {
+        id: "arduino",
+        title: "Arduino Hardware",
+        summary: "Digital/analog pins, 5-pin joysticks, buzzers, serial communication, and non-blocking timing.",
+        lessons: [
+          {
+            heading: "1. Digital & Analog Pins",
+            text: "Use pinMode for digital I/O and analogRead (0–1023) for sensors and joysticks.",
+            code: `void setup() {\n  Serial.begin(9600);\n  pinMode(13, OUTPUT);\n}\nvoid loop() {\n  Serial.println(analogRead(A0));\n  delay(100);\n}`
+          }
+        ]
+      },
+      {
+        id: "raspberry-pi",
+        title: "Raspberry Pi & Linux",
+        summary: "Headless setup, SSH access, Linux commands, file permissions, and GPIO basics.",
+        lessons: [
+          {
+            heading: "1. Shell & System Checks",
+            text: "Inspect system health, permissions, and running processes directly from the terminal.",
+            code: `ls -la\nuptime && df -h`
+          }
+        ]
+      },
+      {
+        id: "python",
+        title: "Python Programming",
+        summary: "Lists, dictionaries, file & JSON handling, virtual environments, and automation scripts.",
+        lessons: [
+          {
+            heading: "1. Dictionaries & JSON",
+            text: "Use dictionaries for fast lookups and json module for structured data storage.",
+            code: `import json\ndata = {"track": "python", "active": True}\nprint(json.dumps(data, indent=2))`
+          }
+        ]
+      },
+      {
+        id: "ethical-hacking",
+        title: "Ethical Hacking & Security",
+        summary: "Authorized scope, networking basics, file forensics inspection, and defensive hardening.",
+        lessons: [
+          {
+            heading: "1. Authorized Scope & Diagnostics",
+            text: "Always work within authorized targets/labs and verify network/file details methodically.",
+            code: `ip a\nping -c 2 127.0.0.1`
+          }
+        ]
+      }
+    ];
+
+    const courseSidebar = document.getElementById("courseSidebar");
+    const courseReader = document.getElementById("courseReader");
+    let activeCourseId = COURSES[0].id;
+    let qaOpen = false;
+    let qaUnsub = null;
+    const ansUnsubs = new Map();
+    const qaCommentUnsubs = new Map();
+
+    function escapeHtml(str) {
+      return String(str)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+
+    function renderCourseSidebar() {
+      courseSidebar.innerHTML = "";
+      COURSES.forEach((c) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "course-nav-btn" + (c.id === activeCourseId ? " active" : "");
+        btn.textContent = c.title;
+        btn.addEventListener("click", () => {
+          activeCourseId = c.id;
+          renderCourseSidebar();
+          renderCourseReader();
+        });
+        courseSidebar.appendChild(btn);
+      });
+    }
+
+    function clearQaListeners() {
+      if (qaUnsub) { qaUnsub(); qaUnsub = null; }
+      ansUnsubs.forEach((u) => u());
+      ansUnsubs.clear();
+      qaCommentUnsubs.forEach((u) => u());
+      qaCommentUnsubs.clear();
+    }
+
+    function subscribeAnswers(questionId, containerEl) {
+      const q = query(collection(db, "course_questions", questionId, "answers"), orderBy("createdAt", "asc"));
+      const unsub = onSnapshot(
+        q,
+        (snap) => {
+          containerEl.innerHTML = "";
+          if (snap.empty) {
+            containerEl.innerHTML = `<div style="color:var(--muted); font-size:0.84rem;">No answers yet. Be the first to answer!</div>`;
+            return;
+          }
+          snap.forEach((docSnap) => {
+            const a = docSnap.data();
+            const div = document.createElement("div");
+            div.className = "ans-item";
+            div.innerHTML = `<strong>${escapeHtml(a.authorName || "Member")}:</strong> ${escapeHtml(a.text || "")}`;
+            containerEl.appendChild(div);
+          });
+        },
+        (err) => {
+          containerEl.innerHTML = `<div style="color:#dc2626; font-size:0.84rem;">Answers error: ${escapeHtml(err.message)}</div>`;
+        }
+      );
+      ansUnsubs.set(questionId, unsub);
+    }
+
+    function subscribeQuestionComments(questionId, listEl) {
+      const q = query(collection(db, "course_questions", questionId, "comments"), orderBy("createdAt", "asc"));
+      const unsub = onSnapshot(
+        q,
+        (snap) => {
+          listEl.innerHTML = "";
+          if (snap.empty) {
+            listEl.innerHTML = `<div style="color:var(--muted); font-size:0.8rem;">No comments on this thread yet.</div>`;
+            return;
+          }
+          snap.forEach((docSnap) => {
+            const c = docSnap.data();
+            const div = document.createElement("div");
+            div.className = "qa-comment-item";
+            div.innerHTML = `<strong>${escapeHtml(c.authorName || "Member")}:</strong> ${escapeHtml(c.text || "")}`;
+            listEl.appendChild(div);
+          });
+        },
+        (err) => {
+          listEl.innerHTML = `<div style="color:#dc2626; font-size:0.8rem;">Comment error: ${escapeHtml(err.message)}</div>`;
+        }
+      );
+      qaCommentUnsubs.set(questionId, unsub);
+    }
+
+    function subscribeCourseQuestions(courseId, listEl) {
+      clearQaListeners();
+      const q = query(collection(db, "course_questions"), orderBy("createdAt", "desc"));
+      qaUnsub = onSnapshot(
+        q,
+        (snap) => {
+          listEl.innerHTML = "";
+          const items = [];
+          snap.forEach((d) => {
+            const data = d.data();
+            if (data.courseId === courseId) items.push({ id: d.id, ...data });
+          });
+
+          if (!items.length) {
+            listEl.innerHTML = `<div style="color:var(--muted); font-size:0.88rem;">No questions asked for this course yet.</div>`;
+            return;
+          }
+
+          const prof = getProfile();
+
+          items.forEach((item) => {
+            const card = document.createElement("div");
+            card.className = "qa-card";
+
+            const qTitle = document.createElement("div");
+            qTitle.className = "qa-q-title";
+            qTitle.textContent = item.question || "";
+
+            const qMeta = document.createElement("div");
+            qMeta.className = "qa-q-meta";
+            qMeta.textContent = `Asked by ${item.authorName || "Member"} • ${formatTime(item.createdAt)}`;
+
+            const ansList = document.createElement("div");
+            ansList.className = "ans-list";
+
+            const ansForm = document.createElement("form");
+            ansForm.className = "ans-form";
+
+            const ansAuthor = document.createElement("input");
+            ansAuthor.type = "text";
+            ansAuthor.className = "viewer-name-input";
+            ansAuthor.placeholder = "Unique Name *";
+            ansAuthor.style.maxWidth = "165px";
+            ansAuthor.value = prof.name;
+
+            const ansInput = document.createElement("input");
+            ansInput.type = "text";
+            ansInput.placeholder = "Write an answer...";
+            ansInput.required = true;
+
+            const ansBtn = document.createElement("button");
+            ansBtn.type = "submit";
+            ansBtn.className = "btn btn-primary";
+            ansBtn.textContent = "Answer";
+
+            ansForm.appendChild(ansAuthor);
+            ansForm.appendChild(ansInput);
+            ansForm.appendChild(ansBtn);
+
+            ansForm.addEventListener("submit", async (e) => {
+              e.preventDefault();
+              const text = ansInput.value.trim();
+              if (!text) return;
+              ansBtn.disabled = true;
+              const ok = await claimUniqueName(ansAuthor.value, prof.dp);
+              if (!ok) { ansBtn.disabled = false; return; }
+              const lockedName = getProfile().name;
+              try {
+                await addDoc(collection(db, "course_questions", item.id, "answers"), {
+                  authorName: lockedName,
+                  text,
+                  createdAt: serverTimestamp()
+                });
+                ansInput.value = "";
+              } catch (err) {
+                alert("Failed to post answer: " + err.message);
+              } finally {
+                ansBtn.disabled = false;
+              }
+            });
+
+            // COMMENTS ON QUESTION/ANSWER THREAD
+            const cWrap = document.createElement("div");
+            cWrap.className = "qa-comments-wrap";
+
+            const cTitle = document.createElement("div");
+            cTitle.className = "qa-comments-title";
+            cTitle.textContent = "Comments";
+
+            const cList = document.createElement("div");
+            cList.className = "qa-comments-list";
+
+            const cForm = document.createElement("form");
+            cForm.className = "ans-form";
+
+            const cAuthor = document.createElement("input");
+            cAuthor.type = "text";
+            cAuthor.className = "viewer-name-input";
+            cAuthor.placeholder = "Unique Name *";
+            cAuthor.style.maxWidth = "165px";
+            cAuthor.value = prof.name;
+
+            const cInput = document.createElement("input");
+            cInput.type = "text";
+            cInput.placeholder = "Add a comment...";
+            cInput.required = true;
+
+            const cBtn = document.createElement("button");
+            cBtn.type = "submit";
+            cBtn.className = "btn btn-outline";
+            cBtn.textContent = "Comment";
+
+            cForm.appendChild(cAuthor);
+            cForm.appendChild(cInput);
+            cForm.appendChild(cBtn);
+
+            cForm.addEventListener("submit", async (e) => {
+              e.preventDefault();
+              const text = cInput.value.trim();
+              if (!text) return;
+              cBtn.disabled = true;
+              const ok = await claimUniqueName(cAuthor.value, prof.dp);
+              if (!ok) { cBtn.disabled = false; return; }
+              const lockedName = getProfile().name;
+              try {
+                await addDoc(collection(db, "course_questions", item.id, "comments"), {
+                  authorName: lockedName,
+                  text,
+                  createdAt: serverTimestamp()
+                });
+                cInput.value = "";
+              } catch (err) {
+                alert("Failed to post comment: " + err.message);
+              } finally {
+                cBtn.disabled = false;
+              }
+            });
+
+            cWrap.appendChild(cTitle);
+            cWrap.appendChild(cList);
+            cWrap.appendChild(cForm);
+
+            card.appendChild(qTitle);
+            card.appendChild(qMeta);
+            card.appendChild(ansList);
+            card.appendChild(ansForm);
+            card.appendChild(cWrap);
+
+            if (isAdmin) {
+              const delQ = document.createElement("button");
+              delQ.type = "button";
+              delQ.className = "btn btn-danger";
+              delQ.style.marginTop = "10px";
+              delQ.textContent = "Delete Question";
+              delQ.addEventListener("click", async () => {
+                try { await deleteDoc(doc(db, "course_questions", item.id)); }
+                catch (err) { alert("Delete error: " + err.message); }
+              });
+              card.appendChild(delQ);
+            }
+
+            listEl.appendChild(card);
+            subscribeAnswers(item.id, ansList);
+            subscribeQuestionComments(item.id, cList);
+          });
+        },
+        (err) => {
+          listEl.innerHTML = `<div style="color:#dc2626; font-size:0.88rem;">Q&amp;A error: ${escapeHtml(err.message)}</div>`;
+        }
+      );
+    }
+
+    function renderCourseReader() {
+      const course = COURSES.find((c) => c.id === activeCourseId) || COURSES[0];
+      const prof = getProfile();
+
+      const lessonsHtml = course.lessons.map((l) => `
+        <div class="lesson-block">
+          <h3>${escapeHtml(l.heading)}</h3>
+          <p>${escapeHtml(l.text)}</p>
+          ${l.code ? `<pre class="code-box"><code>${escapeHtml(l.code)}</code></pre>` : ""}
+        </div>
+      `).join("");
+
+      courseReader.innerHTML = `
+        <div class="reader-top-bar">
+          <div>
+            <h2 style="font-size:1.6rem;">${escapeHtml(course.title)}</h2>
+            <p style="color:var(--muted); font-size:0.95rem;">${escapeHtml(course.summary)}</p>
+          </div>
+          <button type="button" class="btn btn-primary" id="tellAnswerBtn">Tell Answer</button>
+        </div>
+        ${lessonsHtml}
+        <div class="qa-box ${qaOpen ? "open" : ""}" id="courseQaBox">
+          <h3>Ask a Question, Give Answers &amp; Comment</h3>
+          <form id="askQuestionForm" class="form-stack" style="margin-top:10px;">
+            <input type="text" id="qAuthorInput" class="viewer-name-input" placeholder="Unique Name *" value="${escapeHtml(prof.name)}" required />
+            <input type="text" id="qTextInput" placeholder="Ask your question about ${escapeHtml(course.title)}..." required />
+            <button type="submit" class="btn btn-primary">Post Question</button>
+          </form>
+          <div class="qa-list" id="courseQaList"></div>
+        </div>
+      `;
+
+      document.getElementById("tellAnswerBtn").addEventListener("click", () => {
+        qaOpen = !qaOpen;
+        document.getElementById("courseQaBox").classList.toggle("open", qaOpen);
+        if (qaOpen) {
+          subscribeCourseQuestions(course.id, document.getElementById("courseQaList"));
+        }
+      });
+
+      document.getElementById("askQuestionForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const question = document.getElementById("qTextInput").value.trim();
+        if (!question) return;
+        const ok = await claimUniqueName(document.getElementById("qAuthorInput").value, getProfile().dp);
+        if (!ok) return;
+        const lockedName = getProfile().name;
+        try {
+          await addDoc(collection(db, "course_questions"), {
+            courseId: course.id,
+            authorName: lockedName,
+            question,
+            createdAt: serverTimestamp()
+          });
+          document.getElementById("qTextInput").value = "";
+        } catch (err) {
+          alert("Failed to post question: " + err.message);
+        }
+      });
+
+      if (qaOpen) {
+        subscribeCourseQuestions(course.id, document.getElementById("courseQaList"));
+      }
+    }
+
+    renderCourseSidebar();
+    renderCourseReader();
+
+    // FIREBASE STATE & UNIQUE USERNAME SYSTEM
+    let isAdmin = false;
+    let allMedia = [];
+    let mutedMap = new Map();
+    const commentUnsubs = new Map();
+
+    const SENDER_ID_KEY = "vh_sender_uid_v1";
+    function getSenderId() {
+      let id = localStorage.getItem(SENDER_ID_KEY);
+      if (!id) {
+        id = "usr_" + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+        localStorage.setItem(SENDER_ID_KEY, id);
+      }
+      return id;
+    }
+    const MY_SENDER_ID = getSenderId();
+
+    const PROFILE_KEY = "vh_viewer_profile_v1";
+    function getProfile() {
+      try { return JSON.parse(localStorage.getItem(PROFILE_KEY)) || { name: "", dp: "" }; }
+      catch { return { name: "", dp: "" }; }
+    }
+
+    function syncNameInputs(cleanName, cleanDp) {
+      const chatName = document.getElementById("chatNameInput");
+      const chatLogo = document.getElementById("chatLogoInput");
+      if (chatName && chatName.value !== cleanName) chatName.value = cleanName;
+      if (chatLogo && chatLogo.value !== cleanDp) chatLogo.value = cleanDp;
+      document.querySelectorAll(".viewer-name-input").forEach((el) => { if (el.value !== cleanName) el.value = cleanName; });
+      document.querySelectorAll(".viewer-dp-input").forEach((el) => { if (el.value !== cleanDp) el.value = cleanDp; });
+    }
+
+    function saveProfileLocal(name, dp) {
+      const cleanName = (name || "").trim();
+      const cleanDp = (dp || "").trim();
+      localStorage.setItem(PROFILE_KEY, JSON.stringify({ name: cleanName, dp: cleanDp }));
+      syncNameInputs(cleanName, cleanDp);
+    }
+
+    async function claimUniqueName(rawName, rawDp = "") {
+      const cleanName = (rawName || "").trim();
+      const cleanDp = (rawDp || "").trim();
+      if (!cleanName) {
+        alert("Please enter your name first.");
+        return false;
+      }
+      const key = cleanName.toLowerCase();
+      try {
+        const ref = doc(db, "veda_usernames", key);
+        const snap = await getDoc(ref);
+        if (snap.exists()) {
+          const data = snap.data();
+          if (data.ownerId !== MY_SENDER_ID) {
+            alert(`Name "${cleanName}" is already taken by another user. Please choose a different name.`);
+            return false;
+          }
+        }
+        await setDoc(ref, {
+          name: cleanName,
+          ownerId: MY_SENDER_ID,
+          updatedAt: serverTimestamp()
+        }, { merge: true });
+        saveProfileLocal(cleanName, cleanDp);
+        return true;
+      } catch (err) {
+        alert("Could not verify unique name: " + err.message);
+        return false;
+      }
+    }
+
+    const LIKED_KEY = "vh_liked_ids_v1";
+    function getLikedSet() {
+      try { return new Set(JSON.parse(localStorage.getItem(LIKED_KEY)) || []); }
+      catch { return new Set(); }
+    }
+    function setLikedId(id, liked) {
+      const set = getLikedSet();
+      if (liked) set.add(id); else set.delete(id);
+      localStorage.setItem(LIKED_KEY, JSON.stringify([...set]));
+    }
+
+    function isSafeUrl(url) {
+      try {
+        const u = new URL(url);
+        return u.protocol === "https:" || u.protocol === "http:";
+      } catch { return false; }
+    }
+
+    function makeAvatar(name, logoUrl) {
+      const initial = ((name || "U").trim().charAt(0) || "U").toUpperCase();
+      if (logoUrl && isSafeUrl(logoUrl)) {
+        const img = document.createElement("img");
+        img.className = "avatar-img";
+        img.src = logoUrl;
+        img.alt = name || "User";
+        img.onerror = () => {
+          const fb = document.createElement("div");
+          fb.className = "avatar-fallback";
+          fb.textContent = initial;
+          img.replaceWith(fb);
+        };
+        return img;
+      }
+      const fb = document.createElement("div");
+      fb.className = "avatar-fallback";
+      fb.textContent = initial;
+      return fb;
+    }
+
+    function formatTime(ts) {
+      if (!ts || !ts.toDate) return "Just now";
+      return ts.toDate().toLocaleString([], { dateStyle: "short", timeStyle: "short" });
+    }
+
+    // ADMIN SIGN IN
+    let logoClicks = 0;
+    let clickTimer = null;
+    const loginModal = document.getElementById("loginModal");
+
+    function openLoginModal() {
+      if (!isAdmin) loginModal.classList.add("open");
+    }
+
+    document.getElementById("logoBtn").addEventListener("click", () => {
+      logoClicks++;
+      clearTimeout(clickTimer);
+      clickTimer = setTimeout(() => { logoClicks = 0; }, 1400);
+      if (logoClicks >= 5) {
+        logoClicks = 0;
+        openLoginModal();
+      }
+    });
+
+    window.addEventListener("keydown", (e) => {
+      if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === "l") {
+        e.preventDefault();
+        openLoginModal();
+      }
+    });
+
+    document.getElementById("closeLoginBtn").addEventListener("click", () => loginModal.classList.remove("open"));
+
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      try {
+        await signInWithEmailAndPassword(
+          auth,
+          document.getElementById("adminEmail").value.trim(),
+          document.getElementById("adminPassword").value
+        );
+        loginModal.classList.remove("open");
+        e.target.reset();
+      } catch (err) {
+        alert("Login failed: " + err.message);
+      }
+    });
+
+    document.getElementById("adminLogoutBtn").addEventListener("click", () => signOut(auth));
+
+    onAuthStateChanged(auth, (user) => {
+      isAdmin = Boolean(user && user.uid === ADMIN_UID);
+      const badge = document.getElementById("roleBadge");
+      const panel = document.getElementById("adminPanel");
+      const logoutBtn = document.getElementById("adminLogoutBtn");
+
+      if (isAdmin) {
+        badge.textContent = "Admin";
+        badge.classList.add("admin");
+        panel.classList.add("open");
+        logoutBtn.style.display = "inline-flex";
+      } else {
+        badge.textContent = "Viewer";
+        badge.classList.remove("admin");
+        panel.classList.remove("open");
+        logoutBtn.style.display = "none";
+      }
+      renderMediaLists();
+      renderMutedList();
+      if (qaOpen) renderCourseReader();
+    });
+
+    // PERSONAL MESSAGE MODAL & CHAT
+    const chatModal = document.getElementById("chatModal");
+    const chatNameInput = document.getElementById("chatNameInput");
+    const chatLogoInput = document.getElementById("chatLogoInput");
+    const initProf = getProfile();
+    chatNameInput.value = initProf.name;
+    chatLogoInput.value = initProf.dp;
+
+    function openChat() {
+      chatModal.classList.add("open");
+      document.getElementById("chatFeed").scrollTop = document.getElementById("chatFeed").scrollHeight;
+    }
+
+    document.getElementById("openChatBtn").addEventListener("click", openChat);
+    document.getElementById("commChatBtn").addEventListener("click", openChat);
+    document.getElementById("homeChatBtn").addEventListener("click", openChat);
+    document.getElementById("closeChatBtn").addEventListener("click", () => chatModal.classList.remove("open"));
+
+    function updateMuteUI() {
+      const amIMuted = !isAdmin && mutedMap.has(MY_SENDER_ID);
+      document.getElementById("muteBanner").classList.toggle("show", amIMuted);
+      document.getElementById("chatMsgInput").disabled = amIMuted;
+      document.getElementById("chatSendBtn").disabled = amIMuted;
+    }
+
+    function renderMutedList() {
+      const box = document.getElementById("mutedUsersList");
+      box.innerHTML = "";
+      if (!mutedMap.size) {
+        box.innerHTML = `<div style="color:var(--muted); font-size:0.85rem;">No muted users right now.</div>`;
+        return;
+      }
+      mutedMap.forEach((info, uid) => {
+        const row = document.createElement("div");
+        row.className = "muted-item";
+        const label = document.createElement("span");
+        label.textContent = `${info.name || "User"} (${uid.slice(0, 8)}...)`;
+
+        const unmuteBtn = document.createElement("button");
+        unmuteBtn.type = "button";
+        unmuteBtn.className = "btn btn-outline";
+        unmuteBtn.style.padding = "4px 9px";
+        unmuteBtn.style.fontSize = "0.78rem";
+        unmuteBtn.textContent = "Unmute";
+        unmuteBtn.addEventListener("click", async () => {
+          try { await deleteDoc(doc(db, "veda_muted", uid)); }
+          catch (err) { alert("Unmute failed: " + err.message); }
+        });
+
+        row.appendChild(label);
+        row.appendChild(unmuteBtn);
+        box.appendChild(row);
+      });
+    }
+
+    onSnapshot(
+      collection(db, "veda_muted"),
+      (snap) => {
+        mutedMap.clear();
+        snap.forEach((d) => mutedMap.set(d.id, d.data()));
+        updateMuteUI();
+        renderMutedList();
+      },
+      () => {}
+    );
+
+    if (window.location.protocol === "file:") {
+      document.getElementById("chatFeed").innerHTML =
+        `<div style="color:#dc2626; font-size:0.86rem;">Open via http://localhost or GitHub Pages instead of file:// so Firebase messages load cleanly.</div>`;
+    }
+
+    onSnapshot(
+      query(collection(db, "veda_messages"), orderBy("createdAt", "asc")),
+      (snap) => {
+        const feed = document.getElementById("chatFeed");
+        feed.innerHTML = "";
+        if (snap.empty) {
+          feed.innerHTML = `<div style="color:var(--muted); font-size:0.88rem;">No messages yet. Start the conversation!</div>`;
+          return;
+        }
+        snap.forEach((docSnap) => {
+          const m = docSnap.data();
+          const row = document.createElement("div");
+          row.className = "chat-msg" + (m.senderId === MY_SENDER_ID ? " mine" : "");
+          row.appendChild(makeAvatar(m.senderName, m.senderLogo));
+
+          const main = document.createElement("div");
+          main.className = "comment-main";
+
+          const meta = document.createElement("div");
+          meta.className = "comment-meta";
+
+          const author = document.createElement("span");
+          author.className = "comment-author";
+          author.textContent = m.senderName || "Guest";
+
+          const controls = document.createElement("div");
+          controls.style.display = "flex";
+          controls.style.alignItems = "center";
+          controls.style.gap = "6px";
+
+          const time = document.createElement("span");
+          time.className = "comment-time";
+          time.textContent = formatTime(m.createdAt);
+          controls.appendChild(time);
+
+          if (isAdmin) {
+            if (m.senderId && m.senderId !== MY_SENDER_ID) {
+              const isMuted = mutedMap.has(m.senderId);
+              const muteBtn = document.createElement("button");
+              muteBtn.type = "button";
+              muteBtn.className = "btn btn-warn";
+              muteBtn.textContent = isMuted ? "Unmute" : "Mute";
+              muteBtn.addEventListener("click", async () => {
+                try {
+                  if (mutedMap.has(m.senderId)) {
+                    await deleteDoc(doc(db, "veda_muted", m.senderId));
+                  } else {
+                    await setDoc(doc(db, "veda_muted", m.senderId), {
+                      name: m.senderName || "User",
+                      mutedAt: serverTimestamp()
+                    });
+                  }
+                } catch (err) { alert("Mute action failed: " + err.message); }
+              });
+              controls.appendChild(muteBtn);
+            }
+
+            const delBtn = document.createElement("button");
+            delBtn.type = "button";
+            delBtn.className = "btn btn-danger";
+            delBtn.textContent = "Delete";
+            delBtn.addEventListener("click", async () => {
+              try { await deleteDoc(doc(db, "veda_messages", docSnap.id)); }
+              catch (err) { alert("Delete failed: " + err.message); }
+            });
+            controls.appendChild(delBtn);
+          }
+
+          meta.appendChild(author);
+          meta.appendChild(controls);
+
+          const body = document.createElement("div");
+          body.className = "comment-text";
+          body.textContent = m.text || "";
+
+          main.appendChild(meta);
+          main.appendChild(body);
+          row.appendChild(main);
+          feed.appendChild(row);
+        });
+        feed.scrollTop = feed.scrollHeight;
+      },
+      (err) => {
+        document.getElementById("chatFeed").innerHTML =
+          `<div style="color:#dc2626; font-size:0.86rem;">Error loading messages: ${escapeHtml(err.message)}</div>`;
+      }
+    );
+
+    document.getElementById("chatForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!isAdmin && mutedMap.has(MY_SENDER_ID)) {
+        return alert("You are muted and cannot send messages.");
+      }
+      const senderLogo = chatLogoInput.value.trim();
+      const msgInput = document.getElementById("chatMsgInput");
+      const text = msgInput.value.trim();
+      if (!text) return;
+      if (senderLogo && !isSafeUrl(senderLogo)) {
+        return alert("Enter a valid http/https image URL for Logo/DP or leave it blank.");
+      }
+
+      const sendBtn = document.getElementById("chatSendBtn");
+      sendBtn.disabled = true;
+      const ok = await claimUniqueName(chatNameInput.value, senderLogo);
+      if (!ok) { updateMuteUI(); return; }
+      const lockedName = getProfile().name;
+
+      try {
+        await addDoc(collection(db, "veda_messages"), {
+          senderId: MY_SENDER_ID,
+          senderName: lockedName,
+          senderLogo: senderLogo || "",
+          text,
+          createdAt: serverTimestamp()
+        });
+        msgInput.value = "";
+      } catch (err) {
+        alert("Failed to send message: " + err.message);
+      } finally {
+        updateMuteUI();
+      }
+    });
+
+    // VIDEOS & SHORT VIDEOS + LIKE + COMMENT + DELETE
+    function extractYouTubeId(input) {
+      const clean = (input || "").trim();
+      if (/^[a-zA-Z0-9_-]{11}$/.test(clean)) return clean;
+      const patterns = [
+        /(?:youtube\.com\/watch\?v=|youtube\.com\/embed\/|youtube\.com\/v\/|youtube\.com\/shorts\/|youtube\.com\/live\/)([a-zA-Z0-9_-]{11})/,
+        /youtu\.be\/([a-zA-Z0-9_-]{11})/,
+        /[?&]v=([a-zA-Z0-9_-]{11})/
+      ];
+      for (const re of patterns) {
+        const m = clean.match(re);
+        if (m && m[1]) return m[1];
+      }
+      return null;
+    }
+
+    document.getElementById("addMediaForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!isAdmin) return alert("Only Admin can publish.");
+      const mediaType = document.getElementById("mediaType").value;
+      const title = document.getElementById("vidTitle").value.trim();
+      const ytId = extractYouTubeId(document.getElementById("vidUrlOrId").value);
+      const description = document.getElementById("vidDesc").value.trim();
+
+      if (!ytId) return alert("Please enter a valid YouTube link or 11-character video ID.");
+      try {
+        await addDoc(collection(db, "public_videos"), {
+          mediaType,
+          title,
+          ytId,
+          description,
+          likes: 0,
+          createdAt: serverTimestamp()
+        });
+        e.target.reset();
+      } catch (err) {
+        alert("Publish failed: " + err.message);
+      }
+    });
+
+    function clearCommentListeners() {
+      commentUnsubs.forEach((unsub) => unsub());
+      commentUnsubs.clear();
+    }
+
+    function subscribeComments(videoId, listEl, btnEl) {
+      const q = query(collection(db, "public_videos", videoId, "comments"), orderBy("createdAt", "desc"));
+      const unsub = onSnapshot(q, (snap) => {
+        btnEl.textContent = `Comments (${snap.size})`;
+        listEl.innerHTML = "";
+        if (snap.empty) {
+          listEl.innerHTML = `<div style="color:var(--muted); font-size:0.84rem;">No comments yet.</div>`;
+          return;
+        }
+        snap.forEach((docSnap) => {
+          const c = docSnap.data();
+          const item = document.createElement("div");
+          item.className = "comment-item";
+          item.appendChild(makeAvatar(c.authorName, c.authorDp));
+
+          const main = document.createElement("div");
+          main.className = "comment-main";
+
+          const meta = document.createElement("div");
+          meta.className = "comment-meta";
+
+          const author = document.createElement("span");
+          author.className = "comment-author";
+          author.textContent = c.authorName || "User";
+
+          const right = document.createElement("div");
+          right.style.display = "flex";
+          right.style.alignItems = "center";
+          right.style.gap = "6px";
+
+          const time = document.createElement("span");
+          time.className = "comment-time";
+          time.textContent = formatTime(c.createdAt);
+          right.appendChild(time);
+
+          if (isAdmin) {
+            const delBtn = document.createElement("button");
+            delBtn.type = "button";
+            delBtn.className = "btn btn-danger";
+            delBtn.textContent = "Delete";
+            delBtn.addEventListener("click", async () => {
+              try { await deleteDoc(doc(db, "public_videos", videoId, "comments", docSnap.id)); }
+              catch (err) { alert("Delete failed: " + err.message); }
+            });
+            right.appendChild(delBtn);
+          }
+
+          meta.appendChild(author);
+          meta.appendChild(right);
+
+          const text = document.createElement("div");
+          text.className = "comment-text";
+          text.textContent = c.text || "";
+
+          main.appendChild(meta);
+          main.appendChild(text);
+          item.appendChild(main);
+          listEl.appendChild(item);
+        });
+      });
+      commentUnsubs.set(videoId, unsub);
+    }
+
+    function buildCard(v, isShort) {
+      const prof = getProfile();
+      const likedSet = getLikedSet();
+      const isLiked = likedSet.has(v.id);
+
+      const card = document.createElement("article");
+      card.className = "video-card" + (isShort ? " short-card" : "");
+
+      const player = document.createElement("div");
+      player.className = "player-box";
+      const iframe = document.createElement("iframe");
+      iframe.src = `https://www.youtube.com/embed/${encodeURIComponent(v.ytId)}?rel=0`;
+      iframe.title = v.title || "Media";
+      iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+      iframe.allowFullscreen = true;
+      player.appendChild(iframe);
+      card.appendChild(player);
+
+      const body = document.createElement("div");
+      body.className = "video-body";
+
+      const top = document.createElement("div");
+      top.className = "video-top";
+      const title = document.createElement("h3");
+      title.className = "video-title";
+      title.textContent = v.title || "Untitled";
+      top.appendChild(title);
+
+      if (isAdmin) {
+        const delVid = document.createElement("button");
+        delVid.type = "button";
+        delVid.className = "btn btn-danger";
+        delVid.textContent = "Delete";
+        delVid.addEventListener("click", async () => {
+          if (!confirm("Delete this item?")) return;
+          try { await deleteDoc(doc(db, "public_videos", v.id)); }
+          catch (err) { alert("Delete failed: " + err.message); }
+        });
+        top.appendChild(delVid);
+      }
+
+      body.appendChild(top);
+
+      if (v.description) {
+        const desc = document.createElement("p");
+        desc.className = "video-desc";
+        desc.textContent = v.description;
+        body.appendChild(desc);
+      }
+
+      const actionBar = document.createElement("div");
+      actionBar.className = "action-bar";
+
+      const likeBtn = document.createElement("button");
+      likeBtn.type = "button";
+      likeBtn.className = "btn btn-outline" + (isLiked ? " btn-liked" : "");
+      likeBtn.textContent = `Like (${Number(v.likes || 0)})`;
+
+      const commentBtn = document.createElement("button");
+      commentBtn.type = "button";
+      commentBtn.className = "btn btn-outline";
+      commentBtn.textContent = "Comments (0)";
+
+      const cBox = document.createElement("div");
+      cBox.className = "comments-box";
+
+      commentBtn.addEventListener("click", () => {
+        cBox.classList.toggle("open");
+      });
+
+      likeBtn.addEventListener("click", async () => {
+        const nowLiked = !getLikedSet().has(v.id);
+        setLikedId(v.id, nowLiked);
+        likeBtn.disabled = true;
+        try {
+          await updateDoc(doc(db, "public_videos", v.id), {
+            likes: increment(nowLiked ? 1 : -1)
+          });
+        } catch (err) {
+          setLikedId(v.id, !nowLiked);
+          alert("Like error: " + err.message);
+        } finally {
+          likeBtn.disabled = false;
+        }
+      });
+
+      actionBar.appendChild(likeBtn);
+      actionBar.appendChild(commentBtn);
+      body.appendChild(actionBar);
+
+      const pRow = document.createElement("div");
+      pRow.className = "profile-row";
+
+      const nIn = document.createElement("input");
+      nIn.type = "text";
+      nIn.className = "viewer-name-input";
+      nIn.placeholder = "Unique Name *";
+      nIn.maxLength = 30;
+      nIn.value = prof.name;
+
+      const dIn = document.createElement("input");
+      dIn.type = "url";
+      dIn.className = "viewer-dp-input";
+      dIn.placeholder = "Logo / DP URL (optional)";
+      dIn.value = prof.dp;
+
+      pRow.appendChild(nIn);
+      pRow.appendChild(dIn);
+      cBox.appendChild(pRow);
+
+      const cForm = document.createElement("form");
+      cForm.className = "comment-form";
+
+      const cIn = document.createElement("input");
+      cIn.type = "text";
+      cIn.placeholder = "Write a comment...";
+      cIn.maxLength = 600;
+      cIn.required = true;
+
+      const cBtn = document.createElement("button");
+      cBtn.type = "submit";
+      cBtn.className = "btn btn-primary";
+      cBtn.textContent = "Post";
+
+      cForm.appendChild(cIn);
+      cForm.appendChild(cBtn);
+
+      const cList = document.createElement("div");
+      cList.className = "comments-list";
+
+      cForm.addEventListener("submit", async (ev) => {
+        ev.preventDefault();
+        const authorDp = dIn.value.trim();
+        const text = cIn.value.trim();
+        if (!text) return;
+        if (authorDp && !isSafeUrl(authorDp)) {
+          return alert("Enter a valid http/https image URL for Logo/DP or leave it blank.");
+        }
+
+        cBtn.disabled = true;
+        const ok = await claimUniqueName(nIn.value, authorDp);
+        if (!ok) { cBtn.disabled = false; return; }
+        const lockedName = getProfile().name;
+
+        try {
+          await addDoc(collection(db, "public_videos", v.id, "comments"), {
+            authorName: lockedName,
+            authorDp: authorDp || "",
+            text,
+            createdAt: serverTimestamp()
+          });
+          cIn.value = "";
+          cBox.classList.add("open");
+        } catch (err) {
+          alert("Failed to post comment: " + err.message);
+        } finally {
+          cBtn.disabled = false;
+        }
+      });
+
+      cBox.appendChild(cForm);
+      cBox.appendChild(cList);
+      body.appendChild(cBox);
+      card.appendChild(body);
+
+      subscribeComments(v.id, cList, commentBtn);
+      return card;
+    }
+
+    function renderMediaLists() {
+      clearCommentListeners();
+
+      const videosAll = allMedia.filter((m) => (m.mediaType || "video") === "video");
+      const shortsAll = allMedia.filter((m) => m.mediaType === "short");
+
+      document.getElementById("homeVideoCount").textContent = String(videosAll.length);
+      document.getElementById("homeShortCount").textContent = String(shortsAll.length);
+
+      const fGrid = document.getElementById("homeFeaturedGrid");
+      const fEmpty = document.getElementById("homeEmptyFeatured");
+      fGrid.innerHTML = "";
+      const featured = videosAll.slice(0, 3);
+      fEmpty.style.display = featured.length ? "none" : "block";
+      featured.forEach((v) => fGrid.appendChild(buildCard(v, false)));
+
+      const vTerm = document.getElementById("searchVideosInput").value.trim().toLowerCase();
+      const sTerm = document.getElementById("searchShortsInput").value.trim().toLowerCase();
+
+      const videos = videosAll.filter((m) =>
+        (m.title || "").toLowerCase().includes(vTerm) || (m.description || "").toLowerCase().includes(vTerm)
+      );
+
+      const shorts = shortsAll.filter((m) =>
+        (m.title || "").toLowerCase().includes(sTerm) || (m.description || "").toLowerCase().includes(sTerm)
+      );
+
+      const vGrid = document.getElementById("videosGrid");
+      const vEmpty = document.getElementById("emptyVideos");
+      vGrid.innerHTML = "";
+      vEmpty.style.display = videos.length ? "none" : "block";
+      videos.forEach((v) => vGrid.appendChild(buildCard(v, false)));
+
+      const sGrid = document.getElementById("shortsGrid");
+      const sEmpty = document.getElementById("emptyShorts");
+      sGrid.innerHTML = "";
+      sEmpty.style.display = shorts.length ? "none" : "block";
+      shorts.forEach((s) => sGrid.appendChild(buildCard(s, true)));
+    }
+
+    document.getElementById("searchVideosInput").addEventListener("input", renderMediaLists);
+    document.getElementById("searchShortsInput").addEventListener("input", renderMediaLists);
+
+    onSnapshot(
+      query(collection(db, "public_videos"), orderBy("createdAt", "desc")),
+      (snap) => {
+        allMedia = [];
+        snap.forEach((d) => allMedia.push({ id: d.id, ...d.data() }));
+        renderMediaLists();
+      },
+      () => {}
+    );
+  </script>
+</body>
+</html>
