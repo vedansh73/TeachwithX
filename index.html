@@ -42,7 +42,6 @@
       position: relative;
     }
 
-    /* CONTINUOUS FLOATING BACKGROUND */
     .floating-bg {
       position: fixed;
       inset: 0;
@@ -121,7 +120,6 @@
       padding: 0 20px;
     }
 
-    /* HEADER */
     header {
       position: sticky;
       top: 0;
@@ -270,7 +268,6 @@
     .page-view { display: none; padding: 28px 0 60px; z-index: 1; }
     .page-view.active { display: block; animation: fadeUp 0.42s var(--ease) both; }
 
-    /* HOME PAGE */
     .hero-card {
       background: linear-gradient(135deg, rgba(239, 246, 255, 0.95), rgba(255, 255, 255, 0.96));
       border: 1px solid #bfdbfe;
@@ -345,7 +342,6 @@
       gap: 10px;
     }
 
-    /* ADMIN PANEL */
     .admin-panel {
       display: none;
       background: rgba(248, 250, 252, 0.96);
@@ -394,7 +390,6 @@
       font-size: 0.86rem;
     }
 
-    /* TOOLBAR & MEDIA GRIDS */
     .toolbar {
       display: flex;
       flex-wrap: wrap;
@@ -466,7 +461,6 @@
       flex-wrap: wrap;
     }
 
-    /* COMMENTS */
     .comments-box {
       display: none;
       margin-top: 4px;
@@ -530,7 +524,6 @@
     .comment-time { font-size: 0.72rem; color: var(--muted); }
     .comment-text { font-size: 0.87rem; color: #1e293b; margin-top: 2px; word-break: break-word; }
 
-    /* TEXT COURSES + TELL ANSWER Q&A + QUESTION COMMENTS */
     .course-layout {
       display: grid;
       grid-template-columns: 310px 1fr;
@@ -686,7 +679,6 @@
       font-size: 0.84rem;
     }
 
-    /* COMMUNITY */
     .info-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -701,7 +693,6 @@
       box-shadow: var(--shadow-sm);
     }
 
-    /* MODALS */
     .modal {
       position: fixed;
       inset: 0;
@@ -842,7 +833,6 @@
   </header>
 
   <div class="container" style="padding-top:18px; position:relative; z-index:2;">
-    <!-- ADMIN PANEL -->
     <div class="admin-panel" id="adminPanel">
       <h3>Admin Control Panel</h3>
       <div class="admin-grid">
@@ -870,7 +860,6 @@
     </div>
   </div>
 
-  <!-- PAGE 0: HOME (DEFAULT FIRST PAGE) -->
   <section id="page-home" class="page-view active">
     <div class="container">
       <div class="hero-card">
@@ -911,7 +900,6 @@
     </div>
   </section>
 
-  <!-- PAGE 1: VIDEOS -->
   <section id="page-videos" class="page-view">
     <div class="container">
       <div class="toolbar">
@@ -923,7 +911,6 @@
     </div>
   </section>
 
-  <!-- PAGE 2: SHORT VIDEOS -->
   <section id="page-shorts" class="page-view">
     <div class="container">
       <div class="toolbar">
@@ -935,7 +922,6 @@
     </div>
   </section>
 
-  <!-- PAGE 3: TEXT COURSES + TELL ANSWER Q&A + COMMENTS -->
   <section id="page-courses" class="page-view">
     <div class="container course-layout">
       <aside class="course-sidebar" id="courseSidebar"></aside>
@@ -943,7 +929,6 @@
     </div>
   </section>
 
-  <!-- PAGE 4: COMMUNITY -->
   <section id="page-community" class="page-view">
     <div class="container">
       <div class="info-grid">
@@ -980,7 +965,6 @@
     </div>
   </footer>
 
-  <!-- PERSONAL MESSAGE MODAL -->
   <div class="modal" id="chatModal">
     <div class="modal-card">
       <div class="modal-head">
@@ -998,7 +982,7 @@
       </div>
 
       <div class="mute-banner" id="muteBanner">
-        You are currently muted and cannot send messages.
+        You are currently muted and cannot send messages (even if you change your name).
       </div>
 
       <form id="chatForm" style="display:flex; gap:8px;">
@@ -1008,7 +992,6 @@
     </div>
   </div>
 
-  <!-- ADMIN LOGIN MODAL -->
   <div class="modal" id="loginModal">
     <div class="modal-card" style="max-width: 400px;">
       <div class="modal-head">
@@ -1051,7 +1034,6 @@
 
     document.getElementById("year").textContent = new Date().getFullYear();
 
-    // PAGE NAVIGATION
     const pageViews = document.querySelectorAll(".page-view");
     const tabButtons = document.querySelectorAll(".tab-btn");
 
@@ -1070,7 +1052,6 @@
       }
     });
 
-    // TEXT COURSES DATA
     const COURSES = [
       {
         id: "coding",
@@ -1290,6 +1271,7 @@
 
             ansForm.addEventListener("submit", async (e) => {
               e.preventDefault();
+              if (blockIfMuted()) return;
               const text = ansInput.value.trim();
               if (!text) return;
               ansBtn.disabled = true;
@@ -1298,6 +1280,7 @@
               const lockedName = getProfile().name;
               try {
                 await addDoc(collection(db, "course_questions", item.id, "answers"), {
+                  senderId: MY_SENDER_ID,
                   authorName: lockedName,
                   text,
                   createdAt: serverTimestamp()
@@ -1310,7 +1293,6 @@
               }
             });
 
-            // COMMENTS ON QUESTION/ANSWER THREAD
             const cWrap = document.createElement("div");
             cWrap.className = "qa-comments-wrap";
 
@@ -1347,6 +1329,7 @@
 
             cForm.addEventListener("submit", async (e) => {
               e.preventDefault();
+              if (blockIfMuted()) return;
               const text = cInput.value.trim();
               if (!text) return;
               cBtn.disabled = true;
@@ -1355,6 +1338,7 @@
               const lockedName = getProfile().name;
               try {
                 await addDoc(collection(db, "course_questions", item.id, "comments"), {
+                  senderId: MY_SENDER_ID,
                   authorName: lockedName,
                   text,
                   createdAt: serverTimestamp()
@@ -1443,6 +1427,7 @@
 
       document.getElementById("askQuestionForm").addEventListener("submit", async (e) => {
         e.preventDefault();
+        if (blockIfMuted()) return;
         const question = document.getElementById("qTextInput").value.trim();
         if (!question) return;
         const ok = await claimUniqueName(document.getElementById("qAuthorInput").value, getProfile().dp);
@@ -1451,6 +1436,7 @@
         try {
           await addDoc(collection(db, "course_questions"), {
             courseId: course.id,
+            senderId: MY_SENDER_ID,
             authorName: lockedName,
             question,
             createdAt: serverTimestamp()
@@ -1469,7 +1455,6 @@
     renderCourseSidebar();
     renderCourseReader();
 
-    // FIREBASE STATE & UNIQUE USERNAME SYSTEM
     let isAdmin = false;
     let allMedia = [];
     let mutedMap = new Map();
@@ -1485,6 +1470,19 @@
       return id;
     }
     const MY_SENDER_ID = getSenderId();
+
+    function isCurrentUserMuted() {
+      return !isAdmin && mutedMap.has(MY_SENDER_ID);
+    }
+
+    function blockIfMuted() {
+      if (isCurrentUserMuted()) {
+        updateMuteUI();
+        alert("You are muted and cannot post or message (even if you change your name).");
+        return true;
+      }
+      return false;
+    }
 
     const PROFILE_KEY = "vh_viewer_profile_v1";
     function getProfile() {
@@ -1509,6 +1507,7 @@
     }
 
     async function claimUniqueName(rawName, rawDp = "") {
+      if (blockIfMuted()) return false;
       const cleanName = (rawName || "").trim();
       const cleanDp = (rawDp || "").trim();
       if (!cleanName) {
@@ -1583,7 +1582,6 @@
       return ts.toDate().toLocaleString([], { dateStyle: "short", timeStyle: "short" });
     }
 
-    // ADMIN SIGN IN
     let logoClicks = 0;
     let clickTimer = null;
     const loginModal = document.getElementById("loginModal");
@@ -1645,12 +1643,12 @@
         panel.classList.remove("open");
         logoutBtn.style.display = "none";
       }
+      updateMuteUI();
       renderMediaLists();
       renderMutedList();
       if (qaOpen) renderCourseReader();
     });
 
-    // PERSONAL MESSAGE MODAL & CHAT
     const chatModal = document.getElementById("chatModal");
     const chatNameInput = document.getElementById("chatNameInput");
     const chatLogoInput = document.getElementById("chatLogoInput");
@@ -1669,7 +1667,7 @@
     document.getElementById("closeChatBtn").addEventListener("click", () => chatModal.classList.remove("open"));
 
     function updateMuteUI() {
-      const amIMuted = !isAdmin && mutedMap.has(MY_SENDER_ID);
+      const amIMuted = isCurrentUserMuted();
       document.getElementById("muteBanner").classList.toggle("show", amIMuted);
       document.getElementById("chatMsgInput").disabled = amIMuted;
       document.getElementById("chatSendBtn").disabled = amIMuted;
@@ -1757,7 +1755,7 @@
           controls.appendChild(time);
 
           if (isAdmin) {
-            if (m.senderId && m.senderId !== MY_SENDER_ID) {
+            if (m.senderId) {
               const isMuted = mutedMap.has(m.senderId);
               const muteBtn = document.createElement("button");
               muteBtn.type = "button";
@@ -1811,9 +1809,7 @@
 
     document.getElementById("chatForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      if (!isAdmin && mutedMap.has(MY_SENDER_ID)) {
-        return alert("You are muted and cannot send messages.");
-      }
+      if (blockIfMuted()) return;
       const senderLogo = chatLogoInput.value.trim();
       const msgInput = document.getElementById("chatMsgInput");
       const text = msgInput.value.trim();
@@ -1844,7 +1840,6 @@
       }
     });
 
-    // VIDEOS & SHORT VIDEOS + LIKE + COMMENT + DELETE
     function extractYouTubeId(input) {
       const clean = (input || "").trim();
       if (/^[a-zA-Z0-9_-]{11}$/.test(clean)) return clean;
@@ -1925,6 +1920,27 @@
           right.appendChild(time);
 
           if (isAdmin) {
+            if (c.senderId) {
+              const isMuted = mutedMap.has(c.senderId);
+              const muteBtn = document.createElement("button");
+              muteBtn.type = "button";
+              muteBtn.className = "btn btn-warn";
+              muteBtn.textContent = isMuted ? "Unmute" : "Mute";
+              muteBtn.addEventListener("click", async () => {
+                try {
+                  if (mutedMap.has(c.senderId)) {
+                    await deleteDoc(doc(db, "veda_muted", c.senderId));
+                  } else {
+                    await setDoc(doc(db, "veda_muted", c.senderId), {
+                      name: c.authorName || "User",
+                      mutedAt: serverTimestamp()
+                    });
+                  }
+                } catch (err) { alert("Mute action failed: " + err.message); }
+              });
+              right.appendChild(muteBtn);
+            }
+
             const delBtn = document.createElement("button");
             delBtn.type = "button";
             delBtn.className = "btn btn-danger";
@@ -2084,6 +2100,7 @@
 
       cForm.addEventListener("submit", async (ev) => {
         ev.preventDefault();
+        if (blockIfMuted()) return;
         const authorDp = dIn.value.trim();
         const text = cIn.value.trim();
         if (!text) return;
@@ -2098,6 +2115,7 @@
 
         try {
           await addDoc(collection(db, "public_videos", v.id, "comments"), {
+            senderId: MY_SENDER_ID,
             authorName: lockedName,
             authorDp: authorDp || "",
             text,
