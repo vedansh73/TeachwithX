@@ -42,6 +42,7 @@
       position: relative;
     }
 
+    /* CONTINUOUS FLOATING BACKGROUND */
     .floating-bg {
       position: fixed;
       inset: 0;
@@ -120,6 +121,7 @@
       padding: 0 20px;
     }
 
+    /* HEADER */
     header {
       position: sticky;
       top: 0;
@@ -268,6 +270,7 @@
     .page-view { display: none; padding: 28px 0 60px; z-index: 1; }
     .page-view.active { display: block; animation: fadeUp 0.42s var(--ease) both; }
 
+    /* HOME PAGE */
     .hero-card {
       background: linear-gradient(135deg, rgba(239, 246, 255, 0.95), rgba(255, 255, 255, 0.96));
       border: 1px solid #bfdbfe;
@@ -342,6 +345,7 @@
       gap: 10px;
     }
 
+    /* ADMIN PANEL */
     .admin-panel {
       display: none;
       background: rgba(248, 250, 252, 0.96);
@@ -355,8 +359,8 @@
 
     .admin-grid {
       display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 20px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
       margin-top: 12px;
     }
 
@@ -390,6 +394,7 @@
       font-size: 0.86rem;
     }
 
+    /* TOOLBAR & MEDIA GRIDS */
     .toolbar {
       display: flex;
       flex-wrap: wrap;
@@ -461,6 +466,7 @@
       flex-wrap: wrap;
     }
 
+    /* COMMENTS */
     .comments-box {
       display: none;
       margin-top: 4px;
@@ -519,11 +525,12 @@
     }
 
     .comment-main { flex: 1; min-width: 0; }
-    .comment-meta { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .comment-meta { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
     .comment-author { font-size: 0.84rem; font-weight: 700; }
     .comment-time { font-size: 0.72rem; color: var(--muted); }
     .comment-text { font-size: 0.87rem; color: #1e293b; margin-top: 2px; word-break: break-word; }
 
+    /* TEXT COURSES + TELL ANSWER Q&A + QUESTION COMMENTS */
     .course-layout {
       display: grid;
       grid-template-columns: 310px 1fr;
@@ -543,8 +550,14 @@
       gap: 8px;
     }
 
+    .course-nav-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
     .course-nav-btn {
-      width: 100%;
+      flex: 1;
       text-align: left;
       background: #fff;
       border: 1px solid var(--border);
@@ -590,7 +603,7 @@
     }
 
     .lesson-block h3 { font-size: 1.1rem; margin-bottom: 6px; }
-    .lesson-block p { color: #334155; font-size: 0.94rem; margin-bottom: 8px; }
+    .lesson-block p { color: #334155; font-size: 0.94rem; margin-bottom: 8px; white-space: pre-wrap; }
 
     pre.code-box {
       background: #0f172a;
@@ -679,6 +692,7 @@
       font-size: 0.84rem;
     }
 
+    /* COMMUNITY */
     .info-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -693,6 +707,7 @@
       box-shadow: var(--shadow-sm);
     }
 
+    /* MODALS */
     .modal {
       position: fixed;
       inset: 0;
@@ -791,7 +806,7 @@
       font-size: 0.9rem;
     }
 
-    @media (max-width: 900px) {
+    @media (max-width: 960px) {
       .course-layout, .admin-grid, .info-grid, .stats-grid { grid-template-columns: 1fr; }
       .course-sidebar { position: static; }
     }
@@ -833,6 +848,7 @@
   </header>
 
   <div class="container" style="padding-top:18px; position:relative; z-index:2;">
+    <!-- ADMIN PANEL -->
     <div class="admin-panel" id="adminPanel">
       <h3>Admin Control Panel</h3>
       <div class="admin-grid">
@@ -851,6 +867,18 @@
         </div>
 
         <div class="admin-card">
+          <h4>Upload / Publish Text Course</h4>
+          <form id="addCourseForm" class="form-stack">
+            <input type="text" id="courseTitleInput" placeholder="Course Title (e.g. C++ Basics) *" required />
+            <input type="text" id="courseSummaryInput" placeholder="Short Course Summary *" required />
+            <input type="text" id="lessonHeadingInput" placeholder="Lesson Heading (e.g. 1. Variables) *" required />
+            <textarea id="lessonTextInput" rows="2" placeholder="Lesson Explanation *" required></textarea>
+            <textarea id="lessonCodeInput" rows="2" placeholder="Sample Code (optional)"></textarea>
+            <button type="submit" class="btn btn-primary">Upload Course</button>
+          </form>
+        </div>
+
+        <div class="admin-card">
           <h4>Muted Users</h4>
           <div class="muted-list" id="mutedUsersList">
             <div style="color:var(--muted); font-size:0.85rem;">No muted users right now.</div>
@@ -860,6 +888,7 @@
     </div>
   </div>
 
+  <!-- PAGE 0: HOME (DEFAULT FIRST PAGE) -->
   <section id="page-home" class="page-view active">
     <div class="container">
       <div class="hero-card">
@@ -900,6 +929,7 @@
     </div>
   </section>
 
+  <!-- PAGE 1: VIDEOS -->
   <section id="page-videos" class="page-view">
     <div class="container">
       <div class="toolbar">
@@ -911,6 +941,7 @@
     </div>
   </section>
 
+  <!-- PAGE 2: SHORT VIDEOS -->
   <section id="page-shorts" class="page-view">
     <div class="container">
       <div class="toolbar">
@@ -922,6 +953,7 @@
     </div>
   </section>
 
+  <!-- PAGE 3: TEXT COURSES + TELL ANSWER Q&A + COMMENTS -->
   <section id="page-courses" class="page-view">
     <div class="container course-layout">
       <aside class="course-sidebar" id="courseSidebar"></aside>
@@ -929,6 +961,7 @@
     </div>
   </section>
 
+  <!-- PAGE 4: COMMUNITY -->
   <section id="page-community" class="page-view">
     <div class="container">
       <div class="info-grid">
@@ -965,6 +998,7 @@
     </div>
   </footer>
 
+  <!-- PERSONAL MESSAGE MODAL -->
   <div class="modal" id="chatModal">
     <div class="modal-card">
       <div class="modal-head">
@@ -992,6 +1026,7 @@
     </div>
   </div>
 
+  <!-- ADMIN LOGIN MODAL -->
   <div class="modal" id="loginModal">
     <div class="modal-card" style="max-width: 400px;">
       <div class="modal-head">
@@ -1034,6 +1069,7 @@
 
     document.getElementById("year").textContent = new Date().getFullYear();
 
+    // PAGE NAVIGATION
     const pageViews = document.querySelectorAll(".page-view");
     const tabButtons = document.querySelectorAll(".tab-btn");
 
@@ -1052,7 +1088,8 @@
       }
     });
 
-    const COURSES = [
+    // TEXT COURSES DATA + FIRESTORE UPLOADED COURSES
+    const DEFAULT_COURSES = [
       {
         id: "coding",
         title: "Coding & Web Logic",
@@ -1120,9 +1157,14 @@
       }
     ];
 
+    let customCourses = [];
+    function getAllCourses() {
+      return [...DEFAULT_COURSES, ...customCourses];
+    }
+
     const courseSidebar = document.getElementById("courseSidebar");
     const courseReader = document.getElementById("courseReader");
-    let activeCourseId = COURSES[0].id;
+    let activeCourseId = DEFAULT_COURSES[0].id;
     let qaOpen = false;
     let qaUnsub = null;
     const ansUnsubs = new Map();
@@ -1137,8 +1179,17 @@
     }
 
     function renderCourseSidebar() {
+      const allCourses = getAllCourses();
+      document.getElementById("homeCourseCount").textContent = String(allCourses.length);
+      if (!allCourses.some((c) => c.id === activeCourseId)) {
+        activeCourseId = allCourses[0].id;
+      }
+
       courseSidebar.innerHTML = "";
-      COURSES.forEach((c) => {
+      allCourses.forEach((c) => {
+        const row = document.createElement("div");
+        row.className = "course-nav-item";
+
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "course-nav-btn" + (c.id === activeCourseId ? " active" : "");
@@ -1148,7 +1199,25 @@
           renderCourseSidebar();
           renderCourseReader();
         });
-        courseSidebar.appendChild(btn);
+        row.appendChild(btn);
+
+        if (isAdmin && c.isCustom && c.docId) {
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "btn btn-danger";
+          delBtn.textContent = "Del";
+          delBtn.addEventListener("click", async () => {
+            if (!confirm("Delete this uploaded course?")) return;
+            try {
+              await deleteDoc(doc(db, "public_courses", c.docId));
+            } catch (err) {
+              alert("Delete course failed: " + err.message);
+            }
+          });
+          row.appendChild(delBtn);
+        }
+
+        courseSidebar.appendChild(row);
       });
     }
 
@@ -1386,10 +1455,11 @@
     }
 
     function renderCourseReader() {
-      const course = COURSES.find((c) => c.id === activeCourseId) || COURSES[0];
+      const allCourses = getAllCourses();
+      const course = allCourses.find((c) => c.id === activeCourseId) || allCourses[0];
       const prof = getProfile();
 
-      const lessonsHtml = course.lessons.map((l) => `
+      const lessonsHtml = (course.lessons || []).map((l) => `
         <div class="lesson-block">
           <h3>${escapeHtml(l.heading)}</h3>
           <p>${escapeHtml(l.text)}</p>
@@ -1452,9 +1522,56 @@
       }
     }
 
-    renderCourseSidebar();
-    renderCourseReader();
+    document.getElementById("addCourseForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!isAdmin) return alert("Only Admin can upload courses.");
+      const title = document.getElementById("courseTitleInput").value.trim();
+      const summary = document.getElementById("courseSummaryInput").value.trim();
+      const heading = document.getElementById("lessonHeadingInput").value.trim();
+      const text = document.getElementById("lessonTextInput").value.trim();
+      const code = document.getElementById("lessonCodeInput").value;
 
+      const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || ("course-" + Date.now());
+      try {
+        await addDoc(collection(db, "public_courses"), {
+          courseId: slug + "-" + Math.random().toString(36).slice(2, 6),
+          title,
+          summary,
+          lessons: [{ heading, text, code: code.trim() ? code : "" }],
+          createdAt: serverTimestamp()
+        });
+        e.target.reset();
+        alert("Text course uploaded!");
+      } catch (err) {
+        alert("Course upload failed: " + err.message);
+      }
+    });
+
+    onSnapshot(
+      query(collection(db, "public_courses"), orderBy("createdAt", "asc")),
+      (snap) => {
+        customCourses = [];
+        snap.forEach((d) => {
+          const data = d.data();
+          customCourses.push({
+            id: data.courseId || d.id,
+            docId: d.id,
+            isCustom: true,
+            title: data.title || "Untitled Course",
+            summary: data.summary || "",
+            lessons: Array.isArray(data.lessons) ? data.lessons : []
+          });
+        });
+        renderCourseSidebar();
+        renderCourseReader();
+      },
+      () => {
+        renderCourseSidebar();
+        renderCourseReader();
+      }
+    );
+
+    // FIREBASE STATE, UNIQUE USERNAME & FULL MUTE SYSTEM
     let isAdmin = false;
     let allMedia = [];
     let mutedMap = new Map();
@@ -1471,8 +1588,19 @@
     }
     const MY_SENDER_ID = getSenderId();
 
+    function getMuteKeyFromComment(c) {
+      if (c && c.senderId) return String(c.senderId);
+      const cleanAuthor = ((c && c.authorName) || "").trim().toLowerCase();
+      return cleanAuthor ? `name:${cleanAuthor}` : "";
+    }
+
     function isCurrentUserMuted() {
-      return !isAdmin && mutedMap.has(MY_SENDER_ID);
+      if (isAdmin) return false;
+      const profName = ((getProfile && getProfile().name) || "").trim().toLowerCase();
+      return (
+        mutedMap.has(MY_SENDER_ID) ||
+        (profName && mutedMap.has(`name:${profName}`))
+      );
     }
 
     function blockIfMuted() {
@@ -1582,6 +1710,7 @@
       return ts.toDate().toLocaleString([], { dateStyle: "short", timeStyle: "short" });
     }
 
+    // ADMIN SIGN IN
     let logoClicks = 0;
     let clickTimer = null;
     const loginModal = document.getElementById("loginModal");
@@ -1646,9 +1775,11 @@
       updateMuteUI();
       renderMediaLists();
       renderMutedList();
+      renderCourseSidebar();
       if (qaOpen) renderCourseReader();
     });
 
+    // PERSONAL MESSAGE MODAL & CHAT
     const chatModal = document.getElementById("chatModal");
     const chatNameInput = document.getElementById("chatNameInput");
     const chatLogoInput = document.getElementById("chatLogoInput");
@@ -1684,7 +1815,7 @@
         const row = document.createElement("div");
         row.className = "muted-item";
         const label = document.createElement("span");
-        label.textContent = `${info.name || "User"} (${uid.slice(0, 8)}...)`;
+        label.textContent = `${info.name || "User"} (${uid.slice(0, 12)}...)`;
 
         const unmuteBtn = document.createElement("button");
         unmuteBtn.type = "button";
@@ -1755,18 +1886,19 @@
           controls.appendChild(time);
 
           if (isAdmin) {
-            if (m.senderId) {
-              const isMuted = mutedMap.has(m.senderId);
+            const muteKey = getMuteKeyFromComment({ senderId: m.senderId, authorName: m.senderName });
+            if (muteKey) {
+              const isMuted = mutedMap.has(muteKey);
               const muteBtn = document.createElement("button");
               muteBtn.type = "button";
               muteBtn.className = "btn btn-warn";
               muteBtn.textContent = isMuted ? "Unmute" : "Mute";
               muteBtn.addEventListener("click", async () => {
                 try {
-                  if (mutedMap.has(m.senderId)) {
-                    await deleteDoc(doc(db, "veda_muted", m.senderId));
+                  if (mutedMap.has(muteKey)) {
+                    await deleteDoc(doc(db, "veda_muted", muteKey));
                   } else {
-                    await setDoc(doc(db, "veda_muted", m.senderId), {
+                    await setDoc(doc(db, "veda_muted", muteKey), {
                       name: m.senderName || "User",
                       mutedAt: serverTimestamp()
                     });
@@ -1840,6 +1972,7 @@
       }
     });
 
+    // VIDEOS & SHORT VIDEOS + LIKE + COMMENT + MUTE + DELETE
     function extractYouTubeId(input) {
       const clean = (input || "").trim();
       if (/^[a-zA-Z0-9_-]{11}$/.test(clean)) return clean;
@@ -1920,18 +2053,19 @@
           right.appendChild(time);
 
           if (isAdmin) {
-            if (c.senderId) {
-              const isMuted = mutedMap.has(c.senderId);
+            const muteKey = getMuteKeyFromComment(c);
+            if (muteKey) {
+              const isMuted = mutedMap.has(muteKey);
               const muteBtn = document.createElement("button");
               muteBtn.type = "button";
               muteBtn.className = "btn btn-warn";
               muteBtn.textContent = isMuted ? "Unmute" : "Mute";
               muteBtn.addEventListener("click", async () => {
                 try {
-                  if (mutedMap.has(c.senderId)) {
-                    await deleteDoc(doc(db, "veda_muted", c.senderId));
+                  if (mutedMap.has(muteKey)) {
+                    await deleteDoc(doc(db, "veda_muted", muteKey));
                   } else {
-                    await setDoc(doc(db, "veda_muted", c.senderId), {
+                    await setDoc(doc(db, "veda_muted", muteKey), {
                       name: c.authorName || "User",
                       mutedAt: serverTimestamp()
                     });
