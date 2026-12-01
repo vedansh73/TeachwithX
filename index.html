@@ -407,6 +407,23 @@
       background: currentColor;
     }
 
+    .admin-live-box {
+      display: none;
+      background: var(--surface);
+      border: 1px solid #bfdbfe;
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .admin-live-box.open { display: block; animation: popIn 0.24s var(--ease) both; }
+
+    .admin-live-controls {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
     .live-video-wrap {
       position: relative;
       width: 100%;
@@ -416,12 +433,26 @@
       overflow: hidden;
     }
 
-    .live-video-wrap video {
+    .live-video-wrap iframe {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
-      display: block;
-      object-fit: contain;
+      border: 0;
+    }
+
+    .live-offline-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      color: #e2e8f0;
       background: #0f172a;
+      padding: 20px;
+      text-align: center;
     }
 
     .pinned-banner {
@@ -932,6 +963,7 @@
     @media (max-width: 960px) {
       .course-layout, .admin-grid, .info-grid, .stats-grid { grid-template-columns: 1fr; }
       .course-sidebar { position: static; }
+      .admin-live-controls { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 600px) {
@@ -1055,27 +1087,37 @@
     </div>
   </section>
 
-  <!-- PAGE 1: DEDICATED LIVE STREAM PAGE -->
+  <!-- PAGE 1: DEDICATED LIVE STREAM PAGE (YOUTUBE LIVE ID + ONLINE/OFFLINE) -->
   <section id="page-live" class="page-view">
     <div class="container">
       <div class="live-card">
         <div class="live-top-bar">
           <div>
             <h2 style="font-size:1.45rem;">VEDA Live Broadcast</h2>
-            <p style="color:var(--muted); font-size:0.88rem;">Live HLS Stream Room</p>
+            <p style="color:var(--muted); font-size:0.88rem;" id="liveSubtitleInfo">Live Stream Room</p>
           </div>
           <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
             <span id="liveStatusBadge" class="live-status-pill offline">
               <span class="live-dot"></span>
               <span id="liveStatusText">Offline</span>
             </span>
-            <button type="button" class="btn btn-outline" id="refreshLiveBtn">Check Stream</button>
-            <button type="button" class="btn btn-warn" id="toggleLiveOverrideBtn" style="display:none;">Set Online / Offline</button>
           </div>
         </div>
 
-        <div class="live-video-wrap">
-          <video id="liveVideoPlayer" controls playsinline autoplay muted></video>
+        <div class="admin-live-box" id="adminLiveBox">
+          <strong style="font-size:0.9rem;">Admin Live Control — Enter YouTube Live ID / URL &amp; Set Active Status</strong>
+          <div class="admin-live-controls">
+            <input type="text" id="liveYtIdInput" placeholder="Enter YouTube Live Video ID (11 chars) or Live Link..." />
+            <button type="button" class="btn btn-primary" id="saveLiveActiveBtn">Set Live Active</button>
+            <button type="button" class="btn btn-danger" id="setLiveOfflineBtn">Set Offline</button>
+          </div>
+        </div>
+
+        <div class="live-video-wrap" id="liveVideoWrap">
+          <div class="live-offline-placeholder" id="liveOfflineBox">
+            <strong style="font-size:1.05rem;">Stream is currently Offline</strong>
+            <span style="font-size:0.86rem; color:#94a3b8;">Admin can set a Live Video ID to activate the stream.</span>
+          </div>
         </div>
 
         <div class="action-bar">
@@ -1221,7 +1263,6 @@
     </div>
   </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
     import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-analytics.js";
@@ -1232,7 +1273,6 @@
     } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
     const ADMIN_UID = "dWCG8hK7BUTD1hcvk3NVqSg7pJA2";
-    const LIVE_HLS_URL = "https://livepeercdn.studio/hls/b91557omqedsswdu/index.m3u8";
 
     const firebaseConfig = {
       apiKey: "AIzaSyDbssJ37MopwWHijjihNYvyQyKcGd9nEW4",
@@ -1261,10 +1301,6 @@
       if (target) target.classList.add("active");
       tabButtons.forEach((b) => b.classList.toggle("active", b.dataset.page === pageName));
       window.scrollTo({ top: 0, behavior: "smooth" });
-      if (pageName === "live") {
-        initLivePlayer();
-        checkStreamOnlineStatus();
-      }
     }
 
     tabButtons.forEach((btn) => btn.addEventListener("click", () => switchPage(btn.dataset.page)));
@@ -1422,91 +1458,109 @@
       return ts.toDate().toLocaleString([], { dateStyle: "short", timeStyle: "short" });
     }
 
-    // DEDICATED LIVE STREAM PAGE (HLS + ONLINE/OFFLINE + LIKE + REAL-TIME COMMENTS + PIN)
-    const liveVideo = document.getElementById("liveVideoPlayer");
+    function extractYouTubeId(input) {
+      const clean = (input || "").trim();
+      if (/^[a-zA-Z0-9_-]{11}$/.test(clean)) return clean;
+      const patterns = [
+        /(?:youtube\.com\/watch\?v=|youtube\.com\/embed\/|youtube\.com\/v\/|youtube\.com\/shorts\/|youtube\.com\/live\/)([a-zA-Z0-9_-]{11})/,
+        /youtu\.be\/([a-zA-Z0-9_-]{11})/,
+        /[?&]v=([a-zA-Z0-9_-]{11})/
+      ];
+      for (const re of patterns) {
+        const m = clean.match(re);
+        if (m && m[1]) return m[1];
+      }
+      return null;
+    }
+
+    // DEDICATED LIVE STREAM PAGE (ADMIN YOUTUBE LIVE ID + ACTIVE/OFFLINE + LIKE + COMMENTS + PIN)
+    const adminLiveBox = document.getElementById("adminLiveBox");
+    const liveYtIdInput = document.getElementById("liveYtIdInput");
+    const saveLiveActiveBtn = document.getElementById("saveLiveActiveBtn");
+    const setLiveOfflineBtn = document.getElementById("setLiveOfflineBtn");
+    const liveVideoWrap = document.getElementById("liveVideoWrap");
     const liveStatusBadge = document.getElementById("liveStatusBadge");
     const liveStatusText = document.getElementById("liveStatusText");
-    const toggleLiveOverrideBtn = document.getElementById("toggleLiveOverrideBtn");
-    let hlsInstance = null;
-    let streamReachable = false;
-    let adminForceOffline = false;
+    const liveSubtitleInfo = document.getElementById("liveSubtitleInfo");
 
-    function setLiveBadgeState(isOnline) {
-      liveStatusBadge.classList.toggle("online", isOnline);
-      liveStatusBadge.classList.toggle("offline", !isOnline);
-      liveStatusText.textContent = isOnline ? "Online" : "Offline";
-    }
+    const LIVE_CONFIG_REF = doc(db, "live_stream_config", "main");
+    let currentLiveState = { isActive: false, ytId: "" };
 
-    async function checkStreamOnlineStatus() {
-      try {
-        const res = await fetch(LIVE_HLS_URL, { cache: "no-store" });
-        const txt = await res.text();
-        streamReachable = res.ok && txt.includes("#EXTM3U");
-      } catch {
-        streamReachable = false;
-      }
-      setLiveBadgeState(streamReachable && !adminForceOffline);
-    }
+    function renderLivePlayer(state) {
+      const active = Boolean(state && state.isActive && state.ytId);
+      liveStatusBadge.classList.toggle("online", active);
+      liveStatusBadge.classList.toggle("offline", !active);
+      liveStatusText.textContent = active ? "Online (Live)" : "Offline";
+      liveSubtitleInfo.textContent = active
+        ? `Active Live Video ID: ${state.ytId}`
+        : "No active live stream right now";
 
-    function initLivePlayer() {
-      if (window.Hls && window.Hls.isSupported()) {
-        if (!hlsInstance) {
-          hlsInstance = new window.Hls({ enableWorker: true, lowLatencyMode: true });
-          hlsInstance.loadSource(LIVE_HLS_URL);
-          hlsInstance.attachMedia(liveVideo);
-          hlsInstance.on(window.Hls.Events.MANIFEST_PARSED, () => {
-            streamReachable = true;
-            setLiveBadgeState(!adminForceOffline);
-            liveVideo.play().catch(() => {});
-          });
-          hlsInstance.on(window.Hls.Events.ERROR, (_, data) => {
-            if (data && data.fatal) {
-              streamReachable = false;
-              setLiveBadgeState(false);
-            }
-          });
-        } else {
-          hlsInstance.startLoad();
+      const existingIframe = liveVideoWrap.querySelector("iframe");
+      if (active) {
+        const targetSrc = `https://www.youtube.com/embed/${encodeURIComponent(state.ytId)}?autoplay=1&rel=0`;
+        if (!existingIframe || existingIframe.src !== targetSrc) {
+          liveVideoWrap.innerHTML = `<iframe src="${targetSrc}" title="VEDA Live Stream" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
         }
-      } else if (liveVideo.canPlayType("application/vnd.apple.mpegurl")) {
-        liveVideo.src = LIVE_HLS_URL;
-        liveVideo.addEventListener("loadedmetadata", () => {
-          streamReachable = true;
-          setLiveBadgeState(!adminForceOffline);
-          liveVideo.play().catch(() => {});
-        });
+      } else {
+        liveVideoWrap.innerHTML = `
+          <div class="live-offline-placeholder" id="liveOfflineBox">
+            <strong style="font-size:1.05rem;">Stream is currently Offline</strong>
+            <span style="font-size:0.86rem; color:#94a3b8;">Admin can enter a YouTube Live ID and click Set Live Active.</span>
+          </div>
+        `;
       }
     }
 
-    document.getElementById("refreshLiveBtn").addEventListener("click", () => {
-      initLivePlayer();
-      checkStreamOnlineStatus();
+    onSnapshot(
+      LIVE_CONFIG_REF,
+      (snap) => {
+        if (snap.exists()) {
+          const d = snap.data();
+          currentLiveState = {
+            isActive: Boolean(d.isActive),
+            ytId: String(d.ytId || "").trim()
+          };
+          if (document.activeElement !== liveYtIdInput && currentLiveState.ytId) {
+            liveYtIdInput.value = currentLiveState.ytId;
+          }
+        } else {
+          currentLiveState = { isActive: false, ytId: "" };
+        }
+        renderLivePlayer(currentLiveState);
+      },
+      () => renderLivePlayer(currentLiveState)
+    );
+
+    saveLiveActiveBtn.addEventListener("click", async () => {
+      if (!isAdmin) return alert("Only Admin can set live active.");
+      const parsedId = extractYouTubeId(liveYtIdInput.value);
+      if (!parsedId) {
+        return alert("Please enter a valid 11-character YouTube Live ID or YouTube Live link.");
+      }
+      try {
+        await setDoc(LIVE_CONFIG_REF, {
+          isActive: true,
+          ytId: parsedId,
+          updatedAt: serverTimestamp()
+        }, { merge: true });
+        liveYtIdInput.value = parsedId;
+        alert("Live stream is now Active!");
+      } catch (err) {
+        alert("Failed to activate live: " + err.message);
+      }
     });
 
-    toggleLiveOverrideBtn.addEventListener("click", async () => {
-      if (!isAdmin) return;
-      adminForceOffline = !adminForceOffline;
+    setLiveOfflineBtn.addEventListener("click", async () => {
+      if (!isAdmin) return alert("Only Admin can set live offline.");
       try {
-        await setDoc(doc(db, "live_stream_status", "main"), {
-          forceOffline: adminForceOffline,
+        await setDoc(LIVE_CONFIG_REF, {
+          isActive: false,
           updatedAt: serverTimestamp()
         }, { merge: true });
       } catch (err) {
-        alert("Status update error: " + err.message);
+        alert("Failed to set offline: " + err.message);
       }
-      setLiveBadgeState(streamReachable && !adminForceOffline);
     });
-
-    onSnapshot(
-      doc(db, "live_stream_status", "main"),
-      (snap) => {
-        if (snap.exists()) {
-          adminForceOffline = Boolean(snap.data().forceOffline);
-        }
-        setLiveBadgeState(streamReachable && !adminForceOffline);
-      },
-      () => {}
-    );
 
     const liveLikeBtn = document.getElementById("liveLikeBtn");
     const LIVE_DOC_REF = doc(db, "live_stream_meta", "main");
@@ -1610,9 +1664,7 @@
                 }
               }
               await updateDoc(doc(db, "live_comments", c.id), { pinned: nextPinned });
-            } catch (err) {
-              alert("Pin action failed: " + err.message);
-            }
+            } catch (err) { alert("Pin action failed: " + err.message); }
           });
           right.appendChild(pinBtn);
 
@@ -2262,13 +2314,13 @@
         badge.classList.add("admin");
         panel.classList.add("open");
         logoutBtn.style.display = "inline-flex";
-        toggleLiveOverrideBtn.style.display = "inline-flex";
+        adminLiveBox.classList.add("open");
       } else {
         badge.textContent = "Viewer";
         badge.classList.remove("admin");
         panel.classList.remove("open");
         logoutBtn.style.display = "none";
-        toggleLiveOverrideBtn.style.display = "none";
+        adminLiveBox.classList.remove("open");
       }
       updateMuteUI();
       renderMediaLists();
@@ -2473,21 +2525,6 @@
     });
 
     // VIDEOS & SHORT VIDEOS + LIKE + COMMENT + PIN + MUTE + DELETE
-    function extractYouTubeId(input) {
-      const clean = (input || "").trim();
-      if (/^[a-zA-Z0-9_-]{11}$/.test(clean)) return clean;
-      const patterns = [
-        /(?:youtube\.com\/watch\?v=|youtube\.com\/embed\/|youtube\.com\/v\/|youtube\.com\/shorts\/|youtube\.com\/live\/)([a-zA-Z0-9_-]{11})/,
-        /youtu\.be\/([a-zA-Z0-9_-]{11})/,
-        /[?&]v=([a-zA-Z0-9_-]{11})/
-      ];
-      for (const re of patterns) {
-        const m = clean.match(re);
-        if (m && m[1]) return m[1];
-      }
-      return null;
-    }
-
     document.getElementById("addMediaForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!isAdmin) return alert("Only Admin can publish.");
