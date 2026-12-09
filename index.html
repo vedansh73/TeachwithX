@@ -183,6 +183,18 @@
       border-color: #93c5fd;
     }
 
+    .badge.cat-tag {
+      background: #f1f5f9;
+      color: #334155;
+      border-color: #cbd5e1;
+    }
+
+    .badge.cat-home {
+      background: #dcfce7;
+      color: #15803d;
+      border-color: #86efac;
+    }
+
     .page-tabs {
       display: flex;
       align-items: center;
@@ -246,6 +258,28 @@
       color: var(--primary);
       border-color: #93c5fd;
     }
+
+    .cat-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 18px;
+    }
+
+    .cat-pill-btn {
+      background: #fff;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s var(--ease);
+    }
+
+    .cat-pill-btn:hover { color: var(--text); background: var(--surface); }
+    .cat-pill-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
     .btn-danger {
       background: var(--danger-soft);
@@ -519,7 +553,7 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
-      max-height: 210px;
+      max-height: 220px;
       overflow-y: auto;
     }
 
@@ -541,7 +575,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
 
     .toolbar-right {
@@ -606,7 +640,7 @@
 
     .video-body { padding: 15px; display: flex; flex-direction: column; gap: 10px; }
     .video-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-    .video-title-wrap { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .video-title-wrap { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .video-title { font-size: 1.04rem; font-weight: 700; }
     .video-admin-actions { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; flex-shrink: 0; }
     .video-desc { color: var(--muted); font-size: 0.88rem; white-space: pre-wrap; }
@@ -1084,6 +1118,15 @@
               <option value="video">Video (16:9)</option>
               <option value="short">Short Video (9:16)</option>
             </select>
+            <select id="mediaCategory" required>
+              <option value="Home">Home (Shows first on Home tab)</option>
+              <option value="Ethical Hacking">Ethical Hacking</option>
+              <option value="Hardware">Hardware</option>
+              <option value="Development">Development</option>
+              <option value="Coding">Coding</option>
+              <option value="AI">AI</option>
+              <option value="Other">Other</option>
+            </select>
             <input type="text" id="vidTitle" placeholder="Title *" required />
             <input type="text" id="vidUrlOrId" placeholder="YouTube Link / Shorts Link or 11-char ID *" required />
             <textarea id="vidDesc" rows="2" placeholder="Description (optional)"></textarea>
@@ -1106,7 +1149,7 @@
         </div>
 
         <div class="admin-card">
-          <h4>Muted Users</h4>
+          <h4>Muted Users (Admin Controlled)</h4>
           <div class="muted-list" id="mutedUsersList">
             <div style="color:var(--muted); font-size:0.85rem;">No muted users right now.</div>
           </div>
@@ -1149,7 +1192,7 @@
       </div>
 
       <div class="home-section-head">
-        <h2>Latest Featured</h2>
+        <h2>Home Featured</h2>
         <button type="button" class="btn btn-outline" data-page="videos">View All Videos</button>
       </div>
       <div class="videos-grid" id="homeFeaturedGrid"></div>
@@ -1202,6 +1245,10 @@
         </div>
 
         <div class="comments-box always-open">
+          <div class="mute-banner" id="liveMuteBanner" style="margin-bottom:8px;">
+            You are muted by Admin. You cannot post comments or messages.
+          </div>
+
           <div class="profile-row">
             <input type="text" id="liveNameInput" class="viewer-name-input" placeholder="Unique Name *" maxlength="30" />
             <input type="url" id="liveDpInput" class="viewer-dp-input" placeholder="Logo / DP URL (optional)" />
@@ -1209,7 +1256,7 @@
 
           <form id="liveCommentForm" class="comment-form">
             <input type="text" id="liveCommentInput" placeholder="Write a live comment..." maxlength="600" required />
-            <button type="submit" class="btn btn-primary">Post</button>
+            <button type="submit" class="btn btn-primary" id="liveCommentSubmitBtn">Post</button>
           </form>
 
           <div class="comments-list" id="liveCommentsList">
@@ -1230,8 +1277,9 @@
           <input type="search" id="searchVideosInput" class="search-box" placeholder="Search videos..." />
         </div>
       </div>
+      <div class="cat-filter-bar" id="videoCategoryFilterBar"></div>
       <div class="videos-grid" id="videosGrid"></div>
-      <div class="empty-box" id="emptyVideos" style="display:none;">No videos published yet.</div>
+      <div class="empty-box" id="emptyVideos" style="display:none;">No videos found in this category.</div>
     </div>
   </section>
 
@@ -1245,8 +1293,9 @@
           <input type="search" id="searchShortsInput" class="search-box" placeholder="Search short videos..." />
         </div>
       </div>
+      <div class="cat-filter-bar" id="shortCategoryFilterBar"></div>
       <div class="shorts-grid" id="shortsGrid"></div>
-      <div class="empty-box" id="emptyShorts" style="display:none;">No short videos published yet.</div>
+      <div class="empty-box" id="emptyShorts" style="display:none;">No short videos found in this category.</div>
     </div>
   </section>
 
@@ -1314,7 +1363,7 @@
       </div>
 
       <div class="mute-banner" id="muteBanner">
-        You are currently muted and cannot send messages (even if you change your name).
+        You are muted by Admin and cannot send messages or comments (even if you change your name).
       </div>
 
       <form id="chatForm" style="display:flex; gap:8px;">
@@ -1324,7 +1373,7 @@
     </div>
   </div>
 
-  <!-- HARDENED ADMIN LOGIN MODAL -->
+  <!-- HARDENED ADMIN LOGIN MODAL (2 ATTEMPTS -> 48H LOCK) -->
   <div class="modal" id="loginModal">
     <div class="modal-card" style="max-width: 420px;">
       <div class="modal-head">
@@ -1363,6 +1412,15 @@
         <select id="editMediaType">
           <option value="video">Video (16:9)</option>
           <option value="short">Short Video (9:16)</option>
+        </select>
+        <select id="editMediaCategory" required>
+          <option value="Home">Home (Shows first on Home tab)</option>
+          <option value="Ethical Hacking">Ethical Hacking</option>
+          <option value="Hardware">Hardware</option>
+          <option value="Development">Development</option>
+          <option value="Coding">Coding</option>
+          <option value="AI">AI</option>
+          <option value="Other">Other</option>
         </select>
         <input type="text" id="editMediaTitle" placeholder="Title *" required />
         <input type="text" id="editMediaUrlOrId" placeholder="YouTube Link or 11-char ID *" required />
@@ -1403,10 +1461,20 @@
     } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
     const ADMIN_UID = "dWCG8hK7BUTD1hcvk3NVqSg7pJA2";
-    const REQUIRED_2FA_PIN = "739418"; // Change to your private 6-digit 2FA PIN
+    const REQUIRED_2FA_PIN = "739418";
     const MAX_LOGIN_FAILS = 2;
     const LOCK_48H_MS = 48 * 60 * 60 * 1000;
     const LOCK_STORAGE_KEY = "vedahub_admin_48h_lock_v1";
+
+    const VIDEO_CATEGORIES = [
+      "Home",
+      "Ethical Hacking",
+      "Hardware",
+      "Development",
+      "Coding",
+      "AI",
+      "Other"
+    ];
 
     const firebaseConfig = {
       apiKey: "AIzaSyDbssJ37MopwWHijjihNYvyQyKcGd9nEW4",
@@ -1444,7 +1512,7 @@
       }
     });
 
-    // SHARED STATE & HELPERS
+    // SHARED STATE & MUTE HELPERS
     let isAdmin = false;
     let allMedia = [];
     let mutedMap = new Map();
@@ -1452,6 +1520,8 @@
     let customCourses = [];
     let onlyPinnedVideos = false;
     let onlyPinnedShorts = false;
+    let selectedVideoCategory = "All";
+    let selectedShortCategory = "All";
 
     const SENDER_ID_KEY = "vh_sender_uid_v1";
     function getSenderId() {
@@ -1475,34 +1545,58 @@
       localStorage.setItem(PROGRESS_KEY, JSON.stringify([...s]));
     }
 
-    function getMuteKeyFromComment(c) {
-      if (c && c.senderId) return String(c.senderId);
-      const cleanAuthor = ((c && c.authorName) || "").trim().toLowerCase();
-      return cleanAuthor ? `name:${cleanAuthor}` : "";
-    }
-
-    function isCurrentUserMuted() {
-      if (isAdmin) return false;
-      const profName = ((getProfile && getProfile().name) || "").trim().toLowerCase();
-      return (
-        mutedMap.has(MY_SENDER_ID) ||
-        (profName && mutedMap.has(`name:${profName}`))
-      );
-    }
-
-    function blockIfMuted() {
-      if (isCurrentUserMuted()) {
-        updateMuteUI();
-        alert("You are muted and cannot post or message (even if you change your name).");
-        return true;
+    function getMuteKeyFromItem(item) {
+      if (item && typeof item.senderId === "string" && item.senderId.trim()) {
+        return item.senderId.trim();
       }
-      return false;
+      const cleanAuthor = ((item && (item.authorName || item.senderName)) || "").trim().toLowerCase();
+      return cleanAuthor ? `name:${cleanAuthor}` : "";
     }
 
     const PROFILE_KEY = "vh_viewer_profile_v1";
     function getProfile() {
       try { return JSON.parse(localStorage.getItem(PROFILE_KEY)) || { name: "", dp: "" }; }
       catch { return { name: "", dp: "" }; }
+    }
+
+    function isCurrentUserMuted() {
+      if (isAdmin) return false;
+      const profName = (getProfile().name || "").trim().toLowerCase();
+      if (mutedMap.has(MY_SENDER_ID)) return true;
+      if (profName && mutedMap.has(`name:${profName}`)) return true;
+      for (const [, info] of mutedMap.entries()) {
+        if (info && typeof info.senderId === "string" && info.senderId === MY_SENDER_ID) {
+          return true;
+        }
+      }
+      return false;
+    }
+
+    function updateMuteUI() {
+      const amIMuted = isCurrentUserMuted();
+      const chatBanner = document.getElementById("muteBanner");
+      const liveBanner = document.getElementById("liveMuteBanner");
+      if (chatBanner) chatBanner.classList.toggle("show", amIMuted);
+      if (liveBanner) liveBanner.classList.toggle("show", amIMuted);
+
+      const chatInput = document.getElementById("chatMsgInput");
+      const chatSendBtn = document.getElementById("chatSendBtn");
+      const liveInput = document.getElementById("liveCommentInput");
+      const liveBtn = document.getElementById("liveCommentSubmitBtn");
+
+      if (chatInput) chatInput.disabled = amIMuted;
+      if (chatSendBtn) chatSendBtn.disabled = amIMuted;
+      if (liveInput) liveInput.disabled = amIMuted;
+      if (liveBtn) liveBtn.disabled = amIMuted;
+    }
+
+    function blockIfMuted() {
+      if (isCurrentUserMuted()) {
+        updateMuteUI();
+        alert("Aap Admin dwara mute hain aur comment ya message nahi kar sakte (apne aap ko unmute nahi kar sakte).");
+        return true;
+      }
+      return false;
     }
 
     function syncNameInputs(cleanName, cleanDp) {
@@ -1519,6 +1613,7 @@
       const cleanDp = (dp || "").trim();
       localStorage.setItem(PROFILE_KEY, JSON.stringify({ name: cleanName, dp: cleanDp }));
       syncNameInputs(cleanName, cleanDp);
+      updateMuteUI();
     }
 
     async function claimUniqueName(rawName, rawDp = "") {
@@ -1553,6 +1648,25 @@
       }
     }
 
+    async function toggleMuteUser(muteKey, displayName, rawSenderId = "") {
+      if (!isAdmin) return alert("Sirf Admin hi kisi user ko mute ya unmute kar sakta hai.");
+      if (!muteKey) return alert("User identifier missing.");
+      try {
+        if (mutedMap.has(muteKey)) {
+          await deleteDoc(doc(db, "veda_muted", muteKey));
+        } else {
+          await setDoc(doc(db, "veda_muted", muteKey), {
+            name: displayName || "User",
+            senderId: rawSenderId || (muteKey.startsWith("name:") ? "" : muteKey),
+            mutedBy: ADMIN_UID,
+            mutedAt: serverTimestamp()
+          });
+        }
+      } catch (err) {
+        alert("Mute action failed: " + err.message);
+      }
+    }
+
     const LIKED_KEY = "vh_liked_ids_v1";
     function getLikedSet() {
       try { return new Set(JSON.parse(localStorage.getItem(LIKED_KEY)) || []); }
@@ -1577,6 +1691,11 @@
         .replaceAll("<", "&lt;")
         .replaceAll(">", "&gt;")
         .replaceAll('"', "&quot;");
+    }
+
+    function normalizeCategory(cat) {
+      const clean = String(cat || "").trim();
+      return VIDEO_CATEGORIES.includes(clean) ? clean : "Other";
     }
 
     function makeAvatar(name, logoUrl) {
@@ -1815,25 +1934,14 @@
           });
           right.appendChild(pinBtn);
 
-          const muteKey = getMuteKeyFromComment(c);
+          const muteKey = getMuteKeyFromItem(c);
           if (muteKey) {
             const isMuted = mutedMap.has(muteKey);
             const muteBtn = document.createElement("button");
             muteBtn.type = "button";
             muteBtn.className = "btn btn-warn";
             muteBtn.textContent = isMuted ? "Unmute" : "Mute";
-            muteBtn.addEventListener("click", async () => {
-              try {
-                if (mutedMap.has(muteKey)) {
-                  await deleteDoc(doc(db, "veda_muted", muteKey));
-                } else {
-                  await setDoc(doc(db, "veda_muted", muteKey), {
-                    name: c.authorName || "User",
-                    mutedAt: serverTimestamp()
-                  });
-                }
-              } catch (err) { alert("Mute action failed: " + err.message); }
-            });
+            muteBtn.addEventListener("click", () => toggleMuteUser(muteKey, c.authorName || "User", c.senderId || ""));
             right.appendChild(muteBtn);
           }
 
@@ -1884,6 +1992,7 @@
 
       const ok = await claimUniqueName(liveNameInput.value, authorDp);
       if (!ok) return;
+      if (blockIfMuted()) return;
       const lockedName = getProfile().name;
 
       try {
@@ -2220,6 +2329,7 @@
               ansBtn.disabled = true;
               const ok = await claimUniqueName(ansAuthor.value, prof.dp);
               if (!ok) { ansBtn.disabled = false; return; }
+              if (blockIfMuted()) { ansBtn.disabled = false; return; }
               const lockedName = getProfile().name;
               try {
                 await addDoc(collection(db, "course_questions", item.id, "answers"), {
@@ -2278,6 +2388,7 @@
               cBtn.disabled = true;
               const ok = await claimUniqueName(cAuthor.value, prof.dp);
               if (!ok) { cBtn.disabled = false; return; }
+              if (blockIfMuted()) { cBtn.disabled = false; return; }
               const lockedName = getProfile().name;
               try {
                 await addDoc(collection(db, "course_questions", item.id, "comments"), {
@@ -2305,6 +2416,19 @@
             card.appendChild(cWrap);
 
             if (isAdmin) {
+              const muteKey = getMuteKeyFromItem(item);
+              if (muteKey) {
+                const isMuted = mutedMap.has(muteKey);
+                const muteQ = document.createElement("button");
+                muteQ.type = "button";
+                muteQ.className = "btn btn-warn";
+                muteQ.style.marginTop = "10px";
+                muteQ.style.marginRight = "6px";
+                muteQ.textContent = isMuted ? "Unmute User" : "Mute User";
+                muteQ.addEventListener("click", () => toggleMuteUser(muteKey, item.authorName || "User", item.senderId || ""));
+                card.appendChild(muteQ);
+              }
+
               const delQ = document.createElement("button");
               delQ.type = "button";
               delQ.className = "btn btn-danger";
@@ -2429,6 +2553,7 @@
         if (!question) return;
         const ok = await claimUniqueName(document.getElementById("qAuthorInput").value, getProfile().dp);
         if (!ok) return;
+        if (blockIfMuted()) return;
         const lockedName = getProfile().name;
         try {
           await addDoc(collection(db, "course_questions"), {
@@ -2514,7 +2639,7 @@
       }
     );
 
-    // HARDENED ADMIN LOGIN
+    // HARDENED ADMIN LOGIN (2 WRONG ATTEMPTS -> 48H LOCK)
     let logoClicks = 0;
     let clickTimer = null;
     const loginModal = document.getElementById("loginModal");
@@ -2535,11 +2660,20 @@
       const now = Date.now();
       const notice = document.getElementById("secLockNotice");
       const submitBtn = document.getElementById("secLoginSubmitBtn");
+      const emailEl = document.getElementById("adminEmail");
+      const passEl = document.getElementById("adminPassword");
+      const capEl = document.getElementById("secCaptchaInput");
+      const pinEl = document.getElementById("sec2faPin");
 
       if (st.until && now < st.until) {
-        const hrs = Math.ceil((st.until - now) / (1000 * 60 * 60));
-        notice.textContent = `LOCKED: 2 wrong attempts ke baad admin login ${hrs}h (2 din) ke liye blocked hai.`;
+        const remMs = st.until - now;
+        const hrs = Math.ceil(remMs / (1000 * 60 * 60));
+        notice.textContent = `LOCKED: 2 wrong attempts ke baad admin login ${hrs}h (2 days / 48 hours) ke liye block hai. Tab tak attempt nahi kar sakte.`;
         submitBtn.disabled = true;
+        emailEl.disabled = true;
+        passEl.disabled = true;
+        capEl.disabled = true;
+        pinEl.disabled = true;
         return true;
       }
       if (st.until && now >= st.until) {
@@ -2547,6 +2681,10 @@
       }
       notice.textContent = "";
       submitBtn.disabled = false;
+      emailEl.disabled = false;
+      passEl.disabled = false;
+      capEl.disabled = false;
+      pinEl.disabled = false;
       return false;
     }
 
@@ -2602,7 +2740,7 @@
         saveLockState(st);
         syncLockGateUI();
         document.getElementById("secErrorMsg").textContent =
-          "2 galat attempts! Admin login 2 din (48 hours) ke liye block ho gaya hai.";
+          "2 wrong attempts! Admin login 2 days (48 hours) ke liye mute/block ho gaya hai.";
       } else {
         saveLockState(st);
         document.getElementById("secErrorMsg").textContent =
@@ -2715,6 +2853,7 @@
     liveDpInput.value = initProf.dp;
 
     function openChat() {
+      updateMuteUI();
       chatModal.classList.add("open");
       document.getElementById("chatFeed").scrollTop = document.getElementById("chatFeed").scrollHeight;
     }
@@ -2723,13 +2862,6 @@
     document.getElementById("commChatBtn").addEventListener("click", openChat);
     document.getElementById("closeChatBtn").addEventListener("click", () => chatModal.classList.remove("open"));
 
-    function updateMuteUI() {
-      const amIMuted = isCurrentUserMuted();
-      document.getElementById("muteBanner").classList.toggle("show", amIMuted);
-      document.getElementById("chatMsgInput").disabled = amIMuted;
-      document.getElementById("chatSendBtn").disabled = amIMuted;
-    }
-
     function renderMutedList() {
       const box = document.getElementById("mutedUsersList");
       box.innerHTML = "";
@@ -2737,25 +2869,25 @@
         box.innerHTML = `<div style="color:var(--muted); font-size:0.85rem;">No muted users right now.</div>`;
         return;
       }
-      mutedMap.forEach((info, uid) => {
+      mutedMap.forEach((info, muteId) => {
         const row = document.createElement("div");
         row.className = "muted-item";
         const label = document.createElement("span");
-        label.textContent = `${info.name || "User"} (${uid.slice(0, 12)}...)`;
-
-        const unmuteBtn = document.createElement("button");
-        unmuteBtn.type = "button";
-        unmuteBtn.className = "btn btn-outline";
-        unmuteBtn.style.padding = "4px 9px";
-        unmuteBtn.style.fontSize = "0.78rem";
-        unmuteBtn.textContent = "Unmute";
-        unmuteBtn.addEventListener("click", async () => {
-          try { await deleteDoc(doc(db, "veda_muted", uid)); }
-          catch (err) { alert("Unmute failed: " + err.message); }
-        });
+        label.textContent = `${info.name || "User"} (${String(muteId).slice(0, 14)})`;
 
         row.appendChild(label);
-        row.appendChild(unmuteBtn);
+
+        if (isAdmin) {
+          const unmuteBtn = document.createElement("button");
+          unmuteBtn.type = "button";
+          unmuteBtn.className = "btn btn-outline";
+          unmuteBtn.style.padding = "4px 9px";
+          unmuteBtn.style.fontSize = "0.78rem";
+          unmuteBtn.textContent = "Unmute";
+          unmuteBtn.addEventListener("click", () => toggleMuteUser(muteId, info.name || "User", info.senderId || ""));
+          row.appendChild(unmuteBtn);
+        }
+
         box.appendChild(row);
       });
     }
@@ -2773,7 +2905,7 @@
 
     if (window.location.protocol === "file:") {
       document.getElementById("chatFeed").innerHTML =
-        `<div style="color:#dc2626; font-size:0.86rem;">Open via http://localhost or GitHub Pages instead of file:// so Firebase messages load cleanly.</div>`;
+        `<div style="color:#dc2626; font-size:0.86rem;">Open via http://localhost or hosted URL instead of file:// so Firebase messages load cleanly.</div>`;
     }
 
     onSnapshot(
@@ -2812,25 +2944,14 @@
           controls.appendChild(time);
 
           if (isAdmin) {
-            const muteKey = getMuteKeyFromComment({ senderId: m.senderId, authorName: m.senderName });
+            const muteKey = getMuteKeyFromItem(m);
             if (muteKey) {
               const isMuted = mutedMap.has(muteKey);
               const muteBtn = document.createElement("button");
               muteBtn.type = "button";
               muteBtn.className = "btn btn-warn";
               muteBtn.textContent = isMuted ? "Unmute" : "Mute";
-              muteBtn.addEventListener("click", async () => {
-                try {
-                  if (mutedMap.has(muteKey)) {
-                    await deleteDoc(doc(db, "veda_muted", muteKey));
-                  } else {
-                    await setDoc(doc(db, "veda_muted", muteKey), {
-                      name: m.senderName || "User",
-                      mutedAt: serverTimestamp()
-                    });
-                  }
-                } catch (err) { alert("Mute action failed: " + err.message); }
-              });
+              muteBtn.addEventListener("click", () => toggleMuteUser(muteKey, m.senderName || "User", m.senderId || ""));
               controls.appendChild(muteBtn);
             }
 
@@ -2880,6 +3001,7 @@
       sendBtn.disabled = true;
       const ok = await claimUniqueName(chatNameInput.value, senderLogo);
       if (!ok) { updateMuteUI(); return; }
+      if (blockIfMuted()) { updateMuteUI(); return; }
       const lockedName = getProfile().name;
 
       try {
@@ -2898,12 +3020,45 @@
       }
     });
 
-    // VIDEOS & SHORT VIDEOS
+    // VIDEOS & SHORT VIDEOS + CATEGORY FILTERING + HOME PRIORITY
     const editMediaModal = document.getElementById("editMediaModal");
+
+    function renderCategoryFilterBars() {
+      const filterOptions = ["All", ...VIDEO_CATEGORIES];
+
+      const vBar = document.getElementById("videoCategoryFilterBar");
+      vBar.innerHTML = "";
+      filterOptions.forEach((cat) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "cat-pill-btn" + (selectedVideoCategory === cat ? " active" : "");
+        btn.textContent = cat;
+        btn.addEventListener("click", () => {
+          selectedVideoCategory = cat;
+          renderMediaLists();
+        });
+        vBar.appendChild(btn);
+      });
+
+      const sBar = document.getElementById("shortCategoryFilterBar");
+      sBar.innerHTML = "";
+      filterOptions.forEach((cat) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "cat-pill-btn" + (selectedShortCategory === cat ? " active" : "");
+        btn.textContent = cat;
+        btn.addEventListener("click", () => {
+          selectedShortCategory = cat;
+          renderMediaLists();
+        });
+        sBar.appendChild(btn);
+      });
+    }
 
     function openEditMediaModal(v) {
       document.getElementById("editMediaDocId").value = v.id;
       document.getElementById("editMediaType").value = v.mediaType || "video";
+      document.getElementById("editMediaCategory").value = normalizeCategory(v.category);
       document.getElementById("editMediaTitle").value = v.title || "";
       document.getElementById("editMediaUrlOrId").value = v.ytId || "";
       document.getElementById("editMediaDesc").value = v.description || "";
@@ -2919,6 +3074,7 @@
       if (!isAdmin) return alert("Only Admin can edit items.");
       const id = document.getElementById("editMediaDocId").value;
       const mediaType = document.getElementById("editMediaType").value;
+      const category = normalizeCategory(document.getElementById("editMediaCategory").value);
       const title = document.getElementById("editMediaTitle").value.trim();
       const ytId = extractYouTubeId(document.getElementById("editMediaUrlOrId").value);
       const description = document.getElementById("editMediaDesc").value.trim();
@@ -2926,6 +3082,7 @@
       try {
         await updateDoc(doc(db, "public_videos", id), {
           mediaType,
+          category,
           title,
           ytId,
           description,
@@ -2941,6 +3098,7 @@
       e.preventDefault();
       if (!isAdmin) return alert("Only Admin can publish.");
       const mediaType = document.getElementById("mediaType").value;
+      const category = normalizeCategory(document.getElementById("mediaCategory").value);
       const title = document.getElementById("vidTitle").value.trim();
       const ytId = extractYouTubeId(document.getElementById("vidUrlOrId").value);
       const description = document.getElementById("vidDesc").value.trim();
@@ -2949,6 +3107,7 @@
       try {
         await addDoc(collection(db, "public_videos"), {
           mediaType,
+          category,
           title,
           ytId,
           description,
@@ -2957,6 +3116,7 @@
           createdAt: serverTimestamp()
         });
         e.target.reset();
+        document.getElementById("mediaCategory").value = category;
       } catch (err) {
         alert("Publish failed: " + err.message);
       }
@@ -3039,25 +3199,14 @@
             });
             right.appendChild(pinBtn);
 
-            const muteKey = getMuteKeyFromComment(c);
+            const muteKey = getMuteKeyFromItem(c);
             if (muteKey) {
               const isMuted = mutedMap.has(muteKey);
               const muteBtn = document.createElement("button");
               muteBtn.type = "button";
               muteBtn.className = "btn btn-warn";
               muteBtn.textContent = isMuted ? "Unmute" : "Mute";
-              muteBtn.addEventListener("click", async () => {
-                try {
-                  if (mutedMap.has(muteKey)) {
-                    await deleteDoc(doc(db, "veda_muted", muteKey));
-                  } else {
-                    await setDoc(doc(db, "veda_muted", muteKey), {
-                      name: c.authorName || "User",
-                      mutedAt: serverTimestamp()
-                    });
-                  }
-                } catch (err) { alert("Mute action failed: " + err.message); }
-              });
+              muteBtn.addEventListener("click", () => toggleMuteUser(muteKey, c.authorName || "User", c.senderId || ""));
               right.appendChild(muteBtn);
             }
 
@@ -3093,6 +3242,7 @@
       const likedSet = getLikedSet();
       const isLiked = likedSet.has(v.id);
       const isPinned = Boolean(v.pinned);
+      const categoryName = normalizeCategory(v.category);
 
       const card = document.createElement("article");
       card.className = "video-card" + (isShort ? " short-card" : "") + (isPinned ? " pinned-video" : "");
@@ -3122,6 +3272,11 @@
         pinBadge.textContent = "📌 Pinned";
         titleWrap.appendChild(pinBadge);
       }
+
+      const catBadge = document.createElement("span");
+      catBadge.className = "badge " + (categoryName === "Home" ? "cat-home" : "cat-tag");
+      catBadge.textContent = categoryName;
+      titleWrap.appendChild(catBadge);
 
       const title = document.createElement("h3");
       title.className = "video-title";
@@ -3299,6 +3454,7 @@
         cBtn.disabled = true;
         const ok = await claimUniqueName(nIn.value, authorDp);
         if (!ok) { cBtn.disabled = false; return; }
+        if (blockIfMuted()) { cBtn.disabled = false; return; }
         const lockedName = getProfile().name;
 
         try {
@@ -3328,24 +3484,35 @@
       return card;
     }
 
+    function sortHomeFirst(items) {
+      return [...items].sort((a, b) => {
+        const aHome = normalizeCategory(a.category) === "Home" ? 1 : 0;
+        const bHome = normalizeCategory(b.category) === "Home" ? 1 : 0;
+        if (bHome !== aHome) return bHome - aHome;
+        return Number(Boolean(b.pinned)) - Number(Boolean(a.pinned));
+      });
+    }
+
     function renderMediaLists() {
       clearCommentListeners();
+      renderCategoryFilterBars();
 
-      const videosAll = allMedia
-        .filter((m) => (m.mediaType || "video") === "video")
-        .sort((a, b) => Number(Boolean(b.pinned)) - Number(Boolean(a.pinned)));
+      const videosAll = sortHomeFirst(
+        allMedia.filter((m) => (m.mediaType || "video") === "video")
+      );
 
-      const shortsAll = allMedia
-        .filter((m) => m.mediaType === "short")
-        .sort((a, b) => Number(Boolean(b.pinned)) - Number(Boolean(a.pinned)));
+      const shortsAll = sortHomeFirst(
+        allMedia.filter((m) => m.mediaType === "short")
+      );
 
       document.getElementById("homeVideoCount").textContent = String(videosAll.length);
       document.getElementById("homeShortCount").textContent = String(shortsAll.length);
 
+      // Home tab shows "Home" category videos first, followed by other featured videos
       const fGrid = document.getElementById("homeFeaturedGrid");
       const fEmpty = document.getElementById("homeEmptyFeatured");
       fGrid.innerHTML = "";
-      const featured = videosAll.slice(0, 3);
+      const featured = videosAll.slice(0, 6);
       fEmpty.style.display = featured.length ? "none" : "block";
       featured.forEach((v) => fGrid.appendChild(buildCard(v, false, videosAll)));
 
@@ -3353,13 +3520,21 @@
       const sTerm = document.getElementById("searchShortsInput").value.trim().toLowerCase();
 
       const videos = videosAll.filter((m) => {
+        const cat = normalizeCategory(m.category);
+        if (selectedVideoCategory !== "All" && cat !== selectedVideoCategory) return false;
         if (onlyPinnedVideos && !m.pinned) return false;
-        return (m.title || "").toLowerCase().includes(vTerm) || (m.description || "").toLowerCase().includes(vTerm);
+        return (m.title || "").toLowerCase().includes(vTerm) ||
+               (m.description || "").toLowerCase().includes(vTerm) ||
+               cat.toLowerCase().includes(vTerm);
       });
 
       const shorts = shortsAll.filter((m) => {
+        const cat = normalizeCategory(m.category);
+        if (selectedShortCategory !== "All" && cat !== selectedShortCategory) return false;
         if (onlyPinnedShorts && !m.pinned) return false;
-        return (m.title || "").toLowerCase().includes(sTerm) || (m.description || "").toLowerCase().includes(sTerm);
+        return (m.title || "").toLowerCase().includes(sTerm) ||
+               (m.description || "").toLowerCase().includes(sTerm) ||
+               cat.toLowerCase().includes(sTerm);
       });
 
       const vGrid = document.getElementById("videosGrid");
