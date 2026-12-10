@@ -322,6 +322,32 @@
       outline: none;
     }
 
+    input[type="file"] {
+      padding: 7px 10px;
+      font-size: 0.82rem;
+      background: var(--surface);
+    }
+
+    .field-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: -4px;
+    }
+
+    .picker-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .file-mini-btn {
+      padding: 8px 10px;
+      font-size: 0.78rem;
+      white-space: nowrap;
+    }
+
     input:focus, textarea:focus, select:focus {
       border-color: var(--primary);
       box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.13);
@@ -624,18 +650,69 @@
       width: 100%;
       padding-top: 56.25%;
       background: #0f172a;
+      overflow: hidden;
     }
 
     .short-card .player-box {
       padding-top: 145%;
     }
 
-    .player-box iframe {
+    .player-box iframe,
+    .player-box video {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       border: 0;
+    }
+
+    .player-box video {
+      object-fit: cover;
+      background: #0f172a;
+    }
+
+    .thumb-overlay {
+      position: absolute;
+      inset: 0;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #0f172a;
+    }
+
+    .thumb-overlay img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s var(--ease), opacity 0.3s var(--ease);
+    }
+
+    .thumb-overlay:hover img {
+      transform: scale(1.03);
+      opacity: 0.9;
+    }
+
+    .thumb-play-badge {
+      position: absolute;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: rgba(15, 23, 42, 0.84);
+      color: #fff;
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+      transition: transform 0.2s var(--ease), background 0.2s var(--ease);
+    }
+
+    .thumb-overlay:hover .thumb-play-badge {
+      transform: scale(1.08);
+      background: var(--primary);
     }
 
     .video-body { padding: 15px; display: flex; flex-direction: column; gap: 10px; }
@@ -1127,8 +1204,21 @@
               <option value="AI">AI</option>
               <option value="Other">Other</option>
             </select>
+            <select id="mediaSourceType">
+              <option value="youtube">Source: YouTube Link / ID</option>
+              <option value="gallery">Source: Gallery Video File</option>
+            </select>
             <input type="text" id="vidTitle" placeholder="Title *" required />
             <input type="text" id="vidUrlOrId" placeholder="YouTube Link / Shorts Link or 11-char ID *" required />
+            <input type="file" id="vidGalleryFile" accept="video/*" style="display:none;" />
+
+            <div class="field-label">Custom Thumbnail (Gallery or Image URL)</div>
+            <div class="picker-row">
+              <input type="text" id="vidThumbInput" placeholder="Thumbnail image URL or pick from gallery" />
+              <button type="button" class="btn btn-outline file-mini-btn" id="vidThumbPickBtn">Gallery</button>
+            </div>
+            <input type="file" id="vidThumbFile" accept="image/*" style="display:none;" />
+
             <textarea id="vidDesc" rows="2" placeholder="Description (optional)"></textarea>
             <button type="submit" class="btn btn-primary">Publish</button>
           </form>
@@ -1139,10 +1229,24 @@
           <form id="addCourseForm" class="form-stack">
             <input type="text" id="courseTitleInput" placeholder="Course Title (e.g. OSINT) *" required />
             <input type="text" id="courseSummaryInput" placeholder="Short Course Summary *" required />
-            <input type="url" id="courseImageInput" placeholder="Course Banner / Diagram Image URL (optional)" />
+
+            <div class="field-label">Course Banner Image (Gallery or URL)</div>
+            <div class="picker-row">
+              <input type="text" id="courseImageInput" placeholder="Banner image URL or pick from gallery" />
+              <button type="button" class="btn btn-outline file-mini-btn" id="courseImgPickBtn">Gallery</button>
+            </div>
+            <input type="file" id="courseImageFile" accept="image/*" style="display:none;" />
+
             <input type="text" id="lessonHeadingInput" placeholder="Lesson Heading (e.g. 1. Introduction) *" required />
             <textarea id="lessonTextInput" rows="2" placeholder="Lesson Explanation *" required></textarea>
-            <input type="url" id="lessonImageInput" placeholder="Lesson Image URL (optional)" />
+
+            <div class="field-label">Lesson Image (Gallery or URL)</div>
+            <div class="picker-row">
+              <input type="text" id="lessonImageInput" placeholder="Lesson image URL or pick from gallery" />
+              <button type="button" class="btn btn-outline file-mini-btn" id="lessonImgPickBtn">Gallery</button>
+            </div>
+            <input type="file" id="lessonImageFile" accept="image/*" style="display:none;" />
+
             <textarea id="lessonCodeInput" rows="2" placeholder="Sample Code (optional)"></textarea>
             <button type="submit" class="btn btn-primary">Upload Course</button>
           </form>
@@ -1402,7 +1506,7 @@
 
   <!-- EDIT VIDEO / SHORT MODAL -->
   <div class="modal" id="editMediaModal">
-    <div class="modal-card" style="max-width: 450px;">
+    <div class="modal-card" style="max-width: 470px;">
       <div class="modal-head">
         <h3>Edit Video / Short</h3>
         <button type="button" class="btn btn-outline" id="closeEditMediaBtn">Cancel</button>
@@ -1422,8 +1526,21 @@
           <option value="AI">AI</option>
           <option value="Other">Other</option>
         </select>
+        <select id="editMediaSourceType">
+          <option value="youtube">Source: YouTube Link / ID</option>
+          <option value="gallery">Source: Gallery Video File</option>
+        </select>
         <input type="text" id="editMediaTitle" placeholder="Title *" required />
-        <input type="text" id="editMediaUrlOrId" placeholder="YouTube Link or 11-char ID *" required />
+        <input type="text" id="editMediaUrlOrId" placeholder="YouTube Link / ID or Video URL *" required />
+        <input type="file" id="editVidGalleryFile" accept="video/*" style="display:none;" />
+
+        <div class="field-label">Custom Thumbnail (Gallery or Image URL)</div>
+        <div class="picker-row">
+          <input type="text" id="editMediaThumb" placeholder="Thumbnail URL or pick from gallery" />
+          <button type="button" class="btn btn-outline file-mini-btn" id="editVidThumbPickBtn">Gallery</button>
+        </div>
+        <input type="file" id="editVidThumbFile" accept="image/*" style="display:none;" />
+
         <textarea id="editMediaDesc" rows="3" placeholder="Description"></textarea>
         <button type="submit" class="btn btn-primary">Save Changes</button>
       </form>
@@ -1441,10 +1558,24 @@
         <input type="hidden" id="editCourseDocId" />
         <input type="text" id="editCourseTitle" placeholder="Course Title *" required />
         <input type="text" id="editCourseSummary" placeholder="Short Summary *" required />
-        <input type="url" id="editCourseCover" placeholder="Banner Image URL (optional)" />
+
+        <div class="field-label">Banner Image (Gallery or URL)</div>
+        <div class="picker-row">
+          <input type="text" id="editCourseCover" placeholder="Banner image URL or pick from gallery" />
+          <button type="button" class="btn btn-outline file-mini-btn" id="editCourseImgPickBtn">Gallery</button>
+        </div>
+        <input type="file" id="editCourseCoverFile" accept="image/*" style="display:none;" />
+
         <input type="text" id="editLessonHeading" placeholder="Lesson Heading *" required />
         <textarea id="editLessonText" rows="3" placeholder="Lesson Explanation *" required></textarea>
-        <input type="url" id="editLessonImage" placeholder="Lesson Image URL (optional)" />
+
+        <div class="field-label">Lesson Image (Gallery or URL)</div>
+        <div class="picker-row">
+          <input type="text" id="editLessonImage" placeholder="Lesson image URL or pick from gallery" />
+          <button type="button" class="btn btn-outline file-mini-btn" id="editLessonImgPickBtn">Gallery</button>
+        </div>
+        <input type="file" id="editLessonImageFile" accept="image/*" style="display:none;" />
+
         <textarea id="editLessonCode" rows="2" placeholder="Sample Code (optional)"></textarea>
         <button type="submit" class="btn btn-primary">Update Course</button>
       </form>
@@ -1593,7 +1724,7 @@
     function blockIfMuted() {
       if (isCurrentUserMuted()) {
         updateMuteUI();
-        alert("Aap Admin dwara mute hain aur comment ya message nahi kar sakte (apne aap ko unmute nahi kar sakte).");
+        alert("You are muted by Admin and cannot post comments or messages.");
         return true;
       }
       return false;
@@ -1649,7 +1780,7 @@
     }
 
     async function toggleMuteUser(muteKey, displayName, rawSenderId = "") {
-      if (!isAdmin) return alert("Sirf Admin hi kisi user ko mute ya unmute kar sakta hai.");
+      if (!isAdmin) return alert("Only Admin can mute or unmute users.");
       if (!muteKey) return alert("User identifier missing.");
       try {
         if (mutedMap.has(muteKey)) {
@@ -1679,10 +1810,52 @@
     }
 
     function isSafeUrl(url) {
+      if (!url) return false;
+      const clean = String(url).trim();
+      if (/^data:image\/(png|jpe?g|webp|gif);base64,/i.test(clean)) return true;
       try {
-        const u = new URL(url);
+        const u = new URL(clean);
         return u.protocol === "https:" || u.protocol === "http:";
       } catch { return false; }
+    }
+
+    function isSafeVideoSrc(url) {
+      if (!url) return false;
+      const clean = String(url).trim();
+      if (/^data:video\/(mp4|webm|ogg|quicktime);base64,/i.test(clean)) return true;
+      try {
+        const u = new URL(clean);
+        return u.protocol === "https:" || u.protocol === "http:";
+      } catch { return false; }
+    }
+
+    function readFileAsDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result || ""));
+        reader.onerror = () => reject(new Error("Failed to read file from gallery."));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function bindFilePicker(btnId, fileInputId, textInputId, labelOverride = "") {
+      const btn = document.getElementById(btnId);
+      const fileInput = document.getElementById(fileInputId);
+      const textInput = document.getElementById(textInputId);
+      if (!btn || !fileInput || !textInput) return;
+
+      btn.addEventListener("click", () => fileInput.click());
+      fileInput.addEventListener("change", async () => {
+        const file = fileInput.files && fileInput.files[0];
+        if (!file) return;
+        try {
+          const dataUrl = await readFileAsDataUrl(file);
+          textInput.value = dataUrl;
+          textInput.dataset.galleryLabel = labelOverride || file.name;
+        } catch (err) {
+          alert(err.message);
+        }
+      });
     }
 
     function escapeHtml(str) {
@@ -2090,6 +2263,11 @@
       }
     ];
 
+    bindFilePicker("courseImgPickBtn", "courseImageFile", "courseImageInput");
+    bindFilePicker("lessonImgPickBtn", "lessonImageFile", "lessonImageInput");
+    bindFilePicker("editCourseImgPickBtn", "editCourseCoverFile", "editCourseCover");
+    bindFilePicker("editLessonImgPickBtn", "editLessonImageFile", "editLessonImage");
+
     function getAllCourses() {
       return [...DEFAULT_COURSES, ...customCourses];
     }
@@ -2132,8 +2310,8 @@
       const lessonImage = document.getElementById("editLessonImage").value.trim();
       const code = document.getElementById("editLessonCode").value;
 
-      if (coverImage && !isSafeUrl(coverImage)) return alert("Invalid banner image URL.");
-      if (lessonImage && !isSafeUrl(lessonImage)) return alert("Invalid lesson image URL.");
+      if (coverImage && !isSafeUrl(coverImage)) return alert("Enter a valid banner image URL or pick an image from gallery.");
+      if (lessonImage && !isSafeUrl(lessonImage)) return alert("Enter a valid lesson image URL or pick an image from gallery.");
 
       const existing = customCourses.find((c) => c.docId === docId);
       const updatedLessons = existing && Array.isArray(existing.lessons) && existing.lessons.length
@@ -2586,10 +2764,10 @@
       const code = document.getElementById("lessonCodeInput").value;
 
       if (coverImage && !isSafeUrl(coverImage)) {
-        return alert("Course banner image URL must start with http:// or https://");
+        return alert("Course banner image must be a valid URL or an image picked from gallery.");
       }
       if (lessonImage && !isSafeUrl(lessonImage)) {
-        return alert("Lesson image URL must start with http:// or https://");
+        return alert("Lesson image must be a valid URL or an image picked from gallery.");
       }
 
       const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || ("course-" + Date.now());
@@ -2668,7 +2846,7 @@
       if (st.until && now < st.until) {
         const remMs = st.until - now;
         const hrs = Math.ceil(remMs / (1000 * 60 * 60));
-        notice.textContent = `LOCKED: 2 wrong attempts ke baad admin login ${hrs}h (2 days / 48 hours) ke liye block hai. Tab tak attempt nahi kar sakte.`;
+        notice.textContent = `LOCKED: After 2 wrong attempts, admin login is blocked for ${hrs}h (48 hours).`;
         submitBtn.disabled = true;
         emailEl.disabled = true;
         passEl.disabled = true;
@@ -2728,7 +2906,7 @@
       }
 
       document.getElementById("secCaptchaHint").textContent =
-        `4 letters + ${a}+${b} ka sum ek saath likhein.`;
+        `Enter the 4 characters + sum of ${a}+${b} together.`;
     }
 
     function recordFailedLogin(reason) {
@@ -2740,7 +2918,7 @@
         saveLockState(st);
         syncLockGateUI();
         document.getElementById("secErrorMsg").textContent =
-          "2 wrong attempts! Admin login 2 days (48 hours) ke liye mute/block ho gaya hai.";
+          "2 wrong attempts! Admin login is locked for 48 hours.";
       } else {
         saveLockState(st);
         document.getElementById("secErrorMsg").textContent =
@@ -2788,10 +2966,10 @@
         return recordFailedLogin("Bot / fast submission blocked");
       }
       if (capVal !== expectedCaptcha) {
-        return recordFailedLogin("Galat Captcha");
+        return recordFailedLogin("Invalid Captcha");
       }
       if (pinVal !== REQUIRED_2FA_PIN) {
-        return recordFailedLogin("Galat 2FA PIN");
+        return recordFailedLogin("Invalid 2FA PIN");
       }
 
       try {
@@ -2809,7 +2987,7 @@
         loginModal.classList.remove("open");
         e.target.reset();
       } catch {
-        recordFailedLogin("Galat Email ya Password");
+        recordFailedLogin("Invalid Email or Password");
       }
     });
 
@@ -3020,8 +3198,52 @@
       }
     });
 
-    // VIDEOS & SHORT VIDEOS + CATEGORY FILTERING + HOME PRIORITY
+    // VIDEOS & SHORT VIDEOS + YOUTUBE/GALLERY + THUMBNAILS + CATEGORY FILTERING
     const editMediaModal = document.getElementById("editMediaModal");
+    const mediaSourceType = document.getElementById("mediaSourceType");
+    const vidUrlOrId = document.getElementById("vidUrlOrId");
+    const vidGalleryFile = document.getElementById("vidGalleryFile");
+
+    const editMediaSourceType = document.getElementById("editMediaSourceType");
+    const editMediaUrlOrId = document.getElementById("editMediaUrlOrId");
+    const editVidGalleryFile = document.getElementById("editVidGalleryFile");
+
+    function syncSourceInput(selectEl, textInput, fileInput) {
+      if (selectEl.value === "gallery") {
+        textInput.placeholder = "Pick video from gallery or enter video URL *";
+        fileInput.style.display = "block";
+        fileInput.click();
+      } else {
+        textInput.placeholder = "YouTube Link / Shorts Link or 11-char ID *";
+        fileInput.style.display = "none";
+      }
+    }
+
+    mediaSourceType.addEventListener("change", () => syncSourceInput(mediaSourceType, vidUrlOrId, vidGalleryFile));
+    editMediaSourceType.addEventListener("change", () => syncSourceInput(editMediaSourceType, editMediaUrlOrId, editVidGalleryFile));
+
+    vidGalleryFile.addEventListener("change", async () => {
+      const f = vidGalleryFile.files && vidGalleryFile.files[0];
+      if (!f) return;
+      try {
+        vidUrlOrId.value = await readFileAsDataUrl(f);
+      } catch (err) {
+        alert(err.message);
+      }
+    });
+
+    editVidGalleryFile.addEventListener("change", async () => {
+      const f = editVidGalleryFile.files && editVidGalleryFile.files[0];
+      if (!f) return;
+      try {
+        editMediaUrlOrId.value = await readFileAsDataUrl(f);
+      } catch (err) {
+        alert(err.message);
+      }
+    });
+
+    bindFilePicker("vidThumbPickBtn", "vidThumbFile", "vidThumbInput");
+    bindFilePicker("editVidThumbPickBtn", "editVidThumbFile", "editMediaThumb");
 
     function renderCategoryFilterBars() {
       const filterOptions = ["All", ...VIDEO_CATEGORIES];
@@ -3059,8 +3281,12 @@
       document.getElementById("editMediaDocId").value = v.id;
       document.getElementById("editMediaType").value = v.mediaType || "video";
       document.getElementById("editMediaCategory").value = normalizeCategory(v.category);
+      const srcType = v.sourceType || "youtube";
+      editMediaSourceType.value = srcType;
+      editVidGalleryFile.style.display = srcType === "gallery" ? "block" : "none";
       document.getElementById("editMediaTitle").value = v.title || "";
-      document.getElementById("editMediaUrlOrId").value = v.ytId || "";
+      editMediaUrlOrId.value = srcType === "gallery" ? (v.videoSrc || "") : (v.ytId || "");
+      document.getElementById("editMediaThumb").value = v.thumbSrc || "";
       document.getElementById("editMediaDesc").value = v.description || "";
       editMediaModal.classList.add("open");
     }
@@ -3075,16 +3301,37 @@
       const id = document.getElementById("editMediaDocId").value;
       const mediaType = document.getElementById("editMediaType").value;
       const category = normalizeCategory(document.getElementById("editMediaCategory").value);
+      const srcType = editMediaSourceType.value;
       const title = document.getElementById("editMediaTitle").value.trim();
-      const ytId = extractYouTubeId(document.getElementById("editMediaUrlOrId").value);
+      const rawMedia = editMediaUrlOrId.value.trim();
+      const thumbSrc = document.getElementById("editMediaThumb").value.trim();
       const description = document.getElementById("editMediaDesc").value.trim();
-      if (!ytId) return alert("Please enter a valid YouTube link or 11-character ID.");
+
+      if (thumbSrc && !isSafeUrl(thumbSrc)) {
+        return alert("Thumbnail must be a valid image URL or an image picked from gallery.");
+      }
+
+      let ytId = "";
+      let videoSrc = "";
+      if (srcType === "gallery") {
+        if (!isSafeVideoSrc(rawMedia)) {
+          return alert("Please select a valid video file from gallery or enter a valid http/https video URL.");
+        }
+        videoSrc = rawMedia;
+      } else {
+        ytId = extractYouTubeId(rawMedia) || "";
+        if (!ytId) return alert("Please enter a valid YouTube link or 11-character ID.");
+      }
+
       try {
         await updateDoc(doc(db, "public_videos", id), {
           mediaType,
           category,
+          sourceType: srcType,
           title,
           ytId,
+          videoSrc,
+          thumbSrc: thumbSrc || "",
           description,
           updatedAt: serverTimestamp()
         });
@@ -3099,23 +3346,46 @@
       if (!isAdmin) return alert("Only Admin can publish.");
       const mediaType = document.getElementById("mediaType").value;
       const category = normalizeCategory(document.getElementById("mediaCategory").value);
+      const srcType = mediaSourceType.value;
       const title = document.getElementById("vidTitle").value.trim();
-      const ytId = extractYouTubeId(document.getElementById("vidUrlOrId").value);
+      const rawMedia = vidUrlOrId.value.trim();
+      const thumbSrc = document.getElementById("vidThumbInput").value.trim();
       const description = document.getElementById("vidDesc").value.trim();
 
-      if (!ytId) return alert("Please enter a valid YouTube link or 11-character video ID.");
+      if (thumbSrc && !isSafeUrl(thumbSrc)) {
+        return alert("Thumbnail must be a valid image URL or an image picked from gallery.");
+      }
+
+      let ytId = "";
+      let videoSrc = "";
+      if (srcType === "gallery") {
+        if (!isSafeVideoSrc(rawMedia)) {
+          return alert("Please select a valid video file from gallery or enter a valid http/https video URL.");
+        }
+        videoSrc = rawMedia;
+      } else {
+        ytId = extractYouTubeId(rawMedia) || "";
+        if (!ytId) return alert("Please enter a valid YouTube link or 11-character video ID.");
+      }
+
       try {
         await addDoc(collection(db, "public_videos"), {
           mediaType,
           category,
+          sourceType: srcType,
           title,
           ytId,
+          videoSrc,
+          thumbSrc: thumbSrc || "",
           description,
           likes: 0,
           pinned: false,
           createdAt: serverTimestamp()
         });
         e.target.reset();
+        mediaSourceType.value = "youtube";
+        vidGalleryFile.style.display = "none";
+        vidUrlOrId.placeholder = "YouTube Link / Shorts Link or 11-char ID *";
         document.getElementById("mediaCategory").value = category;
       } catch (err) {
         alert("Publish failed: " + err.message);
@@ -3243,18 +3513,55 @@
       const isLiked = likedSet.has(v.id);
       const isPinned = Boolean(v.pinned);
       const categoryName = normalizeCategory(v.category);
+      const isGallery = (v.sourceType === "gallery") || (!v.ytId && isSafeVideoSrc(v.videoSrc));
+      const customThumb = (v.thumbSrc && isSafeUrl(v.thumbSrc)) ? v.thumbSrc : "";
 
       const card = document.createElement("article");
       card.className = "video-card" + (isShort ? " short-card" : "") + (isPinned ? " pinned-video" : "");
 
       const player = document.createElement("div");
       player.className = "player-box";
-      const iframe = document.createElement("iframe");
-      iframe.src = `https://www.youtube.com/embed/${encodeURIComponent(v.ytId)}?rel=0`;
-      iframe.title = v.title || "Media";
-      iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
-      iframe.allowFullscreen = true;
-      player.appendChild(iframe);
+
+      if (isGallery && isSafeVideoSrc(v.videoSrc)) {
+        const videoEl = document.createElement("video");
+        videoEl.src = v.videoSrc;
+        videoEl.controls = true;
+        videoEl.preload = "metadata";
+        if (customThumb) videoEl.poster = customThumb;
+        player.appendChild(videoEl);
+      } else if (v.ytId) {
+        const ytEmbedSrc = `https://www.youtube.com/embed/${encodeURIComponent(v.ytId)}?autoplay=1&rel=0`;
+        const defaultYtThumb = `https://img.youtube.com/vi/${encodeURIComponent(v.ytId)}/hqdefault.jpg`;
+        const posterUrl = customThumb || defaultYtThumb;
+
+        const overlay = document.createElement("div");
+        overlay.className = "thumb-overlay";
+        overlay.title = "Play video";
+
+        const img = document.createElement("img");
+        img.src = posterUrl;
+        img.alt = v.title || "Video thumbnail";
+
+        const playBadge = document.createElement("div");
+        playBadge.className = "thumb-play-badge";
+        playBadge.textContent = "▶";
+
+        overlay.appendChild(img);
+        overlay.appendChild(playBadge);
+
+        overlay.addEventListener("click", () => {
+          const iframe = document.createElement("iframe");
+          iframe.src = ytEmbedSrc;
+          iframe.title = v.title || "Media";
+          iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+          iframe.allowFullscreen = true;
+          player.innerHTML = "";
+          player.appendChild(iframe);
+        });
+
+        player.appendChild(overlay);
+      }
+
       card.appendChild(player);
 
       const body = document.createElement("div");
@@ -3359,7 +3666,9 @@
       shareBtn.className = "btn btn-outline";
       shareBtn.textContent = "Share";
       shareBtn.addEventListener("click", async () => {
-        const link = `https://youtu.be/${encodeURIComponent(v.ytId)}`;
+        const link = v.ytId
+          ? `https://youtu.be/${encodeURIComponent(v.ytId)}`
+          : window.location.href;
         try {
           await navigator.clipboard.writeText(link);
           shareBtn.textContent = "Copied!";
@@ -3508,7 +3817,6 @@
       document.getElementById("homeVideoCount").textContent = String(videosAll.length);
       document.getElementById("homeShortCount").textContent = String(shortsAll.length);
 
-      // Home tab shows "Home" category videos first, followed by other featured videos
       const fGrid = document.getElementById("homeFeaturedGrid");
       const fEmpty = document.getElementById("homeEmptyFeatured");
       fGrid.innerHTML = "";
