@@ -1355,7 +1355,11 @@
 
           <div class="profile-row">
             <input type="text" id="liveNameInput" class="viewer-name-input" placeholder="Unique Name *" maxlength="30" />
-            <input type="url" id="liveDpInput" class="viewer-dp-input" placeholder="Logo / DP URL (optional)" />
+            <div class="picker-row">
+              <input type="text" id="liveDpInput" class="viewer-dp-input" placeholder="Logo / DP URL or Gallery" />
+              <button type="button" class="btn btn-outline file-mini-btn" id="liveDpPickBtn">Gallery</button>
+            </div>
+            <input type="file" id="liveDpFile" accept="image/*" style="display:none;" />
           </div>
 
           <form id="liveCommentForm" class="comment-form">
@@ -1417,7 +1421,7 @@
       <div class="info-grid">
         <div class="info-card">
           <h3 style="margin-bottom:8px;">Personal Message</h3>
-          <p style="color:var(--muted); font-size:0.92rem; margin-bottom:14px;">Claim your unique name and optional logo/DP URL to message directly.</p>
+          <p style="color:var(--muted); font-size:0.92rem; margin-bottom:14px;">Claim your unique name and pick a gallery image or DP URL to message directly.</p>
           <button type="button" class="btn btn-primary" id="commChatBtn">Open Personal Message</button>
         </div>
         <div class="info-card">
@@ -1459,7 +1463,11 @@
 
       <div class="profile-row">
         <input type="text" id="chatNameInput" placeholder="Unique Name *" maxlength="30" />
-        <input type="url" id="chatLogoInput" placeholder="Logo / DP URL (optional)" />
+        <div class="picker-row">
+          <input type="text" id="chatLogoInput" placeholder="Logo / DP URL or Gallery" />
+          <button type="button" class="btn btn-outline file-mini-btn" id="chatLogoPickBtn">Gallery</button>
+        </div>
+        <input type="file" id="chatLogoFile" accept="image/*" style="display:none;" />
       </div>
 
       <div class="chat-feed" id="chatFeed">
@@ -1765,12 +1773,17 @@
             alert(`Name "${cleanName}" is already taken by another user. Please choose a different name.`);
             return false;
           }
+          await updateDoc(ref, {
+            updatedAt: serverTimestamp()
+          });
+        } else {
+          await setDoc(ref, {
+            name: cleanName,
+            ownerId: MY_SENDER_ID,
+            createdAt: serverTimestamp(),
+            updatedAt: serverTimestamp()
+          });
         }
-        await setDoc(ref, {
-          name: cleanName,
-          ownerId: MY_SENDER_ID,
-          updatedAt: serverTimestamp()
-        }, { merge: true });
         saveProfileLocal(cleanName, cleanDp);
         return true;
       } catch (err) {
@@ -1852,6 +1865,9 @@
           const dataUrl = await readFileAsDataUrl(file);
           textInput.value = dataUrl;
           textInput.dataset.galleryLabel = labelOverride || file.name;
+          if (textInput.classList.contains("viewer-dp-input") || textInput.id === "chatLogoInput") {
+            saveProfileLocal(getProfile().name, dataUrl);
+          }
         } catch (err) {
           alert(err.message);
         }
@@ -1911,6 +1927,9 @@
       }
       return null;
     }
+
+    bindFilePicker("liveDpPickBtn", "liveDpFile", "liveDpInput");
+    bindFilePicker("chatLogoPickBtn", "chatLogoFile", "chatLogoInput");
 
     // LIVE STREAM PAGE
     const adminLiveBox = document.getElementById("adminLiveBox");
@@ -2160,7 +2179,7 @@
       const text = liveCommentInput.value.trim();
       if (!text) return;
       if (authorDp && !isSafeUrl(authorDp)) {
-        return alert("Enter a valid http/https image URL for Logo/DP or leave it blank.");
+        return alert("Enter a valid image URL or pick a photo from Gallery for Logo/DP.");
       }
 
       const ok = await claimUniqueName(liveNameInput.value, authorDp);
@@ -3172,7 +3191,7 @@
       const text = msgInput.value.trim();
       if (!text) return;
       if (senderLogo && !isSafeUrl(senderLogo)) {
-        return alert("Enter a valid http/https image URL for Logo/DP or leave it blank.");
+        return alert("Enter a valid image URL or pick a photo from Gallery for Logo/DP.");
       }
 
       const sendBtn = document.getElementById("chatSendBtn");
@@ -3720,14 +3739,44 @@
       nIn.maxLength = 30;
       nIn.value = prof.name;
 
+      const dpPicker = document.createElement("div");
+      dpPicker.className = "picker-row";
+
       const dIn = document.createElement("input");
-      dIn.type = "url";
+      dIn.type = "text";
       dIn.className = "viewer-dp-input";
-      dIn.placeholder = "Logo / DP URL (optional)";
+      dIn.placeholder = "Logo / DP URL or Gallery";
       dIn.value = prof.dp;
 
+      const dpPickBtn = document.createElement("button");
+      dpPickBtn.type = "button";
+      dpPickBtn.className = "btn btn-outline file-mini-btn";
+      dpPickBtn.textContent = "Gallery";
+
+      const dpFile = document.createElement("input");
+      dpFile.type = "file";
+      dpFile.accept = "image/*";
+      dpFile.style.display = "none";
+
+      dpPickBtn.addEventListener("click", () => dpFile.click());
+      dpFile.addEventListener("change", async () => {
+        const file = dpFile.files && dpFile.files[0];
+        if (!file) return;
+        try {
+          const dataUrl = await readFileAsDataUrl(file);
+          dIn.value = dataUrl;
+          saveProfileLocal(getProfile().name, dataUrl);
+        } catch (err) {
+          alert(err.message);
+        }
+      });
+
+      dpPicker.appendChild(dIn);
+      dpPicker.appendChild(dpPickBtn);
+
       pRow.appendChild(nIn);
-      pRow.appendChild(dIn);
+      pRow.appendChild(dpPicker);
+      pRow.appendChild(dpFile);
       cBox.appendChild(pRow);
 
       const cForm = document.createElement("form");
@@ -3757,7 +3806,7 @@
         const text = cIn.value.trim();
         if (!text) return;
         if (authorDp && !isSafeUrl(authorDp)) {
-          return alert("Enter a valid http/https image URL for Logo/DP or leave it blank.");
+          return alert("Enter a valid image URL or pick a photo from Gallery for Logo/DP.");
         }
 
         cBtn.disabled = true;
