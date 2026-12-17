@@ -3,1619 +3,1078 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="google-site-verification" content="f4yGUZegfNGWdBVOTqlQhaVATRfkA1XPAO0iFYQJ-v0" />
-  <meta name="description" content="VEDA HUB — Ethical hacking, software engineering, hardware prototyping, live broadcasts, videos, and structured technical courses." />
-  <meta name="keywords" content="VEDA HUB, ethical hacking, software developer, cybersecurity, arduino, python, courses" />
-  <title>VEDA HUB — Ethical Hacking, Development &amp; Learning Portal</title>
+  <title>VEDA HUB — Live, Videos, Shorts, Courses &amp; Software</title>
   <style>
     :root {
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --surface: #f1f5f9;
-      --surface-2: #e2e8f0;
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
       --text: #0f172a;
-      --muted: #475569;
+      --muted: #64748b;
+      --primary: #7c3aed;
+      --primary-hover: #6d28d9;
+      --primary-soft: #ede9fe;
       --border: #e2e8f0;
-      --primary: #0284c7;
-      --primary-hover: #0369a1;
-      --primary-soft: #e0f2fe;
-      --accent: #0f766e;
-      --accent-soft: #ccfbf1;
       --danger: #dc2626;
-      --danger-soft: #fef2f2;
-      --success: #16a34a;
-      --success-soft: #f0fdf4;
-      --warn: #b45309;
-      --warn-soft: #fffbeb;
-      --discord: #5865f2;
-      --yt: #dc2626;
-      --radius: 16px;
-      --radius-sm: 10px;
-      --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.04);
-      --shadow-md: 0 12px 30px rgba(15, 23, 42, 0.08);
-      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --warn: #d97706;
+      --success: #059669;
+      --radius: 14px;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    }
-
-    html { scroll-behavior: smooth; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.65;
-      overflow-x: hidden;
+      line-height: 1.55;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
     }
 
-    /* Subtle clean technical grid backdrop */
-    .tech-grid-bg {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      background-image:
-        radial-gradient(circle at 12% 10%, rgba(2, 132, 199, 0.07), transparent 36%),
-        radial-gradient(circle at 88% 22%, rgba(15, 118, 110, 0.06), transparent 38%),
-        linear-gradient(to right, rgba(15, 23, 42, 0.03) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(15, 23, 42, 0.03) 1px, transparent 1px);
-      background-size: auto, auto, 32px 32px, 32px 32px;
-    }
-
-    header, main, footer, .modal { position: relative; }
-    main { flex: 1; z-index: 1; }
-
-    .container {
-      max-width: 1240px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
-
-    /* HEADER & NAVIGATION */
     header {
       position: sticky;
       top: 0;
-      z-index: 120;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(14px);
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav-container {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-group { display: flex; align-items: center; gap: 10px; }
+
+    .logo {
+      font-size: 1.35rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #7c3aed, #2563eb);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      cursor: pointer;
+      user-select: none;
+      border: none;
+      background-color: transparent;
+    }
+
+    .role-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .role-badge.admin { background: #dcfce7; color: #166534; }
+
+    .mobile-menu-btn {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 9px;
+      padding: 7px 11px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
     }
 
     .nav-wrap {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      min-height: 70px;
-      padding: 8px 0;
-    }
-
-    .brand {
-      display: inline-flex;
-      align-items: center;
       gap: 10px;
-      font-size: 1.25rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      cursor: pointer;
-      user-select: none;
-      flex-shrink: 0;
+      flex-wrap: wrap;
+      flex: 1;
+      justify-content: flex-end;
     }
 
-    .brand-mark {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #0f172a, #0284c7);
-      color: #fff;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.9rem;
-      font-weight: 800;
-    }
-
-    .brand span.accent { color: var(--primary); }
-
-    .badge {
-      font-size: 0.72rem;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: var(--surface);
-      color: var(--muted);
-      border: 1px solid var(--border);
-      font-weight: 700;
-    }
-
-    .badge.admin {
-      background: var(--primary-soft);
-      color: var(--primary);
-      border-color: #bae6fd;
-    }
-
-    .badge.pinned-tag {
-      background: var(--primary-soft);
-      color: var(--primary-hover);
-      border-color: #7dd3fc;
-    }
-
-    .badge.cat-tag {
-      background: var(--surface);
-      color: #334155;
-      border-color: #cbd5e1;
-    }
-
-    .badge.cat-home {
-      background: var(--success-soft);
-      color: #15803d;
-      border-color: #86efac;
-    }
-
-    .page-tabs {
+    .nav-tabs {
       display: flex;
       align-items: center;
       gap: 4px;
-      background: var(--surface);
-      padding: 4px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
       overflow-x: auto;
       scrollbar-width: none;
+      padding: 3px;
+      background: #f1f5f9;
+      border-radius: 10px;
     }
-
-    .page-tabs::-webkit-scrollbar { display: none; }
+    .nav-tabs::-webkit-scrollbar { display: none; }
 
     .tab-btn {
       background: transparent;
       border: none;
       color: var(--muted);
       padding: 7px 12px;
-      border-radius: 9px;
+      border-radius: 8px;
+      font-size: 0.85rem;
       font-weight: 600;
-      font-size: 0.86rem;
       cursor: pointer;
       white-space: nowrap;
-      transition: all 0.2s var(--ease);
+      transition: all 0.15s ease;
     }
 
-    .tab-btn:hover { color: var(--text); background: #fff; }
-    .tab-btn.active { background: var(--primary); color: #fff; box-shadow: var(--shadow-sm); }
+    .tab-btn:hover { color: var(--text); background: rgba(255, 255, 255, 0.7); }
+    .tab-btn.active { color: #ffffff; background: var(--primary); box-shadow: 0 2px 8px rgba(124, 58, 237, 0.25); }
 
-    .nav-actions {
-      display: flex;
+    .nav-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .user-chip {
+      display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .user-chip-avatar {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 800;
+      overflow: hidden;
       flex-shrink: 0;
     }
 
-    .mobile-menu-btn {
-      display: none;
-      background: #fff;
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 8px 12px;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 0.9rem;
-      cursor: pointer;
-    }
-
-    /* BUTTONS & FORM CONTROLS */
     .btn {
+      border: none;
+      border-radius: 9px;
+      padding: 8px 14px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      padding: 9px 15px;
-      border-radius: var(--radius-sm);
-      font-weight: 600;
-      font-size: 0.88rem;
       text-decoration: none;
-      border: 1px solid transparent;
-      cursor: pointer;
-      transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease), background 0.2s var(--ease);
     }
 
-    .btn:hover:not(:disabled) { transform: translateY(-1.5px); box-shadow: var(--shadow-sm); }
-    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary {
+      background: linear-gradient(135deg, #7c3aed, #6d28d9);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(124, 58, 237, 0.22);
+    }
+    .btn-primary:hover:not(:disabled) { filter: brightness(1.06); transform: translateY(-1px); }
 
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
-    .btn-dark { background: #0f172a; color: #fff; }
-    .btn-dark:hover:not(:disabled) { background: #1e293b; }
-    .btn-outline { background: #fff; color: var(--text); border-color: var(--border); }
-    .btn-outline:hover:not(:disabled) { background: var(--surface); }
-    .btn-discord { background: var(--discord); color: #fff; }
-    .btn-yt { background: var(--yt); color: #fff; }
+    .btn-success {
+      background: #059669;
+      color: #fff;
+    }
+    .btn-success:hover:not(:disabled) { background: #047857; }
 
-    .btn-liked, .btn-active-filter {
-      background: var(--primary-soft);
-      color: var(--primary-hover);
-      border-color: #7dd3fc;
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover:not(:disabled) { background: #f8fafc; border-color: #cbd5e1; }
+
+    .btn-liked {
+      background: #fdf2f8;
+      color: #db2777;
+      border-color: #fbcfe8;
+    }
+
+    .btn-active-filter {
+      background: #fef3c7;
+      color: #92400e;
+      border-color: #fcd34d;
     }
 
     .btn-danger {
-      background: var(--danger-soft);
+      background: #fee2e2;
       color: var(--danger);
-      border-color: #fecaca;
-      padding: 5px 10px;
+      padding: 5px 9px;
       font-size: 0.78rem;
     }
-    .btn-danger:hover { background: var(--danger); color: #fff; }
 
     .btn-warn {
-      background: var(--warn-soft);
-      color: var(--warn);
-      border-color: #fde68a;
-      padding: 5px 10px;
+      background: #fef3c7;
+      color: #92400e;
+      padding: 5px 9px;
       font-size: 0.78rem;
     }
-    .btn-warn:hover { background: #d97706; color: #fff; }
 
     .btn-pin {
       background: var(--primary-soft);
-      color: var(--primary-hover);
-      border-color: #bae6fd;
-      padding: 5px 10px;
+      color: var(--primary);
+      padding: 5px 9px;
       font-size: 0.78rem;
     }
     .btn-pin.pinned { background: var(--primary); color: #fff; }
 
-    input, textarea, select {
+    main {
+      flex: 1;
+      max-width: 1260px;
       width: 100%;
-      padding: 10px 12px;
-      border-radius: var(--radius-sm);
-      border: 1px solid #cbd5e1;
-      font-size: 0.92rem;
-      color: var(--text);
-      background: #fff;
-      outline: none;
+      margin: 0 auto;
+      padding: 24px 18px 60px;
     }
 
-    input[type="file"] {
-      padding: 7px 10px;
-      font-size: 0.82rem;
-      background: var(--surface);
-    }
+    .page-view { display: none; animation: fadeIn 0.18s ease; }
+    .page-view.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0.4; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
-    .field-label {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--muted);
-      margin-bottom: -4px;
-    }
-
-    .picker-row {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 6px;
-      align-items: center;
-    }
-
-    .file-mini-btn {
-      padding: 8px 10px;
-      font-size: 0.78rem;
-      white-space: nowrap;
-    }
-
-    input:focus, textarea:focus, select:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14);
-    }
-
-    /* PAGE SECTIONS */
-    .page-view { display: none; padding: 30px 0 64px; }
-    .page-view.active { display: block; animation: fadeUp 0.35s var(--ease) both; }
-
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(12px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    @keyframes popIn {
-      from { opacity: 0; transform: scale(0.98); }
-      to { opacity: 1; transform: scale(1); }
-    }
-
-    /* HERO & CREDIBILITY STRIP */
     .hero-card {
-      background: linear-gradient(135deg, #0f172a 0%, #1e293b 62%, #0369a1 100%);
-      color: #f8fafc;
-      border: 1px solid rgba(148, 163, 184, 0.25);
-      border-radius: 20px;
-      padding: 36px 28px;
-      box-shadow: var(--shadow-md);
-      margin-bottom: 22px;
-    }
-
-    .hero-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(255, 255, 255, 0.12);
-      color: #7dd3fc;
-      border: 1px solid rgba(125, 211, 252, 0.35);
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      margin-bottom: 14px;
-    }
-
-    .hero-title {
-      font-size: clamp(1.75rem, 3.6vw, 2.55rem);
-      font-weight: 800;
-      line-height: 1.18;
-      letter-spacing: -0.025em;
-      margin-bottom: 12px;
-      color: #ffffff;
-    }
-
-    .hero-sub {
-      color: #cbd5e1;
-      max-width: 760px;
-      font-size: 0.98rem;
-      margin-bottom: 22px;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .hero-card .btn-outline {
-      background: rgba(255, 255, 255, 0.08);
-      color: #f8fafc;
-      border-color: rgba(255, 255, 255, 0.22);
-    }
-
-    .hero-card .btn-outline:hover:not(:disabled) {
-      background: rgba(255, 255, 255, 0.16);
-    }
-
-    .pillars-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-      margin-bottom: 24px;
-    }
-
-    .pillar-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .pillar-tag {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: var(--primary);
-      background: var(--primary-soft);
-      padding: 3px 8px;
-      border-radius: 6px;
-      display: inline-block;
-      margin-bottom: 10px;
-    }
-
-    .pillar-card h3 { font-size: 1.05rem; margin-bottom: 6px; }
-    .pillar-card p { color: var(--muted); font-size: 0.9rem; }
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-      margin-bottom: 28px;
-    }
-
-    .stat-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .stat-num { font-size: 1.85rem; font-weight: 800; color: var(--primary); }
-    .stat-label { color: var(--muted); font-size: 0.88rem; font-weight: 600; }
-
-    .home-section-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 16px;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    /* SECURITY & SOFTWARE KNOWLEDGE PAGE */
-    .security-hero {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-left: 5px solid var(--accent);
-      border-radius: var(--radius);
-      padding: 24px;
-      box-shadow: var(--shadow-sm);
-      margin-bottom: 22px;
-    }
-
-    .security-hero h2 { font-size: 1.5rem; margin-bottom: 8px; }
-    .security-hero p { color: var(--muted); font-size: 0.95rem; }
-
-    .sec-two-col {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 20px;
-      margin-bottom: 22px;
-    }
-
-    .sec-panel {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .sec-panel h3 { font-size: 1.1rem; margin-bottom: 10px; }
-    .sec-panel p { color: var(--muted); font-size: 0.92rem; margin-bottom: 10px; }
-
-    .sec-list {
-      padding-left: 18px;
-      color: #334155;
-      font-size: 0.9rem;
-      display: grid;
-      gap: 8px;
-    }
-
-    .faq-stack {
-      display: grid;
-      gap: 12px;
-    }
-
-    .faq-item {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px 18px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .faq-item h4 { font-size: 0.98rem; margin-bottom: 5px; color: var(--text); }
-    .faq-item p { font-size: 0.9rem; color: var(--muted); }
-
-    /* LIVE STREAM */
-    .live-card {
-      background: var(--card);
+      background: linear-gradient(135deg, #ffffff 0%, #f5f3ff 55%, #eff6ff 100%);
       border: 1px solid var(--border);
       border-radius: 20px;
-      padding: 22px;
-      box-shadow: var(--shadow-md);
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .live-top-bar {
-      display: flex;
+      padding: 30px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 24px;
       align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
+      margin-bottom: 26px;
     }
 
-    .live-status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 0.84rem;
-      font-weight: 800;
-    }
+    .hero-card h1 { font-size: clamp(1.65rem, 3vw, 2.4rem); line-height: 1.15; margin-bottom: 10px; letter-spacing: -0.02em; }
+    .hero-card p { color: var(--muted); font-size: 0.98rem; margin-bottom: 18px; }
+    .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
 
-    .live-status-pill.online {
-      background: var(--success-soft);
-      color: var(--success);
-      border: 1px solid #86efac;
-    }
-
-    .live-status-pill.offline {
-      background: var(--danger-soft);
-      color: var(--danger);
-      border: 1px solid #fecaca;
-    }
-
-    .live-dot { width: 9px; height: 9px; border-radius: 50%; background: currentColor; }
-
-    .admin-live-box {
-      display: none;
+    .hero-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .stat-box {
       background: var(--surface);
-      border: 1px solid #bae6fd;
+      border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 14px;
-    }
-
-    .admin-live-box.open { display: block; animation: popIn 0.22s var(--ease) both; }
-
-    .admin-live-controls {
-      display: grid;
-      grid-template-columns: 1fr auto auto;
-      gap: 8px;
-      margin-top: 8px;
-    }
-
-    .live-video-wrap {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      background: #0f172a;
-      border-radius: 14px;
-      overflow: hidden;
-    }
-
-    .live-video-wrap iframe {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      border: 0;
-    }
-
-    .live-offline-placeholder {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      color: #e2e8f0;
-      background: #0f172a;
-      padding: 20px;
+      padding: 16px 12px;
       text-align: center;
+      box-shadow: var(--shadow-sm);
     }
+    .stat-num { font-size: 1.45rem; font-weight: 800; color: var(--primary); display: block; }
+    .stat-label { font-size: 0.78rem; color: var(--muted); font-weight: 700; }
 
-    .pinned-banner {
-      background: var(--primary-soft);
-      border: 1px solid #7dd3fc;
-      border-radius: 12px;
-      padding: 12px 14px;
-      display: none;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .pinned-banner.show { display: flex; }
-
-    .pinned-label {
-      font-size: 0.74rem;
-      font-weight: 800;
-      color: var(--primary-hover);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    /* ADMIN PANEL */
     .admin-panel {
       display: none;
-      background: var(--card);
-      border: 1px solid #bae6fd;
-      border-radius: var(--radius);
-      padding: 20px;
-      margin-top: 18px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .admin-panel.open { display: block; animation: popIn 0.25s var(--ease) both; }
-
-    .admin-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-      margin-top: 12px;
-    }
-
-    .admin-card {
       background: var(--surface);
+      border: 1px solid #ddd6fe;
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 26px;
+      box-shadow: var(--shadow);
+    }
+    .admin-panel.open { display: block; }
+    .admin-panel h2 { font-size: 1.1rem; margin-bottom: 14px; color: var(--primary); }
+
+    .admin-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 16px; }
+    .admin-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .admin-box {
+      background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 16px;
+      padding: 14px;
     }
+    .admin-box h3 { font-size: 0.94rem; margin-bottom: 10px; }
 
-    .admin-card h4 { font-size: 0.98rem; margin-bottom: 10px; }
     .form-stack { display: grid; gap: 10px; }
+    .field-label { font-size: 0.76rem; font-weight: 700; color: var(--muted); }
+    .picker-row { display: flex; gap: 6px; align-items: center; }
+    .picker-row input { flex: 1; min-width: 0; }
+    .file-mini-btn { padding: 8px 10px; font-size: 0.78rem; white-space: nowrap; }
 
-    .muted-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      max-height: 220px;
-      overflow-y: auto;
-    }
-
-    .muted-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      background: #fff;
+    input, textarea, select {
+      width: 100%;
+      padding: 9px 12px;
       border: 1px solid var(--border);
       border-radius: 9px;
-      padding: 8px 10px;
-      font-size: 0.86rem;
+      font-size: 0.9rem;
+      font-family: inherit;
+      background: var(--surface);
+      color: var(--text);
+    }
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.12);
     }
 
-    /* VIDEOS & SHORTS */
-    .toolbar {
+    .section-head {
       display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
       gap: 12px;
       margin-bottom: 14px;
-    }
-
-    .toolbar-right {
-      display: flex;
       flex-wrap: wrap;
+    }
+    .section-head h2 { font-size: 1.32rem; letter-spacing: -0.01em; }
+
+    .filter-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .search-input { max-width: 250px; }
+
+    .category-filter-bar {
+      display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+      scrollbar-width: none;
     }
-
-    .toolbar h2 { font-size: 1.5rem; letter-spacing: -0.02em; }
-    .search-box { max-width: 280px; }
-
-    .cat-filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-bottom: 18px;
-    }
+    .category-filter-bar::-webkit-scrollbar { display: none; }
 
     .cat-pill-btn {
-      background: #fff;
-      color: var(--muted);
+      background: var(--surface);
       border: 1px solid var(--border);
-      padding: 6px 12px;
+      color: var(--muted);
+      padding: 6px 13px;
       border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 600;
+      font-size: 0.8rem;
+      font-weight: 700;
       cursor: pointer;
-      transition: all 0.2s var(--ease);
+      white-space: nowrap;
     }
-
-    .cat-pill-btn:hover { color: var(--text); background: var(--surface); }
+    .cat-pill-btn:hover { color: var(--text); border-color: #cbd5e1; }
     .cat-pill-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
-    .videos-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
-      gap: 22px;
-    }
-
-    .shorts-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
-      gap: 22px;
-    }
+    .videos-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 18px; }
+    .shorts-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(245px, 1fr)); gap: 18px; }
 
     .video-card {
-      background: var(--card);
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       overflow: hidden;
+      box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
+    .video-card:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(15, 23, 42, 0.09); }
+    .video-card.pinned-video { border-color: var(--primary); box-shadow: 0 6px 20px rgba(124, 58, 237, 0.14); }
 
-    .video-card.pinned-video {
-      border-color: #7dd3fc;
-      box-shadow: 0 12px 26px rgba(2, 132, 199, 0.12);
-    }
-
-    .video-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
-
-    .player-box {
-      position: relative;
-      width: 100%;
-      padding-top: 56.25%;
-      background: #0f172a;
-      overflow: hidden;
-    }
-
-    .short-card .player-box { padding-top: 145%; }
-
-    .player-box iframe,
-    .player-box video {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      border: 0;
-    }
-
-    .player-box video { object-fit: cover; }
+    .player-box { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #0f172a; }
+    .short-card .player-box { aspect-ratio: 9 / 16; max-height: 430px; }
+    .player-box iframe, .player-box video { width: 100%; height: 100%; border: 0; display: block; object-fit: cover; }
 
     .thumb-overlay {
-      position: absolute;
-      inset: 0;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #0f172a;
-    }
-
-    .thumb-overlay img {
+      position: relative;
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      cursor: pointer;
       display: block;
+      overflow: hidden;
     }
-
+    .thumb-overlay img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .thumb-play-badge {
       position: absolute;
-      width: 56px;
-      height: 56px;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 54px;
+      height: 54px;
       border-radius: 50%;
-      background: rgba(15, 23, 42, 0.85);
+      background: rgba(15, 23, 42, 0.82);
       color: #fff;
-      border: 2px solid rgba(255, 255, 255, 0.9);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.3rem;
+      font-size: 1.25rem;
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .thumb-overlay:hover .thumb-play-badge {
+      transform: translate(-50%, -50%) scale(1.08);
+      background: var(--primary);
     }
 
-    .video-body { padding: 15px; display: flex; flex-direction: column; gap: 10px; }
+    .video-body { padding: 14px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
     .video-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-    .video-title-wrap { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .video-title { font-size: 1.03rem; font-weight: 700; }
-    .video-admin-actions { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; flex-shrink: 0; }
-    .video-desc { color: var(--muted); font-size: 0.88rem; white-space: pre-wrap; }
+    .video-title-wrap { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+    .video-title { font-size: 1rem; font-weight: 700; }
+    .video-admin-actions { display: flex; gap: 5px; flex-wrap: wrap; flex-shrink: 0; }
 
-    .action-bar {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding-top: 8px;
-      border-top: 1px solid var(--border);
-      flex-wrap: wrap;
-    }
+    .badge { display: inline-block; font-size: 0.7rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; width: fit-content; }
+    .badge.pinned-tag { background: var(--primary-soft); color: var(--primary); }
+    .badge.cat-tag { background: #e0f2fe; color: #0369a1; }
+    .badge.cat-home { background: #dcfce7; color: #166534; }
+    .badge.platform-tag { background: #f1f5f9; color: #334155; }
 
-    .comments-box {
+    .video-desc { font-size: 0.86rem; color: var(--muted); white-space: pre-line; }
+    .action-bar { display: flex; align-items: center; gap: 8px; padding-top: 8px; border-top: 1px solid var(--border); flex-wrap: wrap; }
+
+    .comments-box { display: none; margin-top: 6px; padding-top: 10px; border-top: 1px dashed var(--border); }
+    .comments-box.open { display: block; }
+    .comment-form { display: flex; gap: 6px; margin-bottom: 10px; }
+    .comments-list { display: flex; flex-direction: column; gap: 8px; max-height: 230px; overflow-y: auto; }
+
+    .pinned-banner {
       display: none;
-      margin-top: 4px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
-    }
-
-    .comments-box.open, .comments-box.always-open { display: block; animation: popIn 0.22s var(--ease) both; }
-
-    .profile-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-
-    .comment-form { display: flex; gap: 8px; margin-bottom: 10px; }
-
-    .comments-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      max-height: 300px;
-      overflow-y: auto;
-    }
-
-    .comment-item {
-      display: flex;
-      gap: 10px;
-      align-items: flex-start;
-      background: var(--surface);
-      border: 1px solid var(--border);
+      background: #f5f3ff;
+      border: 1px solid #c4b5fd;
       border-radius: 10px;
       padding: 8px 10px;
+      margin-bottom: 10px;
     }
+    .pinned-banner.show { display: block; }
+    .pinned-label { font-size: 0.7rem; font-weight: 800; color: var(--primary); text-transform: uppercase; display: block; margin-bottom: 2px; }
 
-    .comment-item.is-pinned { background: var(--primary-soft); border-color: #7dd3fc; }
+    .comment-item { display: flex; gap: 8px; align-items: flex-start; background: var(--surface-2); padding: 8px 10px; border-radius: 10px; }
+    .comment-item.is-pinned { background: #f5f3ff; border: 1px solid #ddd6fe; }
 
-    .avatar-img {
-      width: 32px; height: 32px;
-      border-radius: 50%;
-      object-fit: cover;
-      flex-shrink: 0;
-      border: 1px solid #cbd5e1;
-    }
-
+    .avatar-img { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; flex-shrink: 0; border: 1px solid var(--border); }
     .avatar-fallback {
-      width: 32px; height: 32px;
-      border-radius: 50%;
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 0.85rem;
-      background: var(--primary-soft);
-      color: var(--primary-hover);
+      width: 30px; height: 30px; border-radius: 50%; background: var(--primary); color: #fff;
+      font-size: 0.78rem; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
 
     .comment-main { flex: 1; min-width: 0; }
-    .comment-meta { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .comment-author { font-size: 0.84rem; font-weight: 700; }
-    .comment-time { font-size: 0.72rem; color: var(--muted); }
-    .comment-text { font-size: 0.87rem; color: #1e293b; margin-top: 2px; word-break: break-word; }
+    .comment-meta { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 2px; }
+    .comment-author { font-size: 0.8rem; font-weight: 700; }
+    .comment-time { font-size: 0.7rem; color: var(--muted); }
+    .comment-text { font-size: 0.84rem; word-break: break-word; white-space: pre-line; }
 
-    /* TEXT COURSES */
-    .course-layout {
-      display: grid;
-      grid-template-columns: 310px 1fr;
-      gap: 24px;
-      align-items: start;
+    .live-layout { display: grid; grid-template-columns: 1.65fr 1fr; gap: 20px; align-items: start; }
+    .live-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); }
+    .live-status-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+
+    .live-badge { display: inline-flex; align-items: center; gap: 7px; padding: 5px 11px; border-radius: 999px; font-size: 0.8rem; font-weight: 800; }
+    .live-badge.online { background: #fee2e2; color: #dc2626; }
+    .live-badge.offline { background: #f1f5f9; color: #475569; }
+    .live-dot { width: 9px; height: 9px; border-radius: 50%; background: currentColor; }
+    .live-badge.online .live-dot { animation: pulseLive 1.2s infinite; }
+    @keyframes pulseLive { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+    .live-player-wrap { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #0f172a; border-radius: 12px; overflow: hidden; margin-bottom: 12px; }
+    .live-player-wrap iframe { width: 100%; height: 100%; border: 0; display: block; }
+    .live-offline-placeholder {
+      width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center;
+      justify-content: center; color: #e2e8f0; gap: 8px; padding: 20px; text-align: center;
     }
 
-    .course-sidebar {
-      position: sticky;
-      top: 86px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      box-shadow: var(--shadow-sm);
+    .admin-live-box {
+      display: none; background: #f5f3ff; border: 1px solid #ddd6fe;
+      border-radius: 12px; padding: 12px; margin-bottom: 12px;
     }
+    .admin-live-box.open { display: block; }
 
+    .courses-layout { display: grid; grid-template-columns: 270px 1fr; gap: 20px; align-items: start; }
+    .course-sidebar { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 6px; }
     .course-nav-item { display: flex; align-items: center; gap: 6px; }
 
     .course-nav-btn {
-      flex: 1;
-      text-align: left;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 11px 14px;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 0.9rem;
-      cursor: pointer;
+      flex: 1; text-align: left; background: transparent; border: none; padding: 10px 12px;
+      border-radius: 10px; font-weight: 600; font-size: 0.9rem; color: var(--muted); cursor: pointer;
     }
+    .course-nav-btn:hover { background: #f1f5f9; color: var(--text); }
+    .course-nav-btn.active { background: var(--primary-soft); color: var(--primary); font-weight: 700; }
 
-    .course-nav-btn.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-
-    .course-reader {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 26px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .reader-top-bar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 16px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--border);
-    }
+    .course-reader { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow); }
+    .reader-top-bar { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
 
     .course-cover-img {
-      width: 100%;
-      height: 220px;
-      object-fit: contain;
-      background: var(--surface);
-      padding: 16px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      margin-bottom: 18px;
+      width: 100%; max-height: 280px; object-fit: cover; border-radius: 12px;
+      border: 1px solid var(--border); margin-bottom: 16px; display: block;
     }
 
-    .lesson-block {
-      margin-bottom: 18px;
-      padding: 16px 18px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-    }
-
-    .lesson-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 6px;
-    }
-
-    .lesson-block h3 { font-size: 1.08rem; }
-    .lesson-block p { color: #334155; font-size: 0.94rem; margin-bottom: 8px; white-space: pre-wrap; }
+    .lesson-block { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border); }
+    .lesson-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .lesson-block h3 { font-size: 1.05rem; margin-bottom: 6px; }
+    .lesson-block p { color: var(--muted); font-size: 0.92rem; margin-bottom: 10px; white-space: pre-line; }
 
     .lesson-img {
-      width: 100%;
-      max-width: 620px;
-      max-height: 260px;
-      object-fit: contain;
-      background: #fff;
-      padding: 10px;
+      width: 100%; max-width: 560px; max-height: 280px; object-fit: cover;
+      border-radius: 10px; border: 1px solid var(--border); margin: 8px 0 12px; display: block;
+    }
+
+    .code-wrap { position: relative; }
+    .copy-code-btn {
+      position: absolute; top: 8px; right: 8px; background: rgba(30, 41, 59, 0.9); color: #f8fafc;
+      border: 1px solid #475569; border-radius: 6px; padding: 4px 8px; font-size: 0.74rem; font-weight: 700; cursor: pointer;
+    }
+    .copy-code-btn:hover { background: var(--primary); border-color: var(--primary); }
+
+    .code-box {
+      background: #0f172a; color: #e2e8f0; padding: 12px 14px; border-radius: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.83rem; overflow-x: auto; white-space: pre;
+    }
+
+    .qa-box { display: none; margin-top: 22px; padding-top: 18px; border-top: 2px solid #ede9fe; }
+    .qa-box.open { display: block; }
+    .qa-list { display: flex; flex-direction: column; gap: 12px; margin-top: 14px; }
+    .qa-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .qa-q-title { font-weight: 700; font-size: 0.96rem; margin-bottom: 4px; }
+    .qa-q-meta { font-size: 0.75rem; color: var(--muted); margin-bottom: 10px; }
+    .ans-list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+    .ans-item { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 0.86rem; }
+    .ans-form { display: flex; gap: 8px; }
+
+    .qa-comments-wrap { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border); }
+    .qa-comments-title { font-size: 0.78rem; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
+    .qa-comments-list { display: flex; flex-direction: column; gap: 5px; margin-bottom: 8px; }
+    .qa-comment-item { background: #f1f5f9; border-radius: 8px; padding: 6px 9px; font-size: 0.82rem; }
+
+    .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .info-card h3 { font-size: 1.08rem; margin-bottom: 6px; }
+    .info-card p { color: var(--muted); font-size: 0.9rem; }
+
+    .software-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .muted-list { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+    .muted-item {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 7px 10px; font-size: 0.83rem;
+    }
+
+    .auth-lock-box {
+      background: #f5f3ff;
+      border: 1px solid #ddd6fe;
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.84rem;
+      margin-bottom: 10px;
+    }
+
+    .auth-mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 10px;
+    }
+
+    .auth-mode-btn {
+      border: none;
+      background: transparent;
+      padding: 8px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .auth-mode-btn.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+    }
+
+    .face-capture-box {
+      background: #0f172a;
+      border: 1px solid #334155;
       border-radius: 12px;
-      border: 1px solid #cbd5e1;
-      margin: 10px 0;
+      padding: 10px;
+      color: #f8fafc;
+      display: grid;
+      gap: 8px;
+    }
+
+    .face-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      max-height: 210px;
+      background: #020617;
+      border-radius: 9px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .face-stage video,
+    .face-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
       display: block;
     }
 
-    .code-wrap { position: relative; margin-top: 6px; }
-
-    .copy-code-btn {
-      position: absolute;
-      top: 8px;
-      right: 8px;
-      padding: 4px 9px;
-      font-size: 0.75rem;
-      border-radius: 7px;
-      background: #1e293b;
-      color: #f8fafc;
-      border: 1px solid #475569;
-      cursor: pointer;
-    }
-
-    pre.code-box {
-      background: #0f172a;
-      color: #e2e8f0;
-      padding: 12px 14px;
-      border-radius: 10px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.84rem;
-      overflow-x: auto;
-    }
-
-    .qa-box {
-      display: none;
-      margin-top: 22px;
-      padding: 20px;
-      background: var(--surface);
-      border: 1px solid #bae6fd;
-      border-radius: 14px;
-    }
-
-    .qa-box.open { display: block; animation: popIn 0.22s var(--ease) both; }
-    .qa-list { display: flex; flex-direction: column; gap: 16px; margin-top: 14px; }
-    .qa-card { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
-    .qa-q-title { font-weight: 700; font-size: 0.98rem; margin-bottom: 4px; }
-    .qa-q-meta { font-size: 0.76rem; color: var(--muted); margin-bottom: 10px; }
-
-    .ans-list {
+    .face-controls {
       display: flex;
-      flex-direction: column;
-      gap: 7px;
-      margin: 8px 0 10px;
-      padding-left: 10px;
-      border-left: 3px solid #7dd3fc;
-    }
-
-    .ans-item { background: var(--surface); border-radius: 8px; padding: 8px 10px; font-size: 0.88rem; }
-    .ans-form { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
-
-    .qa-comments-wrap { margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--border); }
-    .qa-comments-title { font-size: 0.82rem; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
-    .qa-comments-list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 8px; max-height: 160px; overflow-y: auto; }
-    .qa-comment-item { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 6px 9px; font-size: 0.84rem; }
-
-    /* CONTACT & COMMUNITY */
-    .contact-banner {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px;
-      box-shadow: var(--shadow-sm);
-      margin-bottom: 22px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 16px;
-    }
-
-    .email-chip {
-      display: inline-flex;
-      align-items: center;
       gap: 8px;
-      background: var(--primary-soft);
-      color: var(--primary-hover);
-      border: 1px solid #bae6fd;
-      padding: 8px 14px;
-      border-radius: 10px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-weight: 700;
-      font-size: 0.9rem;
-    }
-
-    .info-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-    }
-
-    .info-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px;
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      flex-direction: column;
+      flex-wrap: wrap;
+      align-items: center;
       justify-content: space-between;
-      gap: 14px;
     }
 
-    /* MODALS */
+    .empty-state {
+      text-align: center; padding: 36px 18px; color: var(--muted); background: var(--surface);
+      border: 1px dashed var(--border); border-radius: var(--radius);
+    }
+
+    footer { background: var(--surface); border-top: 1px solid var(--border); padding: 20px 18px; margin-top: auto; }
+    .footer-inner {
+      max-width: 1260px; margin: 0 auto; display: flex; align-items: center;
+      justify-content: space-between; gap: 14px; flex-wrap: wrap; font-size: 0.86rem; color: var(--muted);
+    }
+    .footer-links { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+
     .modal {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.55);
-      backdrop-filter: blur(4px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 999;
-      padding: 16px;
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.58); display: none;
+      align-items: center; justify-content: center; padding: 16px; z-index: 60;
     }
-
     .modal.open { display: flex; }
-
     .modal-card {
-      width: 100%;
-      max-width: 540px;
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px;
-      box-shadow: var(--shadow-md);
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      max-height: 92vh;
-      overflow-y: auto;
+      background: var(--surface); border-radius: 16px; width: 100%; max-width: 560px;
+      padding: 20px; box-shadow: 0 20px 40px rgba(15, 23, 42, 0.24); max-height: 92vh;
+      display: flex; flex-direction: column; gap: 12px; overflow-y: auto;
     }
-
-    .modal-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 10px;
-    }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; }
+    .modal-head h3 { font-size: 1.1rem; }
 
     .chat-feed {
-      height: 300px;
-      overflow-y: auto;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+      flex: 1; min-height: 240px; max-height: 360px; overflow-y: auto; display: flex;
+      flex-direction: column; gap: 10px; padding: 10px; background: var(--surface-2);
+      border: 1px solid var(--border); border-radius: 12px;
     }
-
-    .chat-msg {
-      display: flex;
-      gap: 10px;
-      align-items: flex-start;
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 10px;
-    }
-
-    .chat-msg.mine { border-color: #7dd3fc; background: var(--primary-soft); }
+    .chat-msg { display: flex; gap: 8px; align-items: flex-start; }
+    .chat-msg.mine .comment-main { background: #ede9fe; }
+    .chat-msg .comment-main { background: #fff; border: 1px solid var(--border); padding: 8px 10px; border-radius: 10px; }
 
     .mute-banner {
-      display: none;
-      background: var(--danger-soft);
-      color: var(--danger);
-      border: 1px solid #fecaca;
-      border-radius: 10px;
-      padding: 9px 12px;
-      font-size: 0.86rem;
-      font-weight: 600;
+      display: none; background: #fef2f2; border: 1px solid #fecaca; color: #991b1b;
+      padding: 8px 12px; border-radius: 8px; font-size: 0.82rem; font-weight: 700;
     }
-
     .mute-banner.show { display: block; }
-    .err-inline { color: var(--danger); font-size: 0.85rem; font-weight: 600; }
 
-    .empty-box {
-      text-align: center;
-      padding: 36px 18px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      color: var(--muted);
+    .err-inline { color: var(--danger); font-size: 0.82rem; font-weight: 600; min-height: 18px; }
+    .ok-inline { color: var(--success); font-size: 0.82rem; font-weight: 700; min-height: 18px; }
+
+    @media (max-width: 960px) {
+      .hero-card, .live-layout, .courses-layout, .admin-grid-3, .admin-grid-2 { grid-template-columns: 1fr; }
     }
 
-    /* FOOTER */
-    footer {
-      border-top: 1px solid var(--border);
-      background: #ffffff;
-      padding: 24px 0;
-    }
-
-    .footer-wrap {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 14px;
-      color: var(--muted);
-      font-size: 0.88rem;
-    }
-
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
-
-    /* MOBILE & WINDOWS RESPONSIVENESS */
-    @media (max-width: 980px) {
-      .course-layout, .admin-grid, .info-grid, .stats-grid, .pillars-grid, .sec-two-col {
-        grid-template-columns: 1fr;
+    @media (max-width: 720px) {
+      .mobile-menu-btn { display: inline-flex; align-items: center; justify-content: center; }
+      .nav-wrap {
+        display: none; width: 100%; flex-direction: column; align-items: stretch;
+        justify-content: flex-start; padding-top: 10px; border-top: 1px solid var(--border);
       }
-      .course-sidebar { position: static; }
-      .admin-live-controls { grid-template-columns: 1fr; }
-    }
-
-    @media (max-width: 820px) {
-      .mobile-menu-btn { display: inline-flex; }
-      .nav-wrap { flex-wrap: wrap; }
-      .page-tabs, .nav-actions {
-        display: none;
-        width: 100%;
-      }
-      .nav-wrap.mobile-open .page-tabs {
-        display: flex;
-        order: 3;
-      }
-      .nav-wrap.mobile-open .nav-actions {
-        display: flex;
-        order: 4;
-        flex-wrap: wrap;
-      }
-    }
-
-    @media (max-width: 600px) {
-      .profile-row { grid-template-columns: 1fr; }
-      .hero-card { padding: 26px 20px; }
+      .nav-wrap.mobile-open { display: flex; }
+      .nav-tabs { flex-direction: column; align-items: stretch; overflow-x: visible; gap: 4px; background: transparent; padding: 0; }
+      .tab-btn { text-align: left; width: 100%; padding: 9px 12px; }
+      .nav-actions { justify-content: flex-start; }
+      .search-input { max-width: 100%; width: 100%; }
     }
   </style>
 </head>
 <body>
-  <div class="tech-grid-bg" aria-hidden="true"></div>
-
   <header>
-    <div class="container nav-wrap" id="mainNavWrap">
-      <div class="brand" id="logoBtn" title="5 clicks or Ctrl+Shift+L for Admin">
-        <span class="brand-mark">&lt;/&gt;</span>
-        <span>VEDA <span class="accent">HUB</span></span>
-        <span class="badge" id="roleBadge">Viewer</span>
+    <div class="nav-container">
+      <div class="brand-group">
+        <button type="button" class="logo" id="logoBtn" title="VEDA HUB">VEDA HUB</button>
+        <span class="role-badge" id="roleBadge">Guest</span>
       </div>
 
-      <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation">☰ Menu</button>
+      <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Navigation">&#9776;</button>
 
-      <nav class="page-tabs" role="tablist">
-        <button type="button" class="tab-btn active" data-page="home">Home</button>
-        <button type="button" class="tab-btn" data-page="live">Live</button>
-        <button type="button" class="tab-btn" data-page="videos">Videos</button>
-        <button type="button" class="tab-btn" data-page="shorts">Short Videos</button>
-        <button type="button" class="tab-btn" data-page="courses">Text Courses</button>
-        <button type="button" class="tab-btn" data-page="security">Security &amp; Software</button>
-        <button type="button" class="tab-btn" data-page="contact">Contact</button>
-      </nav>
+      <div class="nav-wrap" id="mainNavWrap">
+        <nav class="nav-tabs" id="navTabs">
+          <button type="button" class="tab-btn active" data-page="home">Home</button>
+          <button type="button" class="tab-btn" data-page="live">Live</button>
+          <button type="button" class="tab-btn" data-page="videos">Videos</button>
+          <button type="button" class="tab-btn" data-page="shorts">Short Videos</button>
+          <button type="button" class="tab-btn" data-page="courses">Courses</button>
+          <button type="button" class="tab-btn" data-page="security">Security &amp; Software</button>
+          <button type="button" class="tab-btn" data-page="contact">Contact</button>
+        </nav>
 
-      <div class="nav-actions">
-        <button type="button" class="btn btn-primary" id="openChatBtn">Personal Message</button>
-        <a href="https://discord.gg/Qrr8HNWqN" target="_blank" rel="noopener noreferrer" class="btn btn-discord">Discord</a>
-        <a href="https://www.youtube.com/@vedanshsrivastava182" target="_blank" rel="noopener noreferrer" class="btn btn-yt">YouTube</a>
-        <button type="button" class="btn btn-outline" id="adminLogoutBtn" style="display:none;">Logout</button>
+        <div class="nav-actions">
+          <button type="button" class="btn btn-outline" id="openChatBtn">Messages</button>
+          <button type="button" class="btn btn-primary" id="openUserAuthBtn">Sign In</button>
+          <button type="button" class="user-chip" id="userChipBtn" style="display:none;" title="Account &amp; Profile">
+            <span class="user-chip-avatar" id="userChipAvatar">U</span>
+            <span id="userChipName">Account</span>
+          </button>
+          <button type="button" class="btn btn-outline" id="adminLogoutBtn" style="display:none;">Admin Logout</button>
+        </div>
       </div>
     </div>
   </header>
 
   <main>
-    <!-- ADMIN PANEL -->
-    <div class="container">
-      <div class="admin-panel" id="adminPanel">
-        <h3>Admin Control Panel</h3>
-        <div class="admin-grid">
-          <div class="admin-card">
-            <h4>Upload / Publish Video or Short Video</h4>
-            <form id="addMediaForm" class="form-stack">
-              <select id="mediaType">
-                <option value="video">Video (16:9)</option>
-                <option value="short">Short Video (9:16)</option>
-              </select>
-              <select id="mediaCategory" required>
-                <option value="Home">Home (Shows first on Home tab)</option>
-                <option value="Ethical Hacking">Ethical Hacking</option>
-                <option value="Hardware">Hardware</option>
-                <option value="Development">Development</option>
-                <option value="Coding">Coding</option>
-                <option value="AI">AI</option>
-                <option value="Other">Other</option>
-              </select>
-              <select id="mediaSourceType">
-                <option value="youtube">Source: YouTube Link / ID</option>
-                <option value="gallery">Source: Gallery Video File</option>
-              </select>
-              <input type="text" id="vidTitle" placeholder="Title *" required />
-              <input type="text" id="vidUrlOrId" placeholder="YouTube Link / Shorts Link or 11-char ID *" required />
-              <input type="file" id="vidGalleryFile" accept="video/*" style="display:none;" />
+    <section class="admin-panel" id="adminPanel">
+      <h2>Admin Control Panel</h2>
 
-              <div class="field-label">Custom Thumbnail (Gallery or Image URL)</div>
-              <div class="picker-row">
-                <input type="text" id="vidThumbInput" placeholder="Thumbnail image URL or pick from gallery" />
-                <button type="button" class="btn btn-outline file-mini-btn" id="vidThumbPickBtn">Gallery</button>
-              </div>
-              <input type="file" id="vidThumbFile" accept="image/*" style="display:none;" />
+      <div class="admin-grid-2">
+        <div class="admin-box">
+          <h3>Publish Video or Short</h3>
+          <form id="addMediaForm" class="form-stack">
+            <select id="mediaType">
+              <option value="video">Video (16:9)</option>
+              <option value="short">Short Video (9:16)</option>
+            </select>
+            <select id="mediaCategory" required>
+              <option value="Home">Home (Featured first on Home tab)</option>
+              <option value="Ethical Hacking">Ethical Hacking</option>
+              <option value="Hardware">Hardware</option>
+              <option value="Development">Development</option>
+              <option value="Coding">Coding</option>
+              <option value="AI">AI</option>
+              <option value="Other">Other</option>
+            </select>
+            <select id="mediaSourceType">
+              <option value="youtube">Source: YouTube Link / ID</option>
+              <option value="gallery">Source: Gallery Video File</option>
+            </select>
+            <input type="text" id="vidTitle" placeholder="Title *" required />
+            <input type="text" id="vidUrlOrId" placeholder="YouTube Link / Shorts Link or 11-char ID *" required />
+            <input type="file" id="vidGalleryFile" accept="video/*" style="display:none;" />
 
-              <textarea id="vidDesc" rows="2" placeholder="Description (optional)"></textarea>
-              <button type="submit" class="btn btn-primary">Publish</button>
-            </form>
-          </div>
-
-          <div class="admin-card">
-            <h4>Upload / Publish Text Course (With Image)</h4>
-            <form id="addCourseForm" class="form-stack">
-              <input type="text" id="courseTitleInput" placeholder="Course Title (e.g. OSINT) *" required />
-              <input type="text" id="courseSummaryInput" placeholder="Short Course Summary *" required />
-
-              <div class="field-label">Course Banner Image (Gallery or URL)</div>
-              <div class="picker-row">
-                <input type="text" id="courseImageInput" placeholder="Banner image URL or pick from gallery" />
-                <button type="button" class="btn btn-outline file-mini-btn" id="courseImgPickBtn">Gallery</button>
-              </div>
-              <input type="file" id="courseImageFile" accept="image/*" style="display:none;" />
-
-              <input type="text" id="lessonHeadingInput" placeholder="Lesson Heading (e.g. 1. Introduction) *" required />
-              <textarea id="lessonTextInput" rows="2" placeholder="Lesson Explanation *" required></textarea>
-
-              <div class="field-label">Lesson Image (Gallery or URL)</div>
-              <div class="picker-row">
-                <input type="text" id="lessonImageInput" placeholder="Lesson image URL or pick from gallery" />
-                <button type="button" class="btn btn-outline file-mini-btn" id="lessonImgPickBtn">Gallery</button>
-              </div>
-              <input type="file" id="lessonImageFile" accept="image/*" style="display:none;" />
-
-              <textarea id="lessonCodeInput" rows="2" placeholder="Sample Code (optional)"></textarea>
-              <button type="submit" class="btn btn-primary">Upload Course</button>
-            </form>
-          </div>
-
-          <div class="admin-card">
-            <h4>Muted Users (Admin Controlled)</h4>
-            <div class="muted-list" id="mutedUsersList">
-              <div style="color:var(--muted); font-size:0.85rem;">No muted users right now.</div>
+            <div class="field-label">Custom Thumbnail (Gallery or Image URL)</div>
+            <div class="picker-row">
+              <input type="text" id="vidThumbInput" placeholder="Thumbnail URL or pick from gallery" />
+              <button type="button" class="btn btn-outline file-mini-btn" id="vidThumbPickBtn">Gallery</button>
             </div>
-          </div>
+            <input type="file" id="vidThumbFile" accept="image/*" style="display:none;" />
+
+            <textarea id="vidDesc" rows="2" placeholder="Description (optional)"></textarea>
+            <button type="submit" class="btn btn-primary">Publish</button>
+          </form>
+        </div>
+
+        <div class="admin-box">
+          <h3>Add Downloadable Software</h3>
+          <form id="addSoftwareForm" class="form-stack">
+            <input type="text" id="swNameInput" placeholder="Software Name (e.g. VedaHub Desktop Tool) *" required />
+            <select id="swPlatformInput">
+              <option value="Windows (.exe)">Windows (.exe)</option>
+              <option value="Android (.apk)">Android (.apk)</option>
+              <option value="Python / CLI (.zip)">Python / CLI (.zip)</option>
+              <option value="Linux / Cross-Platform">Linux / Cross-Platform</option>
+            </select>
+            <input type="text" id="swVersionInput" placeholder="Version (e.g. v1.0.0 • 14 MB)" />
+            <input type="url" id="swUrlInput" placeholder="Direct Download URL (https://...) *" required />
+            <textarea id="swDescInput" rows="2" placeholder="Short description &amp; usage notes *" required></textarea>
+            <button type="submit" class="btn btn-primary">Add Software Download</button>
+          </form>
         </div>
       </div>
-    </div>
 
-    <!-- PAGE 1: HOME -->
-    <section id="page-home" class="page-view active">
-      <div class="container">
-        <div class="hero-card">
-          <span class="hero-pill">ETHICAL HACKING • FULL-STACK DEV • HARDWARE LABS</span>
-          <h1 class="hero-title">Practical Cybersecurity, Software Engineering &amp; Hands-On Learning</h1>
-          <p class="hero-sub">
-            Built by an ethical hacker &amp; developer for learners on mobile and Windows. Explore live sessions, technical videos, shorts, structured courses with Q&amp;A, and verified security documentation.
+      <div class="admin-grid-2">
+        <div class="admin-box">
+          <h3>Upload Text Course + Image</h3>
+          <form id="addCourseForm" class="form-stack">
+            <input type="text" id="courseTitleInput" placeholder="Course Title (e.g. ESP32 IoT) *" required />
+            <input type="text" id="courseSummaryInput" placeholder="Short Course Summary *" required />
+
+            <div class="field-label">Course Banner Image (Gallery or URL)</div>
+            <div class="picker-row">
+              <input type="text" id="courseImageInput" placeholder="Banner image URL or pick from gallery" />
+              <button type="button" class="btn btn-outline file-mini-btn" id="courseImgPickBtn">Gallery</button>
+            </div>
+            <input type="file" id="courseImageFile" accept="image/*" style="display:none;" />
+
+            <input type="text" id="lessonHeadingInput" placeholder="First Lesson Heading *" required />
+            <textarea id="lessonTextInput" rows="2" placeholder="Lesson Explanation *" required></textarea>
+
+            <div class="field-label">Lesson Diagram / Image (Gallery or URL)</div>
+            <div class="picker-row">
+              <input type="text" id="lessonImageInput" placeholder="Lesson image URL or pick from gallery" />
+              <button type="button" class="btn btn-outline file-mini-btn" id="lessonImgPickBtn">Gallery</button>
+            </div>
+            <input type="file" id="lessonImageFile" accept="image/*" style="display:none;" />
+
+            <textarea id="lessonCodeInput" rows="2" placeholder="Sample Code (optional)"></textarea>
+            <button type="submit" class="btn btn-primary">Upload Course</button>
+          </form>
+        </div>
+
+        <div class="admin-box">
+          <h3>Muted Users</h3>
+          <p style="font-size:0.8rem; color:var(--muted); margin-bottom:8px;">
+            Muted users cannot send messages or comments.
           </p>
-          <div class="hero-actions">
-            <a href="https://github.com/vedansh73/TeachwithX/releases/download/v1.0.0/VEDA.HUB-1.0.0-win.zip" download="VEDA.HUB-1.0.0-win.zip" class="btn btn-primary">Download Windows Software (.ZIP)</a>
-            <button type="button" class="btn btn-outline" data-page="security">Why Antivirus Flags New Tools?</button>
-            <button type="button" class="btn btn-outline" data-page="courses">Explore Text Courses</button>
-            <button type="button" class="btn btn-outline" data-page="contact">Contact Developer</button>
+          <div class="muted-list" id="mutedUsersList">
+            <div style="color:var(--muted); font-size:0.84rem;">No muted users right now.</div>
           </div>
         </div>
-
-        <div class="pillars-grid">
-          <div class="pillar-card">
-            <span class="pillar-tag">01 / OFFENSIVE &amp; DEFENSIVE</span>
-            <h3>Ethical Hacking &amp; Recon</h3>
-            <p>Focus on authorized lab testing, OSINT methodology, input validation, and hardening web &amp; system architectures.</p>
-          </div>
-          <div class="pillar-card">
-            <span class="pillar-tag">02 / SOFTWARE &amp; AUTOMATION</span>
-            <h3>Clean Web, Python &amp; Tooling</h3>
-            <p>Responsive web apps, automation scripts, and desktop utilities engineered with strict moderation and safe state handling.</p>
-          </div>
-          <div class="pillar-card">
-            <span class="pillar-tag">03 / EMBEDDED &amp; ELECTRONICS</span>
-            <h3>Microcontrollers &amp; Circuits</h3>
-            <p>Practical hardware builds with sensors, displays, and serial/logic workflows bridging code with real components.</p>
-          </div>
-        </div>
-
-        <div class="stats-grid">
-          <div class="stat-card">
-            <div class="stat-num" id="homeVideoCount">0</div>
-            <div class="stat-label">Published Videos</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-num" id="homeShortCount">0</div>
-            <div class="stat-label">Short Videos</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-num" id="homeCourseCount">5</div>
-            <div class="stat-label">Text Courses + Q&amp;A</div>
-          </div>
-        </div>
-
-        <div class="home-section-head">
-          <h2>Featured on Home</h2>
-          <button type="button" class="btn btn-outline" data-page="videos">View All Videos</button>
-        </div>
-        <div class="videos-grid" id="homeFeaturedGrid"></div>
-        <div class="empty-box" id="homeEmptyFeatured" style="display:none;">No featured videos yet.</div>
       </div>
     </section>
 
-    <!-- PAGE 2: LIVE -->
-    <section id="page-live" class="page-view">
-      <div class="container">
+    <!-- HOME PAGE -->
+    <section class="page-view active" id="page-home">
+      <div class="hero-card">
+        <div>
+          <h1>Learn, Watch &amp; Build with VEDA HUB</h1>
+          <p>
+            Sign in with your account to sync course progress, post comments, ask Q&amp;A questions,
+            and chat—or explore live streams, videos, short videos, courses, and software downloads.
+          </p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary" data-page="courses">Explore Courses</button>
+            <button type="button" class="btn btn-success" data-page="security">Download Software</button>
+            <button type="button" class="btn btn-outline" data-page="live">Watch Live</button>
+            <button type="button" class="btn btn-outline" id="heroSignInBtn">Sign In to Sync Account</button>
+          </div>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-box">
+            <span class="stat-num" id="homeVideoCount">0</span>
+            <span class="stat-label">Videos</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num" id="homeShortCount">0</span>
+            <span class="stat-label">Short Videos</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num" id="homeCourseCount">5</span>
+            <span class="stat-label">Courses</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <h2>Featured Videos</h2>
+        <button type="button" class="btn btn-outline" data-page="videos">View All Videos</button>
+      </div>
+      <div class="videos-grid" id="homeFeaturedGrid"></div>
+      <div class="empty-state" id="homeEmptyFeatured" style="display:none;">
+        No videos published yet.
+      </div>
+    </section>
+
+    <!-- LIVE PAGE -->
+    <section class="page-view" id="page-live">
+      <div class="section-head">
+        <h2>VEDA Live Stream</h2>
+      </div>
+
+      <div class="live-layout">
         <div class="live-card">
-          <div class="live-top-bar">
-            <div>
-              <h2 style="font-size:1.45rem;">VEDA Live Broadcast</h2>
-              <p style="color:var(--muted); font-size:0.88rem;" id="liveSubtitleInfo">Live Stream Room</p>
-            </div>
-            <span id="liveStatusBadge" class="live-status-pill offline">
+          <div class="live-status-row">
+            <span class="live-badge offline" id="liveStatusBadge">
               <span class="live-dot"></span>
               <span id="liveStatusText">Offline</span>
+            </span>
+            <span style="font-size:0.82rem; color:var(--muted);" id="liveSubtitleInfo">
+              No active live stream right now
             </span>
           </div>
 
           <div class="admin-live-box" id="adminLiveBox">
-            <strong style="font-size:0.9rem;">Admin Live Control — Enter YouTube Live ID / URL &amp; Set Active Status</strong>
-            <div class="admin-live-controls">
-              <input type="text" id="liveYtIdInput" placeholder="Enter YouTube Live Video ID (11 chars) or Live Link..." />
+            <div style="font-size:0.84rem; font-weight:700; margin-bottom:8px; color:var(--primary);">
+              Admin Live Controls
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <input type="text" id="liveYtIdInput" placeholder="Enter YouTube Live Video ID or Link (e.g. dQw4w9WgXcQ)" style="flex:1; min-width:200px;" />
               <button type="button" class="btn btn-primary" id="saveLiveActiveBtn">Set Live Active</button>
-              <button type="button" class="btn btn-danger" id="setLiveOfflineBtn">Set Offline</button>
+              <button type="button" class="btn btn-outline" id="setLiveOfflineBtn">Set Offline</button>
             </div>
           </div>
 
-          <div class="live-video-wrap" id="liveVideoWrap">
+          <div class="live-player-wrap" id="liveVideoWrap">
             <div class="live-offline-placeholder" id="liveOfflineBox">
               <strong style="font-size:1.05rem;">Stream is currently Offline</strong>
-              <span style="font-size:0.86rem; color:#94a3b8;">Admin can set a Live Video ID to activate the stream.</span>
+              <span style="font-size:0.86rem; color:#94a3b8;">Admin can enter a YouTube Live ID and click Set Live Active.</span>
             </div>
           </div>
 
           <div class="action-bar">
             <button type="button" class="btn btn-outline" id="liveLikeBtn">Like (0)</button>
-            <span id="liveCommentCount" style="color:var(--muted); font-size:0.86rem; font-weight:600;">Comments (0)</span>
+            <span style="font-size:0.84rem; color:var(--muted);" id="liveCommentCount">Comments (0)</span>
+          </div>
+        </div>
+
+        <div class="live-card">
+          <h3 style="font-size:1rem; margin-bottom:10px;">Live Chat &amp; Comments</h3>
+
+          <div class="auth-lock-box" id="liveAuthLockBox">
+            <span>Sign in with your account to post live comments.</span>
+            <button type="button" class="btn btn-primary" data-open-auth="1">Sign In</button>
           </div>
 
           <div class="pinned-banner" id="livePinnedBanner">
             <span class="pinned-label">Pinned Comment</span>
-            <strong id="livePinnedAuthor" style="font-size:0.88rem;"></strong>
-            <div id="livePinnedText" style="font-size:0.9rem; color:#0f172a;"></div>
+            <strong id="livePinnedAuthor"></strong>
+            <div id="livePinnedText" style="font-size:0.88rem;"></div>
           </div>
 
-          <div class="comments-box always-open">
-            <div class="mute-banner" id="liveMuteBanner" style="margin-bottom:8px;">
-              You are muted by Admin. You cannot post comments or messages.
-            </div>
-
-            <div class="profile-row">
-              <input type="text" id="liveNameInput" class="viewer-name-input" placeholder="Unique Name *" maxlength="30" />
-              <div class="picker-row">
-                <input type="text" id="liveDpInput" class="viewer-dp-input" placeholder="Logo / DP URL or Gallery" />
-                <button type="button" class="btn btn-outline file-mini-btn" id="liveDpPickBtn">Gallery</button>
-              </div>
-              <input type="file" id="liveDpFile" accept="image/*" style="display:none;" />
-            </div>
-
-            <form id="liveCommentForm" class="comment-form">
-              <input type="text" id="liveCommentInput" placeholder="Write a live comment (no links or bad words)..." maxlength="600" required />
-              <button type="submit" class="btn btn-primary" id="liveCommentSubmitBtn">Post</button>
-            </form>
-
-            <div class="comments-list" id="liveCommentsList">
-              <div style="color:var(--muted); font-size:0.84rem;">No comments yet.</div>
-            </div>
+          <div class="mute-banner" id="liveMuteBanner">
+            You are muted by Admin and cannot send messages or comments.
           </div>
+
+          <form id="liveCommentForm" class="comment-form">
+            <input type="text" id="liveCommentInput" placeholder="Sign in to post a comment..." maxlength="600" required />
+            <button type="submit" class="btn btn-primary" id="liveCommentSubmitBtn">Post</button>
+          </form>
+
+          <div class="comments-list" id="liveCommentsList" style="max-height:360px;"></div>
         </div>
       </div>
     </section>
 
-    <!-- PAGE 3: VIDEOS -->
-    <section id="page-videos" class="page-view">
-      <div class="container">
-        <div class="toolbar">
-          <h2>Videos</h2>
-          <div class="toolbar-right">
-            <button type="button" class="btn btn-outline" id="filterPinnedVideosBtn">Pinned Only</button>
-            <input type="search" id="searchVideosInput" class="search-box" placeholder="Search videos..." />
-          </div>
+    <!-- VIDEOS PAGE -->
+    <section class="page-view" id="page-videos">
+      <div class="section-head">
+        <h2>Videos</h2>
+        <div class="filter-controls">
+          <button type="button" class="btn btn-outline" id="filterPinnedVideosBtn">&#128204; Pinned Only</button>
+          <input type="search" class="search-input" id="searchVideosInput" placeholder="Search videos..." />
         </div>
-        <div class="cat-filter-bar" id="videoCategoryFilterBar"></div>
-        <div class="videos-grid" id="videosGrid"></div>
-        <div class="empty-box" id="emptyVideos" style="display:none;">No videos found in this category.</div>
       </div>
+      <div class="category-filter-bar" id="videoCategoryFilterBar"></div>
+      <div class="videos-grid" id="videosGrid"></div>
+      <div class="empty-state" id="emptyVideos" style="display:none;">No matching videos found.</div>
     </section>
 
-    <!-- PAGE 4: SHORT VIDEOS -->
-    <section id="page-shorts" class="page-view">
-      <div class="container">
-        <div class="toolbar">
-          <h2>Short Videos</h2>
-          <div class="toolbar-right">
-            <button type="button" class="btn btn-outline" id="filterPinnedShortsBtn">Pinned Only</button>
-            <input type="search" id="searchShortsInput" class="search-box" placeholder="Search short videos..." />
-          </div>
+    <!-- SHORT VIDEOS PAGE -->
+    <section class="page-view" id="page-shorts">
+      <div class="section-head">
+        <h2>Short Videos</h2>
+        <div class="filter-controls">
+          <button type="button" class="btn btn-outline" id="filterPinnedShortsBtn">&#128204; Pinned Only</button>
+          <input type="search" class="search-input" id="searchShortsInput" placeholder="Search shorts..." />
         </div>
-        <div class="cat-filter-bar" id="shortCategoryFilterBar"></div>
-        <div class="shorts-grid" id="shortsGrid"></div>
-        <div class="empty-box" id="emptyShorts" style="display:none;">No short videos found in this category.</div>
       </div>
+      <div class="category-filter-bar" id="shortCategoryFilterBar"></div>
+      <div class="shorts-grid" id="shortsGrid"></div>
+      <div class="empty-state" id="emptyShorts" style="display:none;">No matching short videos found.</div>
     </section>
 
-    <!-- PAGE 5: TEXT COURSES -->
-    <section id="page-courses" class="page-view">
-      <div class="container course-layout">
+    <!-- COURSES PAGE -->
+    <section class="page-view" id="page-courses">
+      <div class="courses-layout">
         <aside class="course-sidebar" id="courseSidebar"></aside>
         <article class="course-reader" id="courseReader"></article>
       </div>
     </section>
 
-    <!-- PAGE 6: SECURITY & SOFTWARE KNOWLEDGE -->
-    <section id="page-security" class="page-view">
-      <div class="container">
-        <div class="security-hero">
-          <span class="pillar-tag">TRANSPARENCY &amp; SECURITY KNOWLEDGE</span>
-          <h2>Why Do Some People Think Custom Software Is Malware? (False Positives Explained)</h2>
-          <p>
-            Independent developers aur ethical hackers jab naya software ya `.exe` / `.zip` build release karte hain (jo abhi lakhon users ke paas nahi pahuncha ya jiska paid code-signing certificate nahi liya gaya), tab Windows Defender ya browser/antivirus kabhi-kabhi <strong>heuristic / reputation warning</strong> dikha dete hain. Warning aane ka matlab hamesha malware hona nahi hota — iski asli technical wajah neeche samjhiye.
-          </p>
+    <!-- SECURITY & SOFTWARE PAGE -->
+    <section class="page-view" id="page-security">
+      <div class="section-head">
+        <h2>Download Software &amp; Security</h2>
+      </div>
+
+      <div class="info-grid" id="softwareDownloadsGrid" style="margin-bottom:24px;"></div>
+
+      <div class="section-head">
+        <h2>Security Guidelines &amp; Community</h2>
+      </div>
+      <div class="info-grid">
+        <div class="info-card">
+          <div>
+            <h3>Responsible Security &amp; Ethics</h3>
+            <p>
+              Practice security concepts strictly on authorized systems, personal labs, and explicit permission scopes.
+              Keep credentials private, validate inputs, and follow safe disclosure practices.
+            </p>
+          </div>
+          <div><button type="button" class="btn btn-outline" data-page="courses">Open Security Course</button></div>
         </div>
-
-        <div class="sec-two-col">
-          <div class="sec-panel">
-            <h3>1. Heuristic &amp; Reputation Detection Kya Hai?</h3>
+        <div class="info-card">
+          <div>
+            <h3>Developer &amp; Hardware Stack</h3>
             <p>
-              Traditional antivirus signature ke alawa <strong>heuristic analysis</strong> aur <strong>cloud reputation</strong> use karte hain:
+              Structured guides covering clean web logic, Python automation, Linux terminal workflows,
+              and microcontroller prototyping with Arduino and sensors.
             </p>
-            <ul class="sec-list">
-              <li><strong>Low Reputation (New Build):</strong> Jo executable file internet par kam downloads ke saath nayi aati hai, SmartScreen/AV use "uncommon/unrecognized" mark kar sakta hai.</li>
-              <li><strong>Packers &amp; Bundlers:</strong> Python/Node/Electron/archive bundlers kabhi-kabhi compressed runtime stubs banate hain jo suspicious pattern jaisa dikh sakte hain.</li>
-              <li><strong>System/Network Hooks:</strong> Legitimate developer tools, local servers, ya hardware/automation utilities bhi sockets ya file I/O use karti hain.</li>
-            </ul>
           </div>
-
-          <div class="sec-panel">
-            <h3>2. Malware vs. False Positive Kaise Pehchanein?</h3>
-            <p>
-              Ek ethical hacker ke nazariye se kisi bhi file ko trust karne se pehle yeh basic checks zaroori hain:
-            </p>
-            <ul class="sec-list">
-              <li><strong>Official Source Only:</strong> Hamesha official GitHub release ya official website se hi download karein — kisi random re-uploaded link se nahi.</li>
-              <li><strong>Check Hash &amp; File Name:</strong> Release ke saath provided filename aur SHA-256 checksum match karein taaki tampering na ho.</li>
-              <li><strong>Sandboxed / Controlled Testing:</strong> Security-conscious users naye tools ko isolated test environment ya dedicated folder mein run karke behavior observe karte hain.</li>
-            </ul>
-          </div>
+          <div><button type="button" class="btn btn-primary" data-page="courses">Start Learning</button></div>
         </div>
-
-        <div class="faq-stack">
-          <div class="faq-item">
-            <h4>Q1. Kya VEDA HUB ka software koi spyware ya virus hai?</h4>
+        <div class="info-card">
+          <div>
+            <h3>Community Rules</h3>
             <p>
-              Nahi. VEDA HUB ek learning aur utility project hai jo authorized educational &amp; developer workflow ke liye banaya gaya hai. Agar kisi scanner mein generic heuristic alert aaye to uska reason unknown/new binary reputation hoti hai, malicious payload nahi.
+              Sign in with your account to participate. Keep discussions respectful—links and profanity
+              are automatically blocked, and disruptive accounts can be muted by Admin.
             </p>
           </div>
-          <div class="faq-item">
-            <h4>Q2. Windows par "Windows protected your PC" (SmartScreen) kyu aata hai?</h4>
-            <p>
-              Jab kisi software ke paas mehenga commercial EV/OV code-signing certificate nahi hota ya file nayi hoti hai, tab Microsoft SmartScreen default caution dikhata hai. Aap <strong>More info</strong> par click karke details dekh sakte hain ya sirf trusted source se hi run karein.
-            </p>
-          </div>
-          <div class="faq-item">
-            <h4>Q3. Agar aapko kisi file ya security behavior par doubt ho to kya karein?</h4>
-            <p>
-              Seedha <span class="email-chip" style="padding:2px 8px; font-size:0.82rem;">vedanshsrivastava182@gmail.com</span> par email karke release version aur scan detail share karein — aapko clear technical clarification milegi.
-            </p>
-          </div>
+          <div><button type="button" class="btn btn-outline" id="commChatBtn">Open Messages</button></div>
         </div>
       </div>
     </section>
 
-    <!-- PAGE 7: CONTACT & COMMUNITY -->
-    <section id="page-contact" class="page-view">
-      <div class="container">
-        <div class="contact-banner">
+    <!-- CONTACT PAGE -->
+    <section class="page-view" id="page-contact">
+      <div class="section-head">
+        <h2>Contact &amp; Community</h2>
+      </div>
+      <div class="info-grid">
+        <div class="info-card">
           <div>
-            <span class="pillar-tag">DIRECT DEVELOPER &amp; ETHICAL HACKER CONTACT</span>
-            <h2 style="font-size:1.5rem; margin-bottom:4px;">Get in Touch with VEDA HUB</h2>
-            <p style="color:var(--muted); font-size:0.94rem;">
-              For collaboration, course feedback, security reports, or software inquiries, reach out directly via email or community channels.
-            </p>
+            <h3>Direct Email</h3>
+            <p>For collaboration, feedback, or inquiries, reach out directly via email.</p>
           </div>
-          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px;">
-            <span class="email-chip" id="contactEmailText">vedanshsrivastava182@gmail.com</span>
-            <button type="button" class="btn btn-dark" id="copyContactEmailBtn">Copy Email</button>
-            <a href="mailto:vedanshsrivastava182@gmail.com" class="btn btn-primary">Send Email</a>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <a href="mailto:vedanshsrivastava182@gmail.com" class="btn btn-primary">vedanshsrivastava182@gmail.com</a>
+            <button type="button" class="btn btn-outline" id="copyContactEmailBtn">Copy Email</button>
           </div>
         </div>
-
-        <div class="info-grid">
-          <div class="info-card">
-            <div>
-              <h3 style="margin-bottom:8px;">Personal Message</h3>
-              <p style="color:var(--muted); font-size:0.92rem;">
-                Claim your unique name, pick a gallery image or DP URL, and chat directly (links and bad words are automatically blocked).
-              </p>
-            </div>
-            <button type="button" class="btn btn-primary" id="commChatBtn">Open Personal Message</button>
+        <div class="info-card">
+          <div>
+            <h3>Discord Community</h3>
+            <p>Join the Discord server for discussions, updates, and community support.</p>
           </div>
-
-          <div class="info-card">
-            <div>
-              <h3 style="margin-bottom:8px;">Discord Community</h3>
-              <p style="color:var(--muted); font-size:0.92rem;">
-                Discuss ethical hacking concepts, coding bugs, hardware circuits, and upcoming VEDA HUB updates.
-              </p>
-            </div>
-            <a href="https://discord.gg/Qrr8HNWqN" target="_blank" rel="noopener noreferrer" class="btn btn-discord">Join Discord</a>
+          <div><a href="https://discord.gg/Qrr8HNWqN" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Join Discord Server</a></div>
+        </div>
+        <div class="info-card">
+          <div>
+            <h3>YouTube Channel</h3>
+            <p>Subscribe on YouTube for full videos, shorts, and live sessions.</p>
           </div>
-
-          <div class="info-card">
-            <div>
-              <h3 style="margin-bottom:8px;">YouTube Channel</h3>
-              <p style="color:var(--muted); font-size:0.92rem;">
-                Watch practical walkthroughs, live streams, shorts, and technical tutorials on YouTube.
-              </p>
-            </div>
-            <a href="https://www.youtube.com/@vedanshsrivastava182" target="_blank" rel="noopener noreferrer" class="btn btn-yt">Visit YouTube</a>
-          </div>
+          <div><a href="https://www.youtube.com/@vedanshsrivastava182" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Visit @vedanshsrivastava182</a></div>
         </div>
       </div>
     </section>
   </main>
 
   <footer>
-    <div class="container footer-wrap">
+    <div class="footer-inner">
       <div>
-        <strong>VEDA HUB</strong> • Contact: <a href="mailto:vedanshsrivastava182@gmail.com" style="color:var(--primary); font-weight:600; text-decoration:none;">vedanshsrivastava182@gmail.com</a> • © <span id="year"></span>
+        <strong>VEDA HUB</strong> &bull;
+        <a href="mailto:vedanshsrivastava182@gmail.com" style="color:var(--primary); font-weight:600; text-decoration:none;">vedanshsrivastava182@gmail.com</a> &bull; &copy; <span id="year"></span>
       </div>
       <div class="footer-links">
         <button type="button" class="btn btn-outline" data-page="home">Home</button>
         <button type="button" class="btn btn-outline" data-page="courses">Courses</button>
-        <button type="button" class="btn btn-outline" data-page="security">Security &amp; Software</button>
+        <button type="button" class="btn btn-outline" data-page="security">Download Software</button>
         <button type="button" class="btn btn-outline" data-page="contact">Contact</button>
         <a href="https://discord.gg/Qrr8HNWqN" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Discord</a>
         <a href="https://www.youtube.com/@vedanshsrivastava182" target="_blank" rel="noopener noreferrer" class="btn btn-outline">YouTube</a>
@@ -1623,21 +1082,73 @@
     </div>
   </footer>
 
+  <!-- USER ACCOUNT SIGN-IN / SIGN-UP / PROFILE MODAL -->
+  <div class="modal" id="userAuthModal">
+    <div class="modal-card" style="max-width: 440px;">
+      <div class="modal-head">
+        <h3 id="userAuthModalTitle">Sign In to VEDA HUB</h3>
+        <button type="button" class="btn btn-outline" id="closeUserAuthBtn">Close</button>
+      </div>
+
+      <div id="authSignedOutView" class="form-stack">
+        <div class="auth-mode-tabs">
+          <button type="button" class="auth-mode-btn active" id="tabSignInMode">Sign In</button>
+          <button type="button" class="auth-mode-btn" id="tabSignUpMode">Create Account</button>
+        </div>
+
+        <button type="button" class="btn btn-outline" id="googleSignInBtn" style="padding:10px;">
+          Continue with Google
+        </button>
+
+        <div id="userAuthErr" class="err-inline"></div>
+
+        <form id="userAuthForm" class="form-stack">
+          <input type="text" id="authDisplayName" placeholder="Display Name *" maxlength="30" style="display:none;" />
+          <input type="email" id="authEmail" autocomplete="email" placeholder="Email Address *" required />
+          <input type="password" id="authPassword" autocomplete="current-password" placeholder="Password (min 6 chars) *" minlength="6" required />
+          <button type="submit" class="btn btn-primary" id="userAuthSubmitBtn">Sign In</button>
+        </form>
+      </div>
+
+      <div id="authSignedInView" class="form-stack" style="display:none;">
+        <div style="display:flex; align-items:center; gap:12px; background:var(--surface-2); padding:12px; border-radius:12px; border:1px solid var(--border);">
+          <div id="accountProfileAvatar"></div>
+          <div style="min-width:0;">
+            <strong id="accountProfileName" style="display:block; font-size:1rem;"></strong>
+            <span id="accountProfileEmail" style="font-size:0.82rem; color:var(--muted); word-break:break-all;"></span>
+          </div>
+        </div>
+
+        <div id="accountStatusMsg" class="ok-inline"></div>
+
+        <form id="updateProfileForm" class="form-stack">
+          <div class="field-label">Display Name (Saved to your account)</div>
+          <input type="text" id="profileNameEdit" maxlength="30" required />
+          <div class="field-label">Profile Photo URL or Gallery</div>
+          <div class="picker-row">
+            <input type="text" id="profilePhotoEdit" placeholder="Image URL or pick from gallery" />
+            <button type="button" class="btn btn-outline file-mini-btn" id="profilePhotoPickBtn">Gallery</button>
+          </div>
+          <input type="file" id="profilePhotoFile" accept="image/*" style="display:none;" />
+          <button type="submit" class="btn btn-primary">Save Profile to Account</button>
+        </form>
+
+        <button type="button" class="btn btn-danger" id="userSignOutBtn" style="padding:10px;">Sign Out</button>
+      </div>
+    </div>
+  </div>
+
   <!-- PERSONAL MESSAGE MODAL -->
   <div class="modal" id="chatModal">
     <div class="modal-card">
       <div class="modal-head">
-        <h3>Personal Message</h3>
+        <h3>Personal Messages</h3>
         <button type="button" class="btn btn-outline" id="closeChatBtn">Close</button>
       </div>
 
-      <div class="profile-row">
-        <input type="text" id="chatNameInput" placeholder="Unique Name *" maxlength="30" />
-        <div class="picker-row">
-          <input type="text" id="chatLogoInput" placeholder="Logo / DP URL or Gallery" />
-          <button type="button" class="btn btn-outline file-mini-btn" id="chatLogoPickBtn">Gallery</button>
-        </div>
-        <input type="file" id="chatLogoFile" accept="image/*" style="display:none;" />
+      <div class="auth-lock-box" id="chatAuthLockBox">
+        <span>Sign in with your account to send messages. Everything you post is saved to your account.</span>
+        <button type="button" class="btn btn-primary" data-open-auth="1">Sign In</button>
       </div>
 
       <div class="chat-feed" id="chatFeed">
@@ -1645,21 +1156,21 @@
       </div>
 
       <div class="mute-banner" id="muteBanner">
-        You are muted by Admin and cannot send messages or comments (even if you change your name).
+        You are muted by Admin and cannot send messages or comments.
       </div>
 
       <form id="chatForm" style="display:flex; gap:8px;">
-        <input type="text" id="chatMsgInput" placeholder="Write your message (no links or bad words)..." maxlength="600" required />
+        <input type="text" id="chatMsgInput" placeholder="Sign in to send a message..." maxlength="600" required />
         <button type="submit" class="btn btn-primary" id="chatSendBtn">Send</button>
       </form>
     </div>
   </div>
 
-  <!-- HARDENED ADMIN LOGIN MODAL (2 ATTEMPTS -> 48H LOCK) -->
+  <!-- HARDENED ADMIN LOGIN MODAL WITH FACE CAPTURE -->
   <div class="modal" id="loginModal">
-    <div class="modal-card" style="max-width: 420px;">
+    <div class="modal-card" style="max-width: 440px;">
       <div class="modal-head">
-        <h3>Admin Security Gate</h3>
+        <h3>Admin Face &amp; Security Gate</h3>
         <button type="button" class="btn btn-outline" id="closeLoginBtn">Cancel</button>
       </div>
       <div id="secLockNotice" class="err-inline"></div>
@@ -1669,15 +1180,27 @@
         <input type="email" id="adminEmail" autocomplete="username" placeholder="Admin Email" required />
         <input type="password" id="adminPassword" autocomplete="current-password" placeholder="Password" required />
 
-        <div style="display:flex; align-items:center; gap:8px;">
-          <canvas id="secCaptchaCanvas" width="240" height="64" style="border:1px solid #cbd5e1; border-radius:8px; background:#0f172a;"></canvas>
-          <button type="button" class="btn btn-outline" id="secRefreshCaptchaBtn">↻</button>
+        <div class="face-capture-box">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+            <span style="font-size:0.8rem; font-weight:700;">Live Face Capture</span>
+            <span id="faceStatusText" style="font-size:0.74rem; color:#94a3b8;">Camera ready</span>
+          </div>
+
+          <div class="face-stage">
+            <video id="faceVideo" autoplay playsinline muted></video>
+            <img id="faceSnapshotPreview" alt="Captured Face Preview" style="display:none;" />
+            <canvas id="faceCanvas" width="320" height="240" style="display:none;"></canvas>
+          </div>
+
+          <div class="face-controls">
+            <button type="button" class="btn btn-primary" id="captureFaceBtn" style="padding:6px 11px; font-size:0.8rem;">Capture Face</button>
+            <button type="button" class="btn btn-outline" id="retakeFaceBtn" style="display:none; padding:6px 11px; font-size:0.8rem;">Retake</button>
+            <button type="button" class="btn btn-outline" id="restartCameraBtn" style="padding:6px 11px; font-size:0.8rem;">Restart Cam</button>
+          </div>
         </div>
-        <input type="text" id="secCaptchaInput" placeholder="4 chars + math sum (e.g. A7K2 + 3+4 -> A7K27)" required />
-        <small id="secCaptchaHint" style="color:var(--muted); font-size:0.78rem;"></small>
 
         <input type="password" id="sec2faPin" maxlength="6" inputmode="numeric" placeholder="6-Digit 2FA PIN" required />
-        <button type="submit" class="btn btn-primary" id="secLoginSubmitBtn">Verify &amp; Login</button>
+        <button type="submit" class="btn btn-primary" id="secLoginSubmitBtn">Verify Face &amp; Sign In</button>
       </form>
     </div>
   </div>
@@ -1696,7 +1219,7 @@
           <option value="short">Short Video (9:16)</option>
         </select>
         <select id="editMediaCategory" required>
-          <option value="Home">Home (Shows first on Home tab)</option>
+          <option value="Home">Home (Featured first on Home tab)</option>
           <option value="Ethical Hacking">Ethical Hacking</option>
           <option value="Hardware">Hardware</option>
           <option value="Development">Development</option>
@@ -1763,7 +1286,16 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
     import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-analytics.js";
-    import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      createUserWithEmailAndPassword,
+      updateProfile,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
     import {
       getFirestore, collection, doc, getDoc, addDoc, setDoc, updateDoc, deleteDoc,
       onSnapshot, query, orderBy, serverTimestamp, increment
@@ -1783,6 +1315,33 @@
       "Coding",
       "AI",
       "Other"
+    ];
+
+    const DEFAULT_SOFTWARE = [
+      {
+        id: "sw-vedahub-windows",
+        name: "VEDA HUB Desktop Assistant (.exe)",
+        platform: "Windows (.exe)",
+        version: "v1.2.0 • Windows 10/11",
+        url: "https://github.com",
+        description: "Desktop utility & launcher build for Windows workflows, local scripts, and quick tools."
+      },
+      {
+        id: "sw-vedahub-android",
+        name: "VEDA HUB Companion App (.apk)",
+        platform: "Android (.apk)",
+        version: "v1.0.4 • Android 8.0+",
+        url: "https://github.com",
+        description: "Mobile Android build for browsing courses, videos, and community updates on the go."
+      },
+      {
+        id: "sw-py-toolkit",
+        name: "VedaHub Python & Bot Toolkit (.zip)",
+        platform: "Python / CLI (.zip)",
+        version: "v2.1.0 • Python 3.10+",
+        url: "https://github.com",
+        description: "Starter scripts and CLI utilities for automation, bots, and local testing labs."
+      }
     ];
 
     const BAD_WORDS = [
@@ -1824,11 +1383,11 @@
     function validateUserText(text, fieldLabel = "Message") {
       if (isAdmin) return true;
       if (containsLink(text)) {
-        alert(`${fieldLabel} mein links bhejna allowed nahi hai.`);
+        alert(`Links are not allowed in ${fieldLabel.toLowerCase()}.`);
         return false;
       }
       if (containsBadWord(text)) {
-        alert(`${fieldLabel} mein bad words ya abusive language allowed nahi hai.`);
+        alert(`Profanity or abusive language is not allowed in ${fieldLabel.toLowerCase()}.`);
         return false;
       }
       return true;
@@ -1848,10 +1407,10 @@
     getAnalytics(app);
     const auth = getAuth(app);
     const db = getFirestore(app);
+    const googleProvider = new GoogleAuthProvider();
 
     document.getElementById("year").textContent = new Date().getFullYear();
 
-    // MOBILE NAV & PAGE NAVIGATION
     const mainNavWrap = document.getElementById("mainNavWrap");
     const mobileMenuBtn = document.getElementById("mobileMenuBtn");
     mobileMenuBtn.addEventListener("click", () => {
@@ -1888,9 +1447,12 @@
       }
     });
 
-    // SHARED STATE & MUTE HELPERS
+    let currentUser = null;
+    let userProfile = { name: "", dp: "", email: "" };
+    let accountCompletedLessons = new Set();
     let isAdmin = false;
     let allMedia = [];
+    let customSoftware = [];
     let mutedMap = new Map();
     const commentUnsubs = new Map();
     let customCourses = [];
@@ -1898,27 +1460,79 @@
     let onlyPinnedShorts = false;
     let selectedVideoCategory = "All";
     let selectedShortCategory = "All";
+    let authMode = "signin";
 
-    const SENDER_ID_KEY = "vh_sender_uid_v1";
-    function getSenderId() {
-      let id = localStorage.getItem(SENDER_ID_KEY);
-      if (!id) {
-        id = "usr_" + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
-        localStorage.setItem(SENDER_ID_KEY, id);
+    function requireSignedIn(actionLabel = "post messages or comments") {
+      if (!currentUser) {
+        openUserAuthModal();
+        document.getElementById("userAuthErr").textContent = `Please sign in to ${actionLabel}.`;
+        return false;
       }
-      return id;
+      return true;
     }
-    const MY_SENDER_ID = getSenderId();
 
-    const PROGRESS_KEY = "vh_completed_lessons_v1";
-    function getCompletedSet() {
-      try { return new Set(JSON.parse(localStorage.getItem(PROGRESS_KEY)) || []); }
-      catch { return new Set(); }
+    function getAccountSenderId() {
+      return currentUser ? currentUser.uid : "";
     }
-    function toggleCompletedLesson(key) {
-      const s = getCompletedSet();
-      if (s.has(key)) s.delete(key); else s.add(key);
-      localStorage.setItem(PROGRESS_KEY, JSON.stringify([...s]));
+
+    function getAccountName() {
+      if (!currentUser) return "";
+      return (userProfile.name || currentUser.displayName || (currentUser.email || "User").split("@")[0]).trim();
+    }
+
+    function getAccountDp() {
+      if (!currentUser) return "";
+      return (userProfile.dp || currentUser.photoURL || "").trim();
+    }
+
+    async function syncUserDocFromFirestore(user) {
+      if (!user) {
+        userProfile = { name: "", dp: "", email: "" };
+        accountCompletedLessons = new Set();
+        return;
+      }
+      const userRef = doc(db, "users", user.uid);
+      const snap = await getDoc(userRef);
+      if (snap.exists()) {
+        const d = snap.data();
+        userProfile = {
+          name: d.displayName || user.displayName || (user.email || "User").split("@")[0],
+          dp: d.photoURL || user.photoURL || "",
+          email: user.email || d.email || ""
+        };
+        accountCompletedLessons = new Set(Array.isArray(d.completedLessons) ? d.completedLessons : []);
+      } else {
+        userProfile = {
+          name: user.displayName || (user.email || "User").split("@")[0],
+          dp: user.photoURL || "",
+          email: user.email || ""
+        };
+        accountCompletedLessons = new Set();
+        await setDoc(userRef, {
+          uid: user.uid,
+          displayName: userProfile.name,
+          email: userProfile.email,
+          photoURL: userProfile.dp,
+          completedLessons: [],
+          createdAt: serverTimestamp(),
+          updatedAt: serverTimestamp()
+        }, { merge: true });
+      }
+    }
+
+    async function toggleCompletedLesson(key) {
+      if (!requireSignedIn("save your course progress")) return;
+      if (accountCompletedLessons.has(key)) accountCompletedLessons.delete(key);
+      else accountCompletedLessons.add(key);
+      renderCourseReader();
+      try {
+        await setDoc(doc(db, "users", currentUser.uid), {
+          completedLessons: [...accountCompletedLessons],
+          updatedAt: serverTimestamp()
+        }, { merge: true });
+      } catch (err) {
+        alert("Could not save progress to account: " + err.message);
+      }
     }
 
     function getMuteKeyFromItem(item) {
@@ -1929,27 +1543,27 @@
       return cleanAuthor ? `name:${cleanAuthor}` : "";
     }
 
-    const PROFILE_KEY = "vh_viewer_profile_v1";
-    function getProfile() {
-      try { return JSON.parse(localStorage.getItem(PROFILE_KEY)) || { name: "", dp: "" }; }
-      catch { return { name: "", dp: "" }; }
-    }
-
     function isCurrentUserMuted() {
-      if (isAdmin) return false;
-      const profName = (getProfile().name || "").trim().toLowerCase();
-      if (mutedMap.has(MY_SENDER_ID)) return true;
+      if (isAdmin || !currentUser) return false;
+      const uid = currentUser.uid;
+      const profName = getAccountName().toLowerCase();
+      if (mutedMap.has(uid)) return true;
       if (profName && mutedMap.has(`name:${profName}`)) return true;
       for (const [, info] of mutedMap.entries()) {
-        if (info && typeof info.senderId === "string" && info.senderId === MY_SENDER_ID) {
-          return true;
-        }
+        if (info && typeof info.senderId === "string" && info.senderId === uid) return true;
       }
       return false;
     }
 
     function updateMuteUI() {
+      const signedIn = Boolean(currentUser);
       const amIMuted = isCurrentUserMuted();
+
+      const chatLock = document.getElementById("chatAuthLockBox");
+      const liveLock = document.getElementById("liveAuthLockBox");
+      if (chatLock) chatLock.style.display = signedIn ? "none" : "flex";
+      if (liveLock) liveLock.style.display = signedIn ? "none" : "flex";
+
       const chatBanner = document.getElementById("muteBanner");
       const liveBanner = document.getElementById("liveMuteBanner");
       if (chatBanner) chatBanner.classList.toggle("show", amIMuted);
@@ -1960,10 +1574,21 @@
       const liveInput = document.getElementById("liveCommentInput");
       const liveBtn = document.getElementById("liveCommentSubmitBtn");
 
-      if (chatInput) chatInput.disabled = amIMuted;
-      if (chatSendBtn) chatSendBtn.disabled = amIMuted;
-      if (liveInput) liveInput.disabled = amIMuted;
-      if (liveBtn) liveBtn.disabled = amIMuted;
+      if (chatInput) {
+        chatInput.disabled = !signedIn || amIMuted;
+        chatInput.placeholder = signedIn
+          ? "Write your message (no links or profanity)..."
+          : "Sign in to send a message...";
+      }
+      if (chatSendBtn) chatSendBtn.disabled = !signedIn || amIMuted;
+
+      if (liveInput) {
+        liveInput.disabled = !signedIn || amIMuted;
+        liveInput.placeholder = signedIn
+          ? "Write a live comment (no links or profanity)..."
+          : "Sign in to post a comment...";
+      }
+      if (liveBtn) liveBtn.disabled = !signedIn || amIMuted;
     }
 
     function blockIfMuted() {
@@ -1973,60 +1598,6 @@
         return true;
       }
       return false;
-    }
-
-    function syncNameInputs(cleanName, cleanDp) {
-      const chatName = document.getElementById("chatNameInput");
-      const chatLogo = document.getElementById("chatLogoInput");
-      if (chatName && chatName.value !== cleanName) chatName.value = cleanName;
-      if (chatLogo && chatLogo.value !== cleanDp) chatLogo.value = cleanDp;
-      document.querySelectorAll(".viewer-name-input").forEach((el) => { if (el.value !== cleanName) el.value = cleanName; });
-      document.querySelectorAll(".viewer-dp-input").forEach((el) => { if (el.value !== cleanDp) el.value = cleanDp; });
-    }
-
-    function saveProfileLocal(name, dp) {
-      const cleanName = (name || "").trim();
-      const cleanDp = (dp || "").trim();
-      localStorage.setItem(PROFILE_KEY, JSON.stringify({ name: cleanName, dp: cleanDp }));
-      syncNameInputs(cleanName, cleanDp);
-      updateMuteUI();
-    }
-
-    async function claimUniqueName(rawName, rawDp = "") {
-      if (blockIfMuted()) return false;
-      const cleanName = (rawName || "").trim();
-      const cleanDp = (rawDp || "").trim();
-      if (!cleanName) {
-        alert("Please enter your name first.");
-        return false;
-      }
-      if (!validateUserText(cleanName, "Name")) return false;
-
-      const key = cleanName.toLowerCase();
-      try {
-        const ref = doc(db, "veda_usernames", key);
-        const snap = await getDoc(ref);
-        if (snap.exists()) {
-          const data = snap.data();
-          if (data.ownerId !== MY_SENDER_ID) {
-            alert(`Name "${cleanName}" is already taken by another user. Please choose a different name.`);
-            return false;
-          }
-          await updateDoc(ref, { updatedAt: serverTimestamp() });
-        } else {
-          await setDoc(ref, {
-            name: cleanName,
-            ownerId: MY_SENDER_ID,
-            createdAt: serverTimestamp(),
-            updatedAt: serverTimestamp()
-          });
-        }
-        saveProfileLocal(cleanName, cleanDp);
-        return true;
-      } catch (err) {
-        alert("Could not verify unique name: " + err.message);
-        return false;
-      }
     }
 
     async function toggleMuteUser(muteKey, displayName, rawSenderId = "") {
@@ -2099,11 +1670,7 @@
         const file = fileInput.files && fileInput.files[0];
         if (!file) return;
         try {
-          const dataUrl = await readFileAsDataUrl(file);
-          textInput.value = dataUrl;
-          if (textInput.classList.contains("viewer-dp-input") || textInput.id === "chatLogoInput") {
-            saveProfileLocal(getProfile().name, dataUrl);
-          }
+          textInput.value = await readFileAsDataUrl(file);
         } catch (err) {
           alert(err.message);
         }
@@ -2164,10 +1731,262 @@
       return null;
     }
 
-    bindFilePicker("liveDpPickBtn", "liveDpFile", "liveDpInput");
-    bindFilePicker("chatLogoPickBtn", "chatLogoFile", "chatLogoInput");
+    /* DOWNLOADABLE SOFTWARE SECTION */
+    function renderSoftwareDownloads() {
+      const grid = document.getElementById("softwareDownloadsGrid");
+      if (!grid) return;
+      const items = [...DEFAULT_SOFTWARE, ...customSoftware];
+      grid.innerHTML = "";
 
-    // LIVE STREAM
+      items.forEach((sw) => {
+        const card = document.createElement("div");
+        card.className = "info-card";
+
+        const top = document.createElement("div");
+        const badge = document.createElement("span");
+        badge.className = "badge platform-tag";
+        badge.textContent = sw.platform || "Software";
+
+        const h3 = document.createElement("h3");
+        h3.style.marginTop = "8px";
+        h3.textContent = sw.name || "Software Build";
+
+        const p = document.createElement("p");
+        p.textContent = sw.description || "";
+
+        const meta = document.createElement("div");
+        meta.className = "software-meta-row";
+        meta.textContent = sw.version || "Latest Release";
+
+        top.appendChild(badge);
+        top.appendChild(h3);
+        top.appendChild(p);
+        top.appendChild(meta);
+
+        const bottom = document.createElement("div");
+        bottom.style.display = "flex";
+        bottom.style.gap = "8px";
+        bottom.style.flexWrap = "wrap";
+        bottom.style.alignItems = "center";
+
+        if (isSafeUrl(sw.url)) {
+          const dlLink = document.createElement("a");
+          dlLink.href = sw.url;
+          dlLink.target = "_blank";
+          dlLink.rel = "noopener noreferrer";
+          dlLink.setAttribute("download", "");
+          dlLink.className = "btn btn-success";
+          dlLink.textContent = "Download Software";
+          bottom.appendChild(dlLink);
+        }
+
+        if (isAdmin && sw.isCustom && sw.docId) {
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "btn btn-danger";
+          delBtn.textContent = "Delete";
+          delBtn.addEventListener("click", async () => {
+            if (!confirm("Delete this software entry?")) return;
+            try { await deleteDoc(doc(db, "public_software", sw.docId)); }
+            catch (err) { alert("Delete failed: " + err.message); }
+          });
+          bottom.appendChild(delBtn);
+        }
+
+        card.appendChild(top);
+        card.appendChild(bottom);
+        grid.appendChild(card);
+      });
+    }
+
+    document.getElementById("addSoftwareForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!isAdmin) return alert("Only Admin can add downloadable software.");
+      const name = document.getElementById("swNameInput").value.trim();
+      const platform = document.getElementById("swPlatformInput").value;
+      const version = document.getElementById("swVersionInput").value.trim() || "Latest Build";
+      const url = document.getElementById("swUrlInput").value.trim();
+      const description = document.getElementById("swDescInput").value.trim();
+
+      if (!isSafeUrl(url)) return alert("Please enter a valid http/https download link.");
+
+      try {
+        await addDoc(collection(db, "public_software"), {
+          name, platform, version, url, description, createdAt: serverTimestamp()
+        });
+        e.target.reset();
+        alert("Software download added!");
+      } catch (err) {
+        alert("Failed to add software: " + err.message);
+      }
+    });
+
+    onSnapshot(query(collection(db, "public_software"), orderBy("createdAt", "desc")), (snap) => {
+      customSoftware = [];
+      snap.forEach((d) => customSoftware.push({ docId: d.id, isCustom: true, ...d.data() }));
+      renderSoftwareDownloads();
+    }, () => renderSoftwareDownloads());
+
+    renderSoftwareDownloads();
+
+    /* USER AUTH & PROFILE */
+    const userAuthModal = document.getElementById("userAuthModal");
+    const authSignedOutView = document.getElementById("authSignedOutView");
+    const authSignedInView = document.getElementById("authSignedInView");
+    const tabSignInMode = document.getElementById("tabSignInMode");
+    const tabSignUpMode = document.getElementById("tabSignUpMode");
+    const authDisplayName = document.getElementById("authDisplayName");
+    const userAuthSubmitBtn = document.getElementById("userAuthSubmitBtn");
+    const userAuthErr = document.getElementById("userAuthErr");
+
+    function setAuthMode(mode) {
+      authMode = mode;
+      tabSignInMode.classList.toggle("active", mode === "signin");
+      tabSignUpMode.classList.toggle("active", mode === "signup");
+      authDisplayName.style.display = mode === "signup" ? "block" : "none";
+      authDisplayName.required = mode === "signup";
+      userAuthSubmitBtn.textContent = mode === "signup" ? "Create Account" : "Sign In";
+      userAuthErr.textContent = "";
+    }
+
+    function refreshAuthModalUI() {
+      const title = document.getElementById("userAuthModalTitle");
+      if (currentUser) {
+        title.textContent = "Your Account";
+        authSignedOutView.style.display = "none";
+        authSignedInView.style.display = "grid";
+        document.getElementById("accountProfileName").textContent = getAccountName();
+        document.getElementById("accountProfileEmail").textContent = currentUser.email || "";
+        document.getElementById("profileNameEdit").value = getAccountName();
+        document.getElementById("profilePhotoEdit").value = getAccountDp();
+        const avBox = document.getElementById("accountProfileAvatar");
+        avBox.innerHTML = "";
+        avBox.appendChild(makeAvatar(getAccountName(), getAccountDp()));
+      } else {
+        title.textContent = "Sign In to VEDA HUB";
+        authSignedOutView.style.display = "grid";
+        authSignedInView.style.display = "none";
+      }
+    }
+
+    function openUserAuthModal() {
+      userAuthErr.textContent = "";
+      document.getElementById("accountStatusMsg").textContent = "";
+      refreshAuthModalUI();
+      userAuthModal.classList.add("open");
+    }
+
+    document.getElementById("openUserAuthBtn").addEventListener("click", openUserAuthModal);
+    document.getElementById("userChipBtn").addEventListener("click", openUserAuthModal);
+    document.getElementById("heroSignInBtn").addEventListener("click", openUserAuthModal);
+    document.getElementById("closeUserAuthBtn").addEventListener("click", () => userAuthModal.classList.remove("open"));
+    tabSignInMode.addEventListener("click", () => setAuthMode("signin"));
+    tabSignUpMode.addEventListener("click", () => setAuthMode("signup"));
+
+    document.addEventListener("click", (e) => {
+      if (e.target && e.target.closest && e.target.closest("[data-open-auth]")) {
+        openUserAuthModal();
+      }
+    });
+
+    bindFilePicker("profilePhotoPickBtn", "profilePhotoFile", "profilePhotoEdit");
+
+    document.getElementById("googleSignInBtn").addEventListener("click", async () => {
+      userAuthErr.textContent = "";
+      try {
+        await signInWithPopup(auth, googleProvider);
+        userAuthModal.classList.remove("open");
+      } catch (err) {
+        userAuthErr.textContent = err.message || "Google sign-in failed.";
+      }
+    });
+
+    document.getElementById("userAuthForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      userAuthErr.textContent = "";
+      const email = document.getElementById("authEmail").value.trim();
+      const pass = document.getElementById("authPassword").value;
+      const dName = authDisplayName.value.trim();
+
+      try {
+        if (authMode === "signup") {
+          if (!dName || !validateUserText(dName, "Display name")) return;
+          const cred = await createUserWithEmailAndPassword(auth, email, pass);
+          await updateProfile(cred.user, { displayName: dName });
+          await setDoc(doc(db, "users", cred.user.uid), {
+            uid: cred.user.uid,
+            displayName: dName,
+            email,
+            photoURL: "",
+            completedLessons: [],
+            createdAt: serverTimestamp(),
+            updatedAt: serverTimestamp()
+          }, { merge: true });
+        } else {
+          await signInWithEmailAndPassword(auth, email, pass);
+        }
+        e.target.reset();
+        userAuthModal.classList.remove("open");
+      } catch (err) {
+        userAuthErr.textContent = err.message || "Authentication failed.";
+      }
+    });
+
+    document.getElementById("updateProfileForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!currentUser) return;
+      const newName = document.getElementById("profileNameEdit").value.trim();
+      const newDp = document.getElementById("profilePhotoEdit").value.trim();
+      if (!newName || !validateUserText(newName, "Display name")) return;
+      if (newDp && !isSafeUrl(newDp)) return alert("Enter a valid image URL or pick a photo from gallery.");
+
+      try {
+        await setDoc(doc(db, "users", currentUser.uid), {
+          displayName: newName,
+          photoURL: newDp,
+          updatedAt: serverTimestamp()
+        }, { merge: true });
+        await updateProfile(currentUser, { displayName: newName, photoURL: newDp || null }).catch(() => {});
+        userProfile.name = newName;
+        userProfile.dp = newDp;
+        updateTopAuthButtons();
+        refreshAuthModalUI();
+        document.getElementById("accountStatusMsg").textContent = "Profile saved to your account.";
+      } catch (err) {
+        alert("Failed to update profile: " + err.message);
+      }
+    });
+
+    document.getElementById("userSignOutBtn").addEventListener("click", async () => {
+      await signOut(auth);
+      userAuthModal.classList.remove("open");
+    });
+
+    function updateTopAuthButtons() {
+      const signInBtn = document.getElementById("openUserAuthBtn");
+      const userChip = document.getElementById("userChipBtn");
+      const heroSignInBtn = document.getElementById("heroSignInBtn");
+
+      if (currentUser) {
+        signInBtn.style.display = "none";
+        userChip.style.display = "inline-flex";
+        heroSignInBtn.textContent = `Signed in as ${getAccountName()}`;
+        document.getElementById("userChipName").textContent = getAccountName();
+        const av = document.getElementById("userChipAvatar");
+        const dp = getAccountDp();
+        if (dp && isSafeUrl(dp)) {
+          av.innerHTML = `<img src="${escapeHtml(dp)}" alt="" style="width:24px;height:24px;border-radius:50%;object-fit:cover;" />`;
+        } else {
+          av.textContent = (getAccountName().charAt(0) || "U").toUpperCase();
+        }
+      } else {
+        signInBtn.style.display = "inline-flex";
+        userChip.style.display = "none";
+        heroSignInBtn.textContent = "Sign In to Sync Account";
+      }
+    }
+
+    /* LIVE STREAM */
     const adminLiveBox = document.getElementById("adminLiveBox");
     const liveYtIdInput = document.getElementById("liveYtIdInput");
     const saveLiveActiveBtn = document.getElementById("saveLiveActiveBtn");
@@ -2264,8 +2083,6 @@
       }
     });
 
-    const liveNameInput = document.getElementById("liveNameInput");
-    const liveDpInput = document.getElementById("liveDpInput");
     const liveCommentForm = document.getElementById("liveCommentForm");
     const liveCommentInput = document.getElementById("liveCommentInput");
     const liveCommentsList = document.getElementById("liveCommentsList");
@@ -2383,22 +2200,16 @@
 
     liveCommentForm.addEventListener("submit", async (e) => {
       e.preventDefault();
+      if (!requireSignedIn("post live comments")) return;
       if (blockIfMuted()) return;
-      const authorDp = liveDpInput.value.trim();
       const text = liveCommentInput.value.trim();
-      if (!text) return;
-      if (!validateUserText(text, "Comment")) return;
-      if (authorDp && !isSafeUrl(authorDp)) return alert("Enter a valid image URL or pick a photo from Gallery for Logo/DP.");
-
-      const ok = await claimUniqueName(liveNameInput.value, authorDp);
-      if (!ok || blockIfMuted()) return;
-      const lockedName = getProfile().name;
+      if (!text || !validateUserText(text, "Comment")) return;
 
       try {
         await addDoc(collection(db, "live_comments"), {
-          senderId: MY_SENDER_ID,
-          authorName: lockedName,
-          authorDp: authorDp || "",
+          senderId: getAccountSenderId(),
+          authorName: getAccountName(),
+          authorDp: getAccountDp(),
           text,
           pinned: false,
           createdAt: serverTimestamp()
@@ -2409,7 +2220,7 @@
       }
     });
 
-    // TEXT COURSES + PROGRESS + COPY CODE + EDIT + Q&A
+    /* COURSES */
     const DEFAULT_COURSES = [
       {
         id: "coding",
@@ -2467,7 +2278,7 @@
         lessons: [
           {
             heading: "1. Dictionaries & JSON",
-            text: "Use dictionaries for fast lookups and json module for structured data storage.",
+            text: "Use dictionaries for fast lookups and the json module for structured data storage.",
             image: "",
             code: `import json\ndata = {"track": "python", "active": True}\nprint(json.dumps(data, indent=2))`
           }
@@ -2481,7 +2292,7 @@
         lessons: [
           {
             heading: "1. Authorized Scope & Diagnostics",
-            text: "Always work within authorized targets/labs and verify network/file details methodically.",
+            text: "Always work within authorized targets and labs, and verify network or file details methodically.",
             image: "",
             code: `ip a\nping -c 2 127.0.0.1`
           }
@@ -2672,8 +2483,6 @@
           return;
         }
 
-        const prof = getProfile();
-
         items.forEach((item) => {
           const card = document.createElement("div");
           card.className = "qa-card";
@@ -2692,40 +2501,32 @@
           const ansForm = document.createElement("form");
           ansForm.className = "ans-form";
 
-          const ansAuthor = document.createElement("input");
-          ansAuthor.type = "text";
-          ansAuthor.className = "viewer-name-input";
-          ansAuthor.placeholder = "Unique Name *";
-          ansAuthor.style.maxWidth = "165px";
-          ansAuthor.value = prof.name;
-
           const ansInput = document.createElement("input");
           ansInput.type = "text";
-          ansInput.placeholder = "Write an answer (no links or bad words)...";
+          ansInput.placeholder = currentUser ? "Write an answer (no links or profanity)..." : "Sign in to post an answer...";
+          ansInput.disabled = !currentUser;
           ansInput.required = true;
 
           const ansBtn = document.createElement("button");
           ansBtn.type = "submit";
           ansBtn.className = "btn btn-primary";
           ansBtn.textContent = "Answer";
+          ansBtn.disabled = !currentUser;
 
-          ansForm.appendChild(ansAuthor);
           ansForm.appendChild(ansInput);
           ansForm.appendChild(ansBtn);
 
           ansForm.addEventListener("submit", async (e) => {
             e.preventDefault();
+            if (!requireSignedIn("post answers")) return;
             if (blockIfMuted()) return;
             const text = ansInput.value.trim();
             if (!text || !validateUserText(text, "Answer")) return;
             ansBtn.disabled = true;
-            const ok = await claimUniqueName(ansAuthor.value, prof.dp);
-            if (!ok || blockIfMuted()) { ansBtn.disabled = false; return; }
-            const lockedName = getProfile().name;
             try {
               await addDoc(collection(db, "course_questions", item.id, "answers"), {
-                senderId: MY_SENDER_ID,
-                authorName: lockedName,
+                senderId: getAccountSenderId(),
+                authorName: getAccountName(),
                 text,
                 createdAt: serverTimestamp()
               });
@@ -2733,7 +2534,7 @@
             } catch (err) {
               alert("Failed to post answer: " + err.message);
             } finally {
-              ansBtn.disabled = false;
+              ansBtn.disabled = !currentUser;
             }
           });
 
@@ -2750,40 +2551,32 @@
           const cForm = document.createElement("form");
           cForm.className = "ans-form";
 
-          const cAuthor = document.createElement("input");
-          cAuthor.type = "text";
-          cAuthor.className = "viewer-name-input";
-          cAuthor.placeholder = "Unique Name *";
-          cAuthor.style.maxWidth = "165px";
-          cAuthor.value = prof.name;
-
           const cInput = document.createElement("input");
           cInput.type = "text";
-          cInput.placeholder = "Add a comment (no links or bad words)...";
+          cInput.placeholder = currentUser ? "Add a comment (no links or profanity)..." : "Sign in to add a comment...";
+          cInput.disabled = !currentUser;
           cInput.required = true;
 
           const cBtn = document.createElement("button");
           cBtn.type = "submit";
           cBtn.className = "btn btn-outline";
           cBtn.textContent = "Comment";
+          cBtn.disabled = !currentUser;
 
-          cForm.appendChild(cAuthor);
           cForm.appendChild(cInput);
           cForm.appendChild(cBtn);
 
           cForm.addEventListener("submit", async (e) => {
             e.preventDefault();
+            if (!requireSignedIn("post comments")) return;
             if (blockIfMuted()) return;
             const text = cInput.value.trim();
             if (!text || !validateUserText(text, "Comment")) return;
             cBtn.disabled = true;
-            const ok = await claimUniqueName(cAuthor.value, prof.dp);
-            if (!ok || blockIfMuted()) { cBtn.disabled = false; return; }
-            const lockedName = getProfile().name;
             try {
               await addDoc(collection(db, "course_questions", item.id, "comments"), {
-                senderId: MY_SENDER_ID,
-                authorName: lockedName,
+                senderId: getAccountSenderId(),
+                authorName: getAccountName(),
                 text,
                 createdAt: serverTimestamp()
               });
@@ -2791,7 +2584,7 @@
             } catch (err) {
               alert("Failed to post comment: " + err.message);
             } finally {
-              cBtn.disabled = false;
+              cBtn.disabled = !currentUser;
             }
           });
 
@@ -2843,10 +2636,8 @@
     function renderCourseReader() {
       const allCourses = getAllCourses();
       const course = allCourses.find((c) => c.id === activeCourseId) || allCourses[0];
-      const prof = getProfile();
-      const doneSet = getCompletedSet();
       const totalLessons = (course.lessons || []).length;
-      const doneCount = (course.lessons || []).filter((_, idx) => doneSet.has(`${course.id}::${idx}`)).length;
+      const doneCount = (course.lessons || []).filter((_, idx) => accountCompletedLessons.has(`${course.id}::${idx}`)).length;
 
       const coverHtml = (course.coverImage && isSafeUrl(course.coverImage))
         ? `<img src="${escapeHtml(course.coverImage)}" alt="${escapeHtml(course.title)}" class="course-cover-img" />`
@@ -2854,7 +2645,7 @@
 
       const lessonsHtml = (course.lessons || []).map((l, idx) => {
         const key = `${course.id}::${idx}`;
-        const isDone = doneSet.has(key);
+        const isDone = accountCompletedLessons.has(key);
         return `
           <div class="lesson-block">
             <div class="lesson-head">
@@ -2875,36 +2666,40 @@
         `;
       }).join("");
 
+      const authNoticeHtml = currentUser ? "" : `
+        <div class="auth-lock-box">
+          <span>Sign in to ask questions, answer, or comment. Everything is saved to your account.</span>
+          <button type="button" class="btn btn-primary" data-open-auth="1">Sign In</button>
+        </div>
+      `;
+
       courseReader.innerHTML = `
         <div class="reader-top-bar">
           <div>
             <h2 style="font-size:1.6rem;">${escapeHtml(course.title)}</h2>
             <p style="color:var(--muted); font-size:0.95rem;">${escapeHtml(course.summary)}</p>
-            <span class="badge" style="margin-top:6px;display:inline-block;">Progress: ${doneCount}/${totalLessons} lessons</span>
+            <span class="badge" style="margin-top:6px;display:inline-block;">Progress: ${doneCount}/${totalLessons} lessons${currentUser ? " (Synced)" : ""}</span>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             ${(isAdmin && course.isCustom && course.docId) ? `<button type="button" class="btn btn-outline" id="readerEditCourseBtn">Edit Course</button>` : ""}
-            <button type="button" class="btn btn-primary" id="tellAnswerBtn">Tell Answer</button>
+            <button type="button" class="btn btn-primary" id="tellAnswerBtn">Q&amp;A / Tell Answer</button>
           </div>
         </div>
         ${coverHtml}
         ${lessonsHtml}
         <div class="qa-box ${qaOpen ? "open" : ""}" id="courseQaBox">
           <h3>Ask a Question, Give Answers &amp; Comment</h3>
+          ${authNoticeHtml}
           <form id="askQuestionForm" class="form-stack" style="margin-top:10px;">
-            <input type="text" id="qAuthorInput" class="viewer-name-input" placeholder="Unique Name *" value="${escapeHtml(prof.name)}" required />
-            <input type="text" id="qTextInput" placeholder="Ask your question about ${escapeHtml(course.title)} (no links or bad words)..." required />
-            <button type="submit" class="btn btn-primary">Post Question</button>
+            <input type="text" id="qTextInput" placeholder="${currentUser ? `Ask your question about ${escapeHtml(course.title)} (no links or profanity)...` : "Sign in to ask a question..."}" ${currentUser ? "" : "disabled"} required />
+            <button type="submit" class="btn btn-primary" ${currentUser ? "" : "disabled"}>Post Question</button>
           </form>
           <div class="qa-list" id="courseQaList"></div>
         </div>
       `;
 
       courseReader.querySelectorAll(".done-lesson-btn").forEach((b) => {
-        b.addEventListener("click", () => {
-          toggleCompletedLesson(b.dataset.lessonKey);
-          renderCourseReader();
-        });
+        b.addEventListener("click", () => toggleCompletedLesson(b.dataset.lessonKey));
       });
 
       courseReader.querySelectorAll(".copy-code-btn").forEach((b) => {
@@ -2932,17 +2727,15 @@
 
       document.getElementById("askQuestionForm").addEventListener("submit", async (e) => {
         e.preventDefault();
+        if (!requireSignedIn("ask questions")) return;
         if (blockIfMuted()) return;
         const question = document.getElementById("qTextInput").value.trim();
         if (!question || !validateUserText(question, "Question")) return;
-        const ok = await claimUniqueName(document.getElementById("qAuthorInput").value, getProfile().dp);
-        if (!ok || blockIfMuted()) return;
-        const lockedName = getProfile().name;
         try {
           await addDoc(collection(db, "course_questions"), {
             courseId: course.id,
-            senderId: MY_SENDER_ID,
-            authorName: lockedName,
+            senderId: getAccountSenderId(),
+            authorName: getAccountName(),
             question,
             createdAt: serverTimestamp()
           });
@@ -3007,12 +2800,79 @@
       renderCourseReader();
     });
 
-    // HARDENED ADMIN LOGIN (2 WRONG ATTEMPTS -> 48H LOCK)
+    /* ADMIN FACE CAPTURE & SECURITY GATE */
     let logoClicks = 0;
     let clickTimer = null;
     const loginModal = document.getElementById("loginModal");
-    let expectedCaptcha = "";
-    let captchaDrawnAt = 0;
+    const faceVideo = document.getElementById("faceVideo");
+    const faceCanvas = document.getElementById("faceCanvas");
+    const faceSnapshotPreview = document.getElementById("faceSnapshotPreview");
+    const captureFaceBtn = document.getElementById("captureFaceBtn");
+    const retakeFaceBtn = document.getElementById("retakeFaceBtn");
+    const restartCameraBtn = document.getElementById("restartCameraBtn");
+    const faceStatusText = document.getElementById("faceStatusText");
+
+    let faceStream = null;
+    let capturedFaceDataUrl = "";
+    let cameraReadyAt = 0;
+
+    function stopFaceCamera() {
+      if (faceStream) {
+        faceStream.getTracks().forEach((t) => t.stop());
+        faceStream = null;
+      }
+      faceVideo.srcObject = null;
+    }
+
+    async function startFaceCamera() {
+      capturedFaceDataUrl = "";
+      faceSnapshotPreview.style.display = "none";
+      faceSnapshotPreview.src = "";
+      faceVideo.style.display = "block";
+      retakeFaceBtn.style.display = "none";
+      captureFaceBtn.disabled = false;
+      faceStatusText.textContent = "Starting camera...";
+
+      stopFaceCamera();
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        faceStatusText.textContent = "Camera API unsupported in browser";
+        return;
+      }
+
+      try {
+        faceStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: "user", width: { ideal: 640 }, height: { ideal: 480 } },
+          audio: false
+        });
+        faceVideo.srcObject = faceStream;
+        await faceVideo.play().catch(() => {});
+        cameraReadyAt = Date.now();
+        faceStatusText.textContent = "Align face & click Capture Face";
+      } catch (err) {
+        faceStatusText.textContent = "Camera blocked/unavailable (" + (err.name || "error") + ")";
+      }
+    }
+
+    captureFaceBtn.addEventListener("click", () => {
+      if (!faceStream || faceVideo.readyState < 2) {
+        return alert("Camera stream is not active yet. Click Restart Cam or allow camera permission.");
+      }
+      const ctx = faceCanvas.getContext("2d");
+      faceCanvas.width = faceVideo.videoWidth || 320;
+      faceCanvas.height = faceVideo.videoHeight || 240;
+      ctx.drawImage(faceVideo, 0, 0, faceCanvas.width, faceCanvas.height);
+      capturedFaceDataUrl = faceCanvas.toDataURL("image/jpeg", 0.85);
+
+      faceSnapshotPreview.src = capturedFaceDataUrl;
+      faceSnapshotPreview.style.display = "block";
+      faceVideo.style.display = "none";
+      retakeFaceBtn.style.display = "inline-flex";
+      faceStatusText.textContent = "Face captured ✓";
+    });
+
+    retakeFaceBtn.addEventListener("click", startFaceCamera);
+    restartCameraBtn.addEventListener("click", startFaceCamera);
 
     function getLockState() {
       try { return JSON.parse(localStorage.getItem(LOCK_STORAGE_KEY)) || { fails: 0, until: 0 }; }
@@ -3030,67 +2890,24 @@
       const submitBtn = document.getElementById("secLoginSubmitBtn");
       const emailEl = document.getElementById("adminEmail");
       const passEl = document.getElementById("adminPassword");
-      const capEl = document.getElementById("secCaptchaInput");
       const pinEl = document.getElementById("sec2faPin");
 
       if (st.until && now < st.until) {
         const hrs = Math.ceil((st.until - now) / (1000 * 60 * 60));
         notice.textContent = `LOCKED: After 2 wrong attempts, admin login is blocked for ${hrs}h (48 hours).`;
-        submitBtn.disabled = emailEl.disabled = passEl.disabled = capEl.disabled = pinEl.disabled = true;
+        submitBtn.disabled = emailEl.disabled = passEl.disabled = pinEl.disabled = captureFaceBtn.disabled = true;
         return true;
       }
       if (st.until && now >= st.until) saveLockState({ fails: 0, until: 0 });
       notice.textContent = "";
-      submitBtn.disabled = emailEl.disabled = passEl.disabled = capEl.disabled = pinEl.disabled = false;
+      submitBtn.disabled = emailEl.disabled = passEl.disabled = pinEl.disabled = captureFaceBtn.disabled = false;
       return false;
-    }
-
-    function drawSecurityCaptcha() {
-      const canvas = document.getElementById("secCaptchaCanvas");
-      const ctx = canvas.getContext("2d");
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.fillStyle = "#0f172a";
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-      for (let i = 0; i < 16; i++) {
-        ctx.strokeStyle = `hsla(${Math.random() * 360}, 85%, 65%, 0.35)`;
-        ctx.beginPath();
-        ctx.moveTo(Math.random() * canvas.width, Math.random() * canvas.height);
-        ctx.bezierCurveTo(
-          Math.random() * canvas.width, Math.random() * canvas.height,
-          Math.random() * canvas.width, Math.random() * canvas.height,
-          Math.random() * canvas.width, Math.random() * canvas.height
-        );
-        ctx.stroke();
-      }
-
-      const pool = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-      let code = "";
-      for (let i = 0; i < 4; i++) code += pool[Math.floor(Math.random() * pool.length)];
-
-      const a = Math.floor(Math.random() * 8) + 1;
-      const b = Math.floor(Math.random() * 8) + 1;
-      const label = `${code} ${a}+${b}`;
-      expectedCaptcha = `${code}${a + b}`;
-      captchaDrawnAt = Date.now();
-
-      ctx.font = "bold 20px monospace";
-      for (let i = 0; i < label.length; i++) {
-        ctx.save();
-        ctx.translate(12 + i * 20, 39 + (Math.random() * 8 - 4));
-        ctx.rotate((Math.random() - 0.5) * 0.42);
-        ctx.fillStyle = i % 2 === 0 ? "#e9d5ff" : "#38bdf8";
-        ctx.fillText(label[i], 0, 0);
-        ctx.restore();
-      }
-
-      document.getElementById("secCaptchaHint").textContent = `Enter the 4 characters + sum of ${a}+${b} together.`;
     }
 
     function recordFailedLogin(reason) {
       const st = getLockState();
       st.fails += 1;
-      drawSecurityCaptcha();
+      startFaceCamera();
       if (st.fails >= MAX_LOGIN_FAILS) {
         st.until = Date.now() + LOCK_48H_MS;
         saveLockState(st);
@@ -3105,12 +2922,16 @@
     function openLoginModal() {
       if (isAdmin) return;
       document.getElementById("secErrorMsg").textContent = "";
-      drawSecurityCaptcha();
-      syncLockGateUI();
       loginModal.classList.add("open");
+      if (!syncLockGateUI()) {
+        startFaceCamera();
+      }
     }
 
-    document.getElementById("secRefreshCaptchaBtn").addEventListener("click", drawSecurityCaptcha);
+    function closeLoginModal() {
+      stopFaceCamera();
+      loginModal.classList.remove("open");
+    }
 
     document.getElementById("logoBtn").addEventListener("click", () => {
       logoClicks++;
@@ -3129,18 +2950,23 @@
       }
     });
 
-    document.getElementById("closeLoginBtn").addEventListener("click", () => loginModal.classList.remove("open"));
+    document.getElementById("closeLoginBtn").addEventListener("click", closeLoginModal);
 
     document.getElementById("loginForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       if (syncLockGateUI()) return;
 
-      const capVal = document.getElementById("secCaptchaInput").value.trim().toUpperCase();
       const pinVal = document.getElementById("sec2faPin").value.trim();
 
-      if (Date.now() - captchaDrawnAt < 1800) return recordFailedLogin("Bot / fast submission blocked");
-      if (capVal !== expectedCaptcha) return recordFailedLogin("Invalid Captcha");
-      if (pinVal !== REQUIRED_2FA_PIN) return recordFailedLogin("Invalid 2FA PIN");
+      if (cameraReadyAt && (Date.now() - cameraReadyAt < 1200)) {
+        return recordFailedLogin("Bot / fast submission blocked");
+      }
+      if (!capturedFaceDataUrl) {
+        return recordFailedLogin("Please capture your face first");
+      }
+      if (pinVal !== REQUIRED_2FA_PIN) {
+        return recordFailedLogin("Invalid 2FA PIN");
+      }
 
       try {
         const cred = await signInWithEmailAndPassword(
@@ -3154,7 +2980,7 @@
         }
         saveLockState({ fails: 0, until: 0 });
         document.getElementById("secErrorMsg").textContent = "";
-        loginModal.classList.remove("open");
+        closeLoginModal();
         e.target.reset();
       } catch {
         recordFailedLogin("Invalid Email or Password");
@@ -3163,8 +2989,14 @@
 
     document.getElementById("adminLogoutBtn").addEventListener("click", () => signOut(auth));
 
-    onAuthStateChanged(auth, (user) => {
+    onAuthStateChanged(auth, async (user) => {
+      currentUser = user || null;
       isAdmin = Boolean(user && user.uid === ADMIN_UID);
+
+      try {
+        await syncUserDocFromFirestore(user);
+      } catch {}
+
       const badge = document.getElementById("roleBadge");
       const panel = document.getElementById("adminPanel");
       const logoutBtn = document.getElementById("adminLogoutBtn");
@@ -3176,29 +3008,26 @@
         logoutBtn.style.display = "inline-flex";
         adminLiveBox.classList.add("open");
       } else {
-        badge.textContent = "Viewer";
+        badge.textContent = currentUser ? "Member" : "Guest";
         badge.classList.remove("admin");
         panel.classList.remove("open");
         logoutBtn.style.display = "none";
         adminLiveBox.classList.remove("open");
       }
+
+      updateTopAuthButtons();
       updateMuteUI();
       renderMediaLists();
+      renderSoftwareDownloads();
       renderMutedList();
       renderCourseSidebar();
-      if (qaOpen) renderCourseReader();
+      renderCourseReader();
       if (latestLiveSnap) renderLiveCommentsSnap(latestLiveSnap);
+      if (userAuthModal.classList.contains("open")) refreshAuthModalUI();
     });
 
-    // PERSONAL MESSAGE MODAL & CHAT
+    /* PERSONAL CHAT */
     const chatModal = document.getElementById("chatModal");
-    const chatNameInput = document.getElementById("chatNameInput");
-    const chatLogoInput = document.getElementById("chatLogoInput");
-    const initProf = getProfile();
-    chatNameInput.value = initProf.name;
-    chatLogoInput.value = initProf.dp;
-    liveNameInput.value = initProf.name;
-    liveDpInput.value = initProf.dp;
 
     function openChat() {
       updateMuteUI();
@@ -3254,8 +3083,9 @@
       }
       snap.forEach((docSnap) => {
         const m = docSnap.data();
+        const isMine = currentUser && m.senderId === currentUser.uid;
         const row = document.createElement("div");
-        row.className = "chat-msg" + (m.senderId === MY_SENDER_ID ? " mine" : "");
+        row.className = "chat-msg" + (isMine ? " mine" : "");
         row.appendChild(makeAvatar(m.senderName, m.senderLogo));
 
         const main = document.createElement("div");
@@ -3264,7 +3094,7 @@
         meta.className = "comment-meta";
         const author = document.createElement("span");
         author.className = "comment-author";
-        author.textContent = m.senderName || "Guest";
+        author.textContent = m.senderName || "Member";
 
         const controls = document.createElement("div");
         controls.style.display = "flex";
@@ -3319,26 +3149,20 @@
 
     document.getElementById("chatForm").addEventListener("submit", async (e) => {
       e.preventDefault();
+      if (!requireSignedIn("send messages")) return;
       if (blockIfMuted()) return;
-      const senderLogo = chatLogoInput.value.trim();
       const msgInput = document.getElementById("chatMsgInput");
       const text = msgInput.value.trim();
       if (!text || !validateUserText(text, "Message")) return;
-      if (senderLogo && !isSafeUrl(senderLogo)) {
-        return alert("Enter a valid image URL or pick a photo from Gallery for Logo/DP.");
-      }
 
       const sendBtn = document.getElementById("chatSendBtn");
       sendBtn.disabled = true;
-      const ok = await claimUniqueName(chatNameInput.value, senderLogo);
-      if (!ok || blockIfMuted()) { updateMuteUI(); return; }
-      const lockedName = getProfile().name;
 
       try {
         await addDoc(collection(db, "veda_messages"), {
-          senderId: MY_SENDER_ID,
-          senderName: lockedName,
-          senderLogo: senderLogo || "",
+          senderId: getAccountSenderId(),
+          senderName: getAccountName(),
+          senderLogo: getAccountDp(),
           text,
           createdAt: serverTimestamp()
         });
@@ -3350,7 +3174,7 @@
       }
     });
 
-    // VIDEOS & SHORT VIDEOS
+    /* VIDEOS & SHORTS */
     const editMediaModal = document.getElementById("editMediaModal");
     const mediaSourceType = document.getElementById("mediaSourceType");
     const vidUrlOrId = document.getElementById("vidUrlOrId");
@@ -3619,7 +3443,6 @@
     }
 
     function buildCard(v, isShort, sameTypeList = []) {
-      const prof = getProfile();
       const isLiked = getLikedSet().has(v.id);
       const isPinned = Boolean(v.pinned);
       const categoryName = normalizeCategory(v.category);
@@ -3809,66 +3632,28 @@
       pinnedBox.className = "pinned-banner";
       cBox.appendChild(pinnedBox);
 
-      const pRow = document.createElement("div");
-      pRow.className = "profile-row";
-
-      const nIn = document.createElement("input");
-      nIn.type = "text";
-      nIn.className = "viewer-name-input";
-      nIn.placeholder = "Unique Name *";
-      nIn.maxLength = 30;
-      nIn.value = prof.name;
-
-      const dpPicker = document.createElement("div");
-      dpPicker.className = "picker-row";
-
-      const dIn = document.createElement("input");
-      dIn.type = "text";
-      dIn.className = "viewer-dp-input";
-      dIn.placeholder = "Logo / DP URL or Gallery";
-      dIn.value = prof.dp;
-
-      const dpPickBtn = document.createElement("button");
-      dpPickBtn.type = "button";
-      dpPickBtn.className = "btn btn-outline file-mini-btn";
-      dpPickBtn.textContent = "Gallery";
-
-      const dpFile = document.createElement("input");
-      dpFile.type = "file";
-      dpFile.accept = "image/*";
-      dpFile.style.display = "none";
-
-      dpPickBtn.addEventListener("click", () => dpFile.click());
-      dpFile.addEventListener("change", async () => {
-        const file = dpFile.files && dpFile.files[0];
-        if (!file) return;
-        try {
-          const dataUrl = await readFileAsDataUrl(file);
-          dIn.value = dataUrl;
-          saveProfileLocal(getProfile().name, dataUrl);
-        } catch (err) { alert(err.message); }
-      });
-
-      dpPicker.appendChild(dIn);
-      dpPicker.appendChild(dpPickBtn);
-      pRow.appendChild(nIn);
-      pRow.appendChild(dpPicker);
-      pRow.appendChild(dpFile);
-      cBox.appendChild(pRow);
+      if (!currentUser) {
+        const lockDiv = document.createElement("div");
+        lockDiv.className = "auth-lock-box";
+        lockDiv.innerHTML = `<span>Sign in to post a comment saved to your account.</span><button type="button" class="btn btn-primary" data-open-auth="1">Sign In</button>`;
+        cBox.appendChild(lockDiv);
+      }
 
       const cForm = document.createElement("form");
       cForm.className = "comment-form";
 
       const cIn = document.createElement("input");
       cIn.type = "text";
-      cIn.placeholder = "Write a comment (no links or bad words)...";
+      cIn.placeholder = currentUser ? "Write a comment (no links or profanity)..." : "Sign in to post a comment...";
       cIn.maxLength = 600;
+      cIn.disabled = !currentUser;
       cIn.required = true;
 
       const cBtn = document.createElement("button");
       cBtn.type = "submit";
       cBtn.className = "btn btn-primary";
       cBtn.textContent = "Post";
+      cBtn.disabled = !currentUser;
 
       cForm.appendChild(cIn);
       cForm.appendChild(cBtn);
@@ -3878,22 +3663,17 @@
 
       cForm.addEventListener("submit", async (ev) => {
         ev.preventDefault();
+        if (!requireSignedIn("post comments")) return;
         if (blockIfMuted()) return;
-        const authorDp = dIn.value.trim();
         const text = cIn.value.trim();
         if (!text || !validateUserText(text, "Comment")) return;
-        if (authorDp && !isSafeUrl(authorDp)) return alert("Enter a valid image URL or pick a photo from Gallery for Logo/DP.");
 
         cBtn.disabled = true;
-        const ok = await claimUniqueName(nIn.value, authorDp);
-        if (!ok || blockIfMuted()) { cBtn.disabled = false; return; }
-        const lockedName = getProfile().name;
-
         try {
           await addDoc(collection(db, "public_videos", v.id, "comments"), {
-            senderId: MY_SENDER_ID,
-            authorName: lockedName,
-            authorDp: authorDp || "",
+            senderId: getAccountSenderId(),
+            authorName: getAccountName(),
+            authorDp: getAccountDp(),
             text,
             pinned: false,
             createdAt: serverTimestamp()
@@ -3903,7 +3683,7 @@
         } catch (err) {
           alert("Failed to post comment: " + err.message);
         } finally {
-          cBtn.disabled = false;
+          cBtn.disabled = !currentUser;
         }
       });
 
