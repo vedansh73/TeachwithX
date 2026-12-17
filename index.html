@@ -29,16 +29,14 @@
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.55;
+      line-height: 1.5;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
     }
 
     header {
-      position: sticky;
-      top: 0;
-      z-index: 40;
+      position: sticky; top: 0; z-index: 40;
       background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
@@ -46,254 +44,122 @@
     }
 
     .nav-container {
-      max-width: 1260px;
-      margin: 0 auto;
-      padding: 10px 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
+      max-width: 1260px; margin: 0 auto; padding: 10px 18px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap;
     }
 
     .brand-group { display: flex; align-items: center; gap: 10px; }
 
     .logo {
-      font-size: 1.35rem;
-      font-weight: 900;
-      letter-spacing: -0.02em;
-      background: linear-gradient(135deg, #7c3aed, #2563eb);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      cursor: pointer;
-      user-select: none;
-      border: none;
-      background-color: transparent;
+      font-size: 1.3rem; font-weight: 800; letter-spacing: -0.02em;
+      color: var(--primary); background: none; border: none;
+      cursor: pointer; user-select: none; padding: 4px 2px;
     }
 
     .role-badge {
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: var(--primary-soft);
-      color: var(--primary);
+      font-size: 0.72rem; font-weight: 700; padding: 3px 9px;
+      border-radius: 999px; background: var(--primary-soft); color: var(--primary);
     }
-
     .role-badge.admin { background: #dcfce7; color: #166534; }
 
     .mobile-menu-btn {
-      display: none;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: 9px;
-      padding: 7px 11px;
-      font-size: 1.05rem;
-      font-weight: 700;
-      cursor: pointer;
+      display: none; background: var(--surface); border: 1px solid var(--border);
+      color: var(--text); border-radius: 10px; padding: 7px 11px;
+      font-size: 1.1rem; cursor: pointer;
     }
 
     .nav-wrap {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      flex: 1;
-      justify-content: flex-end;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; flex: 1; min-width: 0;
     }
 
     .nav-tabs {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      overflow-x: auto;
-      scrollbar-width: none;
-      padding: 3px;
-      background: #f1f5f9;
-      border-radius: 10px;
+      display: flex; align-items: center; gap: 4px; overflow-x: auto;
+      scrollbar-width: none; padding: 2px; background: var(--surface-2);
+      border-radius: 12px; border: 1px solid var(--border);
     }
     .nav-tabs::-webkit-scrollbar { display: none; }
 
     .tab-btn {
-      background: transparent;
-      border: none;
-      color: var(--muted);
-      padding: 7px 12px;
-      border-radius: 8px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.15s ease;
+      background: transparent; border: none; color: var(--muted);
+      font-weight: 600; font-size: 0.86rem; padding: 7px 12px;
+      border-radius: 9px; cursor: pointer; white-space: nowrap; transition: 0.15s;
     }
-
     .tab-btn:hover { color: var(--text); background: rgba(255, 255, 255, 0.7); }
-    .tab-btn.active { color: #ffffff; background: var(--primary); box-shadow: 0 2px 8px rgba(124, 58, 237, 0.25); }
+    .tab-btn.active {
+      background: var(--primary); color: #fff;
+      box-shadow: 0 2px 8px rgba(124, 58, 237, 0.25);
+    }
 
     .nav-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
     .user-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 5px 11px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--text);
-      cursor: pointer;
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      padding: 4px 10px 4px 5px; border-radius: 999px;
+      font-size: 0.8rem; font-weight: 700; color: var(--text); cursor: pointer;
     }
-
+    .user-chip:hover { border-color: var(--primary); }
     .user-chip-avatar {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      background: var(--primary);
-      color: #fff;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.72rem;
-      font-weight: 800;
-      overflow: hidden;
-      flex-shrink: 0;
+      width: 24px; height: 24px; border-radius: 50%;
+      background: var(--primary); color: #fff;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 0.72rem; font-weight: 800; overflow: hidden;
     }
 
     .btn {
-      border: none;
-      border-radius: 9px;
-      padding: 8px 14px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.15s ease;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
+      border: 1px solid transparent; border-radius: 10px;
+      padding: 8px 13px; font-size: 0.84rem; font-weight: 600;
+      cursor: pointer; transition: 0.15s; display: inline-flex;
+      align-items: center; justify-content: center; gap: 6px;
       text-decoration: none;
     }
-
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-outline { background: var(--surface); color: var(--text); border-color: var(--border); }
+    .btn-outline:hover { background: #f1f5f9; }
+    .btn-danger { background: #fef2f2; color: var(--danger); border-color: #fecaca; }
+    .btn-danger:hover { background: #fee2e2; }
+    .btn-warn { background: #fffbeb; color: var(--warn); border-color: #fde68a; }
+    .btn-warn:hover { background: #fef3c7; }
+    .btn-success { background: #ecfdf5; color: var(--success); border-color: #a7f3d0; }
+    .btn-success:hover { background: #d1fae5; }
+    .btn-liked { background: var(--primary-soft); color: var(--primary); border-color: #c4b5fd; }
     .btn:disabled { opacity: 0.55; cursor: not-allowed; }
-    .btn-primary {
-      background: linear-gradient(135deg, #7c3aed, #6d28d9);
-      color: #fff;
-      box-shadow: 0 2px 8px rgba(124, 58, 237, 0.22);
-    }
-    .btn-primary:hover:not(:disabled) { filter: brightness(1.06); transform: translateY(-1px); }
 
-    .btn-success {
-      background: #059669;
-      color: #fff;
-    }
-    .btn-success:hover:not(:disabled) { background: #047857; }
-
-    .btn-outline {
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-    .btn-outline:hover:not(:disabled) { background: #f8fafc; border-color: #cbd5e1; }
-
-    .btn-liked {
-      background: #fdf2f8;
-      color: #db2777;
-      border-color: #fbcfe8;
-    }
-
-    .btn-active-filter {
-      background: #fef3c7;
-      color: #92400e;
-      border-color: #fcd34d;
-    }
-
-    .btn-danger {
-      background: #fee2e2;
-      color: var(--danger);
-      padding: 5px 9px;
-      font-size: 0.78rem;
-    }
-
-    .btn-warn {
-      background: #fef3c7;
-      color: #92400e;
-      padding: 5px 9px;
-      font-size: 0.78rem;
-    }
-
-    .btn-pin {
-      background: var(--primary-soft);
-      color: var(--primary);
-      padding: 5px 9px;
-      font-size: 0.78rem;
-    }
-    .btn-pin.pinned { background: var(--primary); color: #fff; }
+    .btn-pin { background: #f8fafc; color: #475569; border-color: #cbd5e1; }
+    .btn-pin.pinned { background: #fef3c7; color: #b45309; border-color: #fcd34d; }
 
     main {
-      flex: 1;
-      max-width: 1260px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 24px 18px 60px;
+      flex: 1; max-width: 1260px; width: 100%;
+      margin: 0 auto; padding: 24px 18px 48px;
     }
 
-    .page-view { display: none; animation: fadeIn 0.18s ease; }
-    .page-view.active { display: block; }
-    @keyframes fadeIn { from { opacity: 0.4; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
-
-    .hero-card {
-      background: linear-gradient(135deg, #ffffff 0%, #f5f3ff 55%, #eff6ff 100%);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 30px;
-      box-shadow: var(--shadow);
-      display: grid;
-      grid-template-columns: 1.45fr 1fr;
-      gap: 24px;
-      align-items: center;
-      margin-bottom: 26px;
+    .page-view { display: none; }
+    .page-view.active { display: block; animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
     }
-
-    .hero-card h1 { font-size: clamp(1.65rem, 3vw, 2.4rem); line-height: 1.15; margin-bottom: 10px; letter-spacing: -0.02em; }
-    .hero-card p { color: var(--muted); font-size: 0.98rem; margin-bottom: 18px; }
-    .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
-
-    .hero-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-    .stat-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px 12px;
-      text-align: center;
-      box-shadow: var(--shadow-sm);
-    }
-    .stat-num { font-size: 1.45rem; font-weight: 800; color: var(--primary); display: block; }
-    .stat-label { font-size: 0.78rem; color: var(--muted); font-weight: 700; }
 
     .admin-panel {
-      display: none;
-      background: var(--surface);
-      border: 1px solid #ddd6fe;
-      border-radius: 16px;
-      padding: 20px;
-      margin-bottom: 26px;
-      box-shadow: var(--shadow);
+      display: none; background: var(--surface);
+      border: 2px solid var(--primary); border-radius: var(--radius);
+      padding: 20px; margin-bottom: 24px; box-shadow: var(--shadow);
     }
     .admin-panel.open { display: block; }
-    .admin-panel h2 { font-size: 1.1rem; margin-bottom: 14px; color: var(--primary); }
+    .admin-panel h2 { font-size: 1.15rem; margin-bottom: 14px; color: var(--primary); }
 
-    .admin-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 16px; }
-    .admin-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-    .admin-box {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
+    .admin-grid-2 {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px; margin-bottom: 16px;
     }
-    .admin-box h3 { font-size: 0.94rem; margin-bottom: 10px; }
+    .admin-box {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px;
+    }
+    .admin-box h3 { font-size: 0.96rem; margin-bottom: 10px; }
 
     .form-stack { display: grid; gap: 10px; }
     .field-label { font-size: 0.76rem; font-weight: 700; color: var(--muted); }
@@ -302,172 +168,212 @@
     .file-mini-btn { padding: 8px 10px; font-size: 0.78rem; white-space: nowrap; }
 
     input, textarea, select {
-      width: 100%;
-      padding: 9px 12px;
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      font-size: 0.9rem;
-      font-family: inherit;
-      background: var(--surface);
-      color: var(--text);
+      width: 100%; padding: 9px 12px; border: 1px solid var(--border);
+      border-radius: 10px; font-family: inherit; font-size: 0.9rem;
+      background: #fff; color: var(--text);
     }
     input:focus, textarea:focus, select:focus {
-      outline: none;
-      border-color: var(--primary);
+      outline: none; border-color: var(--primary);
       box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.12);
     }
 
-    .section-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 14px;
-      flex-wrap: wrap;
+    .hero-card {
+      background: linear-gradient(135deg, #ffffff 0%, #f5f3ff 100%);
+      border: 1px solid var(--border); border-radius: 18px;
+      padding: 28px; box-shadow: var(--shadow);
+      display: grid; grid-template-columns: 1.4fr 1fr;
+      gap: 24px; align-items: center; margin-bottom: 28px;
     }
-    .section-head h2 { font-size: 1.32rem; letter-spacing: -0.01em; }
+    .hero-card h1 { font-size: clamp(1.6rem, 3vw, 2.3rem); line-height: 1.2; margin-bottom: 10px; }
+    .hero-card p { color: var(--muted); font-size: 0.96rem; margin-bottom: 18px; }
+    .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
 
-    .filter-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .search-input { max-width: 250px; }
+    .hero-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .stat-box {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px; text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+    .stat-num { font-size: 1.4rem; font-weight: 800; color: var(--primary); display: block; }
+    .stat-label { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+
+    .section-head {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 14px; flex-wrap: wrap;
+    }
+    .section-head h2 { font-size: 1.3rem; }
+    .filter-controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .search-input { max-width: 240px; }
 
     .category-filter-bar {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 6px;
-      margin-bottom: 14px;
-      scrollbar-width: none;
+      display: flex; gap: 6px; flex-wrap: wrap;
+      margin-bottom: 16px; align-items: center;
     }
-    .category-filter-bar::-webkit-scrollbar { display: none; }
-
     .cat-pill-btn {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      padding: 6px 13px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
+      background: var(--surface); border: 1px solid var(--border);
+      color: var(--muted); padding: 6px 12px; border-radius: 999px;
+      font-size: 0.8rem; font-weight: 700; cursor: pointer; transition: 0.15s;
     }
     .cat-pill-btn:hover { color: var(--text); border-color: #cbd5e1; }
-    .cat-pill-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .cat-pill-btn.active {
+      background: var(--primary); color: #fff; border-color: var(--primary);
+    }
 
-    .videos-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 18px; }
-    .shorts-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(245px, 1fr)); gap: 18px; }
+    .videos-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 20px;
+    }
+    .shorts-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 18px;
+    }
 
     .video-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); overflow: hidden;
+      box-shadow: var(--shadow); display: flex; flex-direction: column;
     }
-    .video-card:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(15, 23, 42, 0.09); }
-    .video-card.pinned-video { border-color: var(--primary); box-shadow: 0 6px 20px rgba(124, 58, 237, 0.14); }
+    .video-card.is-pinned { border-color: #f59e0b; box-shadow: 0 8px 24px rgba(245, 158, 11, 0.14); }
 
-    .player-box { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #0f172a; }
-    .short-card .player-box { aspect-ratio: 9 / 16; max-height: 430px; }
-    .player-box iframe, .player-box video { width: 100%; height: 100%; border: 0; display: block; object-fit: cover; }
-
-    .thumb-overlay {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      cursor: pointer;
-      display: block;
-      overflow: hidden;
-    }
-    .thumb-overlay img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .thumb-play-badge {
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      transform: translate(-50%, -50%);
-      width: 54px;
-      height: 54px;
-      border-radius: 50%;
-      background: rgba(15, 23, 42, 0.82);
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.25rem;
-      border: 2px solid rgba(255, 255, 255, 0.85);
-      transition: transform 0.15s ease, background 0.15s ease;
-    }
-    .thumb-overlay:hover .thumb-play-badge {
-      transform: translate(-50%, -50%) scale(1.08);
-      background: var(--primary);
+    .player-wrap { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; }
+    .shorts-grid .player-wrap { aspect-ratio: 9 / 16; max-height: 430px; }
+    .player-wrap iframe,
+    .player-wrap video {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      border: 0; object-fit: cover;
     }
 
-    .video-body { padding: 14px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
-    .video-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-    .video-title-wrap { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
-    .video-title { font-size: 1rem; font-weight: 700; }
-    .video-admin-actions { display: flex; gap: 5px; flex-wrap: wrap; flex-shrink: 0; }
+    .thumb-poster {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      border: none; padding: 0; cursor: pointer; background: #0f172a;
+      display: block; overflow: hidden;
+    }
+    .thumb-poster img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .play-overlay {
+      position: absolute; inset: 0;
+      background: radial-gradient(circle, rgba(15, 23, 42, 0.18) 0%, rgba(15, 23, 42, 0.52) 100%);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .play-circle {
+      width: 56px; height: 56px; border-radius: 50%;
+      background: rgba(124, 58, 237, 0.92); color: #fff;
+      font-size: 1.3rem; display: flex; align-items: center;
+      justify-content: center; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    }
 
-    .badge { display: inline-block; font-size: 0.7rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; width: fit-content; }
-    .badge.pinned-tag { background: var(--primary-soft); color: var(--primary); }
-    .badge.cat-tag { background: #e0f2fe; color: #0369a1; }
-    .badge.cat-home { background: #dcfce7; color: #166534; }
-    .badge.platform-tag { background: #f1f5f9; color: #334155; }
+    .video-body {
+      padding: 14px; display: flex; flex-direction: column;
+      gap: 10px; flex: 1;
+    }
+    .card-tags-row {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 6px; flex-wrap: wrap;
+    }
+    .badge {
+      display: inline-block; width: fit-content; font-size: 0.72rem;
+      font-weight: 700; padding: 3px 8px; border-radius: 999px;
+      background: var(--primary-soft); color: var(--primary);
+    }
+    .cat-badge {
+      display: inline-block; width: fit-content; font-size: 0.72rem;
+      font-weight: 700; padding: 3px 8px; border-radius: 999px;
+      background: #e0f2fe; color: #0369a1;
+    }
+    .pinned-tag {
+      display: inline-block; width: fit-content; font-size: 0.72rem;
+      font-weight: 700; padding: 3px 8px; border-radius: 999px;
+      background: #fef3c7; color: #b45309;
+    }
 
+    .video-title { font-size: 1.02rem; font-weight: 700; }
     .video-desc { font-size: 0.86rem; color: var(--muted); white-space: pre-line; }
-    .action-bar { display: flex; align-items: center; gap: 8px; padding-top: 8px; border-top: 1px solid var(--border); flex-wrap: wrap; }
 
-    .comments-box { display: none; margin-top: 6px; padding-top: 10px; border-top: 1px dashed var(--border); }
-    .comments-box.open { display: block; }
-    .comment-form { display: flex; gap: 6px; margin-bottom: 10px; }
-    .comments-list { display: flex; flex-direction: column; gap: 8px; max-height: 230px; overflow-y: auto; }
+    .action-bar {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+      padding-top: 8px; border-top: 1px solid var(--border); margin-top: auto;
+    }
+
+    .comments-section {
+      display: none; padding-top: 10px; border-top: 1px dashed var(--border);
+      flex-direction: column; gap: 10px;
+    }
+    .comments-section.open { display: flex; }
 
     .pinned-banner {
-      display: none;
-      background: #f5f3ff;
-      border: 1px solid #c4b5fd;
-      border-radius: 10px;
-      padding: 8px 10px;
-      margin-bottom: 10px;
+      display: none; background: #fffbeb; border: 1px solid #fcd34d;
+      border-radius: 10px; padding: 8px 10px; font-size: 0.84rem;
     }
     .pinned-banner.show { display: block; }
-    .pinned-label { font-size: 0.7rem; font-weight: 800; color: var(--primary); text-transform: uppercase; display: block; margin-bottom: 2px; }
-
-    .comment-item { display: flex; gap: 8px; align-items: flex-start; background: var(--surface-2); padding: 8px 10px; border-radius: 10px; }
-    .comment-item.is-pinned { background: #f5f3ff; border: 1px solid #ddd6fe; }
-
-    .avatar-img { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; flex-shrink: 0; border: 1px solid var(--border); }
-    .avatar-fallback {
-      width: 30px; height: 30px; border-radius: 50%; background: var(--primary); color: #fff;
-      font-size: 0.78rem; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    .pinned-label {
+      font-size: 0.7rem; font-weight: 800; color: #b45309;
+      text-transform: uppercase; display: block; margin-bottom: 2px;
     }
 
-    .comment-main { flex: 1; min-width: 0; }
-    .comment-meta { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 2px; }
-    .comment-author { font-size: 0.8rem; font-weight: 700; }
+    .comment-form { display: flex; gap: 6px; }
+    .comment-form input { padding: 7px 10px; font-size: 0.84rem; }
+    .comments-list {
+      display: flex; flex-direction: column; gap: 8px;
+      max-height: 220px; overflow-y: auto;
+    }
+
+    .comment-item { display: flex; gap: 8px; align-items: flex-start; font-size: 0.84rem; }
+    .comment-item.is-pinned .comment-main { background: #fffbeb; border-color: #fcd34d; }
+
+    .avatar-img {
+      width: 28px; height: 28px; border-radius: 50%;
+      object-fit: cover; flex-shrink: 0; border: 1px solid var(--border);
+    }
+    .avatar-fallback {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: var(--primary-soft); color: var(--primary);
+      font-weight: 700; font-size: 0.75rem; display: flex;
+      align-items: center; justify-content: center; flex-shrink: 0;
+    }
+
+    .comment-main {
+      background: var(--surface-2); border-radius: 10px;
+      padding: 7px 10px; flex: 1; min-width: 0;
+    }
+    .comment-meta {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 6px; margin-bottom: 2px; flex-wrap: wrap;
+    }
+    .comment-author { font-weight: 700; font-size: 0.8rem; }
     .comment-time { font-size: 0.7rem; color: var(--muted); }
-    .comment-text { font-size: 0.84rem; word-break: break-word; white-space: pre-line; }
+    .comment-text { word-break: break-word; color: var(--text); }
 
-    .live-layout { display: grid; grid-template-columns: 1.65fr 1fr; gap: 20px; align-items: start; }
-    .live-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); }
-    .live-status-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
-
-    .live-badge { display: inline-flex; align-items: center; gap: 7px; padding: 5px 11px; border-radius: 999px; font-size: 0.8rem; font-weight: 800; }
-    .live-badge.online { background: #fee2e2; color: #dc2626; }
+    .live-layout { display: grid; grid-template-columns: 1.5fr 1fr; gap: 20px; align-items: start; }
+    .live-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow);
+    }
+    .live-status-row {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; margin-bottom: 12px; flex-wrap: wrap;
+    }
+    .live-badge {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 5px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 700;
+    }
+    .live-badge.online { background: #fef2f2; color: #dc2626; }
     .live-badge.offline { background: #f1f5f9; color: #475569; }
     .live-dot { width: 9px; height: 9px; border-radius: 50%; background: currentColor; }
     .live-badge.online .live-dot { animation: pulseLive 1.2s infinite; }
-    @keyframes pulseLive { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+    @keyframes pulseLive {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
 
-    .live-player-wrap { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #0f172a; border-radius: 12px; overflow: hidden; margin-bottom: 12px; }
+    .live-player-wrap {
+      position: relative; width: 100%; aspect-ratio: 16 / 9;
+      background: #0f172a; border-radius: 12px;
+      overflow: hidden; margin-bottom: 12px;
+    }
     .live-player-wrap iframe { width: 100%; height: 100%; border: 0; display: block; }
     .live-offline-placeholder {
-      width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center;
-      justify-content: center; color: #e2e8f0; gap: 8px; padding: 20px; text-align: center;
+      width: 100%; height: 100%; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; color: #e2e8f0;
+      gap: 8px; padding: 20px; text-align: center;
     }
 
     .admin-live-box {
@@ -477,209 +383,230 @@
     .admin-live-box.open { display: block; }
 
     .courses-layout { display: grid; grid-template-columns: 270px 1fr; gap: 20px; align-items: start; }
-    .course-sidebar { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 6px; }
+    .course-sidebar {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 12px; box-shadow: var(--shadow);
+      display: flex; flex-direction: column; gap: 6px;
+    }
     .course-nav-item { display: flex; align-items: center; gap: 6px; }
 
     .course-nav-btn {
-      flex: 1; text-align: left; background: transparent; border: none; padding: 10px 12px;
-      border-radius: 10px; font-weight: 600; font-size: 0.9rem; color: var(--muted); cursor: pointer;
+      flex: 1; text-align: left; background: transparent; border: none;
+      padding: 10px 12px; border-radius: 10px; font-weight: 600;
+      font-size: 0.9rem; color: var(--muted); cursor: pointer;
     }
     .course-nav-btn:hover { background: #f1f5f9; color: var(--text); }
-    .course-nav-btn.active { background: var(--primary-soft); color: var(--primary); font-weight: 700; }
+    .course-nav-btn.active {
+      background: var(--primary-soft); color: var(--primary); font-weight: 700;
+    }
 
-    .course-reader { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow); }
-    .reader-top-bar { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+    .course-reader {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow);
+    }
+    .reader-top-bar {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      gap: 12px; flex-wrap: wrap; margin-bottom: 14px;
+    }
 
     .course-cover-img {
-      width: 100%; max-height: 280px; object-fit: cover; border-radius: 12px;
-      border: 1px solid var(--border); margin-bottom: 16px; display: block;
+      width: 100%; max-height: 280px; object-fit: cover;
+      border-radius: 12px; border: 1px solid var(--border);
+      margin-bottom: 16px; display: block;
     }
 
     .lesson-block { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border); }
-    .lesson-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .lesson-head {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 10px; flex-wrap: wrap;
+    }
     .lesson-block h3 { font-size: 1.05rem; margin-bottom: 6px; }
-    .lesson-block p { color: var(--muted); font-size: 0.92rem; margin-bottom: 10px; white-space: pre-line; }
+    .lesson-block p {
+      color: var(--muted); font-size: 0.92rem;
+      margin-bottom: 10px; white-space: pre-line;
+    }
 
     .lesson-img {
-      width: 100%; max-width: 560px; max-height: 280px; object-fit: cover;
-      border-radius: 10px; border: 1px solid var(--border); margin: 8px 0 12px; display: block;
+      width: 100%; max-width: 560px; max-height: 280px;
+      object-fit: cover; border-radius: 10px; border: 1px solid var(--border);
+      margin: 8px 0 12px; display: block;
     }
 
     .code-wrap { position: relative; }
     .copy-code-btn {
-      position: absolute; top: 8px; right: 8px; background: rgba(30, 41, 59, 0.9); color: #f8fafc;
-      border: 1px solid #475569; border-radius: 6px; padding: 4px 8px; font-size: 0.74rem; font-weight: 700; cursor: pointer;
+      position: absolute; top: 8px; right: 8px;
+      background: rgba(30, 41, 59, 0.9); color: #f8fafc;
+      border: 1px solid #475569; border-radius: 6px; padding: 4px 8px;
+      font-size: 0.74rem; font-weight: 700; cursor: pointer;
     }
     .copy-code-btn:hover { background: var(--primary); border-color: var(--primary); }
 
     .code-box {
-      background: #0f172a; color: #e2e8f0; padding: 12px 14px; border-radius: 10px;
+      background: #0f172a; color: #e2e8f0; padding: 12px 14px;
+      border-radius: 10px;
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 0.83rem; overflow-x: auto; white-space: pre;
     }
 
-    .qa-box { display: none; margin-top: 22px; padding-top: 18px; border-top: 2px solid #ede9fe; }
+    .qa-box {
+      display: none; margin-top: 22px; padding-top: 18px;
+      border-top: 2px solid #ede9fe;
+    }
     .qa-box.open { display: block; }
     .qa-list { display: flex; flex-direction: column; gap: 12px; margin-top: 14px; }
-    .qa-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .qa-card {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px;
+    }
     .qa-q-title { font-weight: 700; font-size: 0.96rem; margin-bottom: 4px; }
     .qa-q-meta { font-size: 0.75rem; color: var(--muted); margin-bottom: 10px; }
     .ans-list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
-    .ans-item { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 0.86rem; }
+    .ans-item {
+      background: #fff; border: 1px solid var(--border);
+      border-radius: 8px; padding: 8px 10px; font-size: 0.86rem;
+    }
     .ans-form { display: flex; gap: 8px; }
 
-    .qa-comments-wrap { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border); }
-    .qa-comments-title { font-size: 0.78rem; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
+    .qa-comments-wrap {
+      margin-top: 10px; padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+    .qa-comments-title {
+      font-size: 0.78rem; font-weight: 700;
+      color: var(--muted); margin-bottom: 6px;
+    }
     .qa-comments-list { display: flex; flex-direction: column; gap: 5px; margin-bottom: 8px; }
-    .qa-comment-item { background: #f1f5f9; border-radius: 8px; padding: 6px 9px; font-size: 0.82rem; }
+    .qa-comment-item {
+      background: #f1f5f9; border-radius: 8px;
+      padding: 6px 9px; font-size: 0.82rem;
+    }
 
-    .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+    .info-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
     .info-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px;
+      box-shadow: var(--shadow); display: flex;
+      flex-direction: column; justify-content: space-between; gap: 12px;
     }
     .info-card h3 { font-size: 1.08rem; margin-bottom: 6px; }
     .info-card p { color: var(--muted); font-size: 0.9rem; }
 
     .software-meta-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-top: 4px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; flex-wrap: wrap; font-size: 0.78rem;
+      color: var(--muted); margin-top: 4px;
     }
 
     .muted-list { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
     .muted-item {
-      display: flex; justify-content: space-between; align-items: center; gap: 8px;
-      background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 7px 10px; font-size: 0.83rem;
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 8px; background: #fff; border: 1px solid var(--border);
+      border-radius: 8px; padding: 7px 10px; font-size: 0.83rem;
     }
 
     .auth-lock-box {
-      background: #f5f3ff;
-      border: 1px solid #ddd6fe;
-      border-radius: 10px;
-      padding: 10px 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      font-size: 0.84rem;
+      background: #f5f3ff; border: 1px solid #ddd6fe;
+      border-radius: 10px; padding: 10px 12px; display: flex;
+      align-items: center; justify-content: space-between;
+      gap: 10px; flex-wrap: wrap; font-size: 0.84rem;
       margin-bottom: 10px;
     }
 
     .auth-mode-tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      background: #f1f5f9;
-      padding: 4px;
-      border-radius: 10px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+      background: #f1f5f9; padding: 4px; border-radius: 10px;
     }
 
     .auth-mode-btn {
-      border: none;
-      background: transparent;
-      padding: 8px;
-      border-radius: 8px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--muted);
-      cursor: pointer;
+      border: none; background: transparent; padding: 8px;
+      border-radius: 8px; font-size: 0.85rem; font-weight: 700;
+      color: var(--muted); cursor: pointer;
     }
     .auth-mode-btn.active {
-      background: var(--surface);
-      color: var(--primary);
+      background: var(--surface); color: var(--primary);
       box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
     }
 
+    .oauth-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
     .face-capture-box {
-      background: #0f172a;
-      border: 1px solid #334155;
-      border-radius: 12px;
-      padding: 10px;
-      color: #f8fafc;
-      display: grid;
-      gap: 8px;
+      background: #0f172a; border: 1px solid #334155;
+      border-radius: 12px; padding: 10px; color: #f8fafc;
+      display: grid; gap: 8px;
     }
 
     .face-stage {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      max-height: 210px;
-      background: #020617;
-      border-radius: 9px;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
+      position: relative; width: 100%; aspect-ratio: 4 / 3;
+      max-height: 210px; background: #020617; border-radius: 9px;
+      overflow: hidden; display: flex; align-items: center;
       justify-content: center;
     }
 
     .face-stage video,
     .face-stage img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
+      width: 100%; height: 100%; object-fit: cover; display: block;
     }
 
     .face-controls {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
+      display: flex; gap: 8px; flex-wrap: wrap;
+      align-items: center; justify-content: space-between;
     }
 
     .empty-state {
-      text-align: center; padding: 36px 18px; color: var(--muted); background: var(--surface);
-      border: 1px dashed var(--border); border-radius: var(--radius);
+      text-align: center; padding: 36px 18px; color: var(--muted);
+      background: var(--surface); border: 1px dashed var(--border);
+      border-radius: var(--radius);
     }
 
-    footer { background: var(--surface); border-top: 1px solid var(--border); padding: 20px 18px; margin-top: auto; }
+    footer {
+      background: var(--surface); border-top: 1px solid var(--border);
+      padding: 20px 18px; margin-top: auto;
+    }
     .footer-inner {
-      max-width: 1260px; margin: 0 auto; display: flex; align-items: center;
-      justify-content: space-between; gap: 14px; flex-wrap: wrap; font-size: 0.86rem; color: var(--muted);
+      max-width: 1260px; margin: 0 auto; display: flex;
+      align-items: center; justify-content: space-between;
+      gap: 14px; flex-wrap: wrap; font-size: 0.86rem; color: var(--muted);
     }
     .footer-links { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
 
     .modal {
-      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.58); display: none;
-      align-items: center; justify-content: center; padding: 16px; z-index: 60;
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.58);
+      display: none; align-items: center; justify-content: center;
+      padding: 16px; z-index: 60;
     }
     .modal.open { display: flex; }
     .modal-card {
-      background: var(--surface); border-radius: 16px; width: 100%; max-width: 560px;
-      padding: 20px; box-shadow: 0 20px 40px rgba(15, 23, 42, 0.24); max-height: 92vh;
-      display: flex; flex-direction: column; gap: 12px; overflow-y: auto;
+      background: var(--surface); border-radius: 16px; width: 100%;
+      max-width: 560px; padding: 20px;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.24);
+      max-height: 92vh; display: flex; flex-direction: column;
+      gap: 12px; overflow-y: auto;
     }
-    .modal-head { display: flex; justify-content: space-between; align-items: center; }
+    .modal-head {
+      display: flex; justify-content: space-between; align-items: center;
+    }
     .modal-head h3 { font-size: 1.1rem; }
 
     .chat-feed {
-      flex: 1; min-height: 240px; max-height: 360px; overflow-y: auto; display: flex;
-      flex-direction: column; gap: 10px; padding: 10px; background: var(--surface-2);
-      border: 1px solid var(--border); border-radius: 12px;
+      flex: 1; min-height: 240px; max-height: 360px; overflow-y: auto;
+      display: flex; flex-direction: column; gap: 10px; padding: 10px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 12px;
     }
     .chat-msg { display: flex; gap: 8px; align-items: flex-start; }
     .chat-msg.mine .comment-main { background: #ede9fe; }
-    .chat-msg .comment-main { background: #fff; border: 1px solid var(--border); padding: 8px 10px; border-radius: 10px; }
+    .chat-msg .comment-main {
+      background: #fff; border: 1px solid var(--border);
+      padding: 8px 10px; border-radius: 10px;
+    }
 
     .mute-banner {
-      display: none; background: #fef2f2; border: 1px solid #fecaca; color: #991b1b;
-      padding: 8px 12px; border-radius: 8px; font-size: 0.82rem; font-weight: 700;
+      display: none; background: #fef2f2; border: 1px solid #fecaca;
+      color: #991b1b; padding: 8px 12px; border-radius: 8px;
+      font-size: 0.82rem; font-weight: 700;
     }
     .mute-banner.show { display: block; }
 
@@ -687,17 +614,22 @@
     .ok-inline { color: var(--success); font-size: 0.82rem; font-weight: 700; min-height: 18px; }
 
     @media (max-width: 960px) {
-      .hero-card, .live-layout, .courses-layout, .admin-grid-3, .admin-grid-2 { grid-template-columns: 1fr; }
+      .hero-card, .live-layout, .courses-layout, .admin-grid-2 { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 720px) {
+      .oauth-row { grid-template-columns: 1fr; }
       .mobile-menu-btn { display: inline-flex; align-items: center; justify-content: center; }
       .nav-wrap {
-        display: none; width: 100%; flex-direction: column; align-items: stretch;
-        justify-content: flex-start; padding-top: 10px; border-top: 1px solid var(--border);
+        display: none; width: 100%; flex-direction: column;
+        align-items: stretch; justify-content: flex-start;
+        padding-top: 10px; border-top: 1px solid var(--border);
       }
       .nav-wrap.mobile-open { display: flex; }
-      .nav-tabs { flex-direction: column; align-items: stretch; overflow-x: visible; gap: 4px; background: transparent; padding: 0; }
+      .nav-tabs {
+        flex-direction: column; align-items: stretch;
+        overflow-x: visible; gap: 4px; background: transparent; padding: 0;
+      }
       .tab-btn { text-align: left; width: 100%; padding: 9px 12px; }
       .nav-actions { justify-content: flex-start; }
       .search-input { max-width: 100%; width: 100%; }
@@ -780,18 +712,18 @@
         </div>
 
         <div class="admin-box">
-          <h3>Add Downloadable Software</h3>
+          <h3>Add Real Software Release</h3>
           <form id="addSoftwareForm" class="form-stack">
-            <input type="text" id="swNameInput" placeholder="Software Name (e.g. VedaHub Desktop Tool) *" required />
+            <input type="text" id="swNameInput" placeholder="Software Name *" required />
             <select id="swPlatformInput">
-              <option value="Windows (.exe)">Windows (.exe)</option>
+              <option value="Windows (.exe / .zip)">Windows (.exe / .zip)</option>
               <option value="Android (.apk)">Android (.apk)</option>
               <option value="Python / CLI (.zip)">Python / CLI (.zip)</option>
               <option value="Linux / Cross-Platform">Linux / Cross-Platform</option>
             </select>
-            <input type="text" id="swVersionInput" placeholder="Version (e.g. v1.0.0 • 14 MB)" />
-            <input type="url" id="swUrlInput" placeholder="Direct Download URL (https://...) *" required />
-            <textarea id="swDescInput" rows="2" placeholder="Short description &amp; usage notes *" required></textarea>
+            <input type="text" id="swVersionInput" placeholder="Version &amp; Size (e.g. v1.0.0 • 106 MB)" />
+            <input type="url" id="swUrlInput" placeholder="Exact Download File URL (https://...) *" required />
+            <textarea id="swDescInput" rows="2" placeholder="Release notes &amp; instructions *" required></textarea>
             <button type="submit" class="btn btn-primary">Add Software Download</button>
           </form>
         </div>
@@ -844,12 +776,12 @@
         <div>
           <h1>Learn, Watch &amp; Build with VEDA HUB</h1>
           <p>
-            Sign in with your account to sync course progress, post comments, ask Q&amp;A questions,
-            and chat—or explore live streams, videos, short videos, courses, and software downloads.
+            Sign in with Google, GitHub, or Email to like posts, sync course progress, post comments,
+            ask Q&amp;A questions, and chat—or explore live streams, videos, shorts, and courses.
           </p>
           <div class="hero-actions">
             <button type="button" class="btn btn-primary" data-page="courses">Explore Courses</button>
-            <button type="button" class="btn btn-success" data-page="security">Download Software</button>
+            <button type="button" class="btn btn-outline" data-page="security">Software &amp; Security</button>
             <button type="button" class="btn btn-outline" data-page="live">Watch Live</button>
             <button type="button" class="btn btn-outline" id="heroSignInBtn">Sign In to Sync Account</button>
           </div>
@@ -903,7 +835,7 @@
               Admin Live Controls
             </div>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <input type="text" id="liveYtIdInput" placeholder="Enter YouTube Live Video ID or Link (e.g. dQw4w9WgXcQ)" style="flex:1; min-width:200px;" />
+              <input type="text" id="liveYtIdInput" placeholder="Enter YouTube Live Video ID or Link" style="flex:1; min-width:200px;" />
               <button type="button" class="btn btn-primary" id="saveLiveActiveBtn">Set Live Active</button>
               <button type="button" class="btn btn-outline" id="setLiveOfflineBtn">Set Offline</button>
             </div>
@@ -926,7 +858,7 @@
           <h3 style="font-size:1rem; margin-bottom:10px;">Live Chat &amp; Comments</h3>
 
           <div class="auth-lock-box" id="liveAuthLockBox">
-            <span>Sign in with your account to post live comments.</span>
+            <span>Sign in with your account to like or post live comments.</span>
             <button type="button" class="btn btn-primary" data-open-auth="1">Sign In</button>
           </div>
 
@@ -989,10 +921,13 @@
     <!-- SECURITY & SOFTWARE PAGE -->
     <section class="page-view" id="page-security">
       <div class="section-head">
-        <h2>Download Software &amp; Security</h2>
+        <h2>Software Downloads</h2>
       </div>
 
       <div class="info-grid" id="softwareDownloadsGrid" style="margin-bottom:24px;"></div>
+      <div class="empty-state" id="emptySoftware" style="display:none; margin-bottom:24px;">
+        No software builds published yet.
+      </div>
 
       <div class="section-head">
         <h2>Security Guidelines &amp; Community</h2>
@@ -1022,7 +957,7 @@
           <div>
             <h3>Community Rules</h3>
             <p>
-              Sign in with your account to participate. Keep discussions respectful—links and profanity
+              Sign in with your account to like, comment, or message. Keep discussions respectful—links and profanity
               are automatically blocked, and disruptive accounts can be muted by Admin.
             </p>
           </div>
@@ -1074,7 +1009,7 @@
       <div class="footer-links">
         <button type="button" class="btn btn-outline" data-page="home">Home</button>
         <button type="button" class="btn btn-outline" data-page="courses">Courses</button>
-        <button type="button" class="btn btn-outline" data-page="security">Download Software</button>
+        <button type="button" class="btn btn-outline" data-page="security">Security &amp; Software</button>
         <button type="button" class="btn btn-outline" data-page="contact">Contact</button>
         <a href="https://discord.gg/Qrr8HNWqN" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Discord</a>
         <a href="https://www.youtube.com/@vedanshsrivastava182" target="_blank" rel="noopener noreferrer" class="btn btn-outline">YouTube</a>
@@ -1096,9 +1031,14 @@
           <button type="button" class="auth-mode-btn" id="tabSignUpMode">Create Account</button>
         </div>
 
-        <button type="button" class="btn btn-outline" id="googleSignInBtn" style="padding:10px;">
-          Continue with Google
-        </button>
+        <div class="oauth-row">
+          <button type="button" class="btn btn-outline" id="googleSignInBtn" style="padding:10px;">
+            Google
+          </button>
+          <button type="button" class="btn btn-outline" id="githubSignInBtn" style="padding:10px;">
+            GitHub
+          </button>
+        </div>
 
         <div id="userAuthErr" class="err-inline"></div>
 
@@ -1292,6 +1232,7 @@
       createUserWithEmailAndPassword,
       updateProfile,
       GoogleAuthProvider,
+      GithubAuthProvider,
       signInWithPopup,
       signOut,
       onAuthStateChanged
@@ -1307,6 +1248,19 @@
     const LOCK_48H_MS = 48 * 60 * 60 * 1000;
     const LOCK_STORAGE_KEY = "vedahub_admin_48h_lock_v1";
 
+    const REAL_RELEASE_ZIP_URL = "https://github.com/vedansh73/TeachwithX/releases/download/v1.0.0/VEDA.HUB-1.0.0-win.zip";
+
+    const INITIAL_SOFTWARE = [
+      {
+        id: "sw-vedahub-windows-v1",
+        name: "VEDA HUB v1.0.0 (Windows)",
+        platform: "Windows (.exe / .zip)",
+        version: "v1.0.0 • 106 MB",
+        url: REAL_RELEASE_ZIP_URL,
+        description: "Download VEDA.HUB-1.0.0-win.zip, extract it, and run VEDA HUB.exe."
+      }
+    ];
+
     const VIDEO_CATEGORIES = [
       "Home",
       "Ethical Hacking",
@@ -1315,33 +1269,6 @@
       "Coding",
       "AI",
       "Other"
-    ];
-
-    const DEFAULT_SOFTWARE = [
-      {
-        id: "sw-vedahub-windows",
-        name: "VEDA HUB Desktop Assistant (.exe)",
-        platform: "Windows (.exe)",
-        version: "v1.2.0 • Windows 10/11",
-        url: "https://github.com",
-        description: "Desktop utility & launcher build for Windows workflows, local scripts, and quick tools."
-      },
-      {
-        id: "sw-vedahub-android",
-        name: "VEDA HUB Companion App (.apk)",
-        platform: "Android (.apk)",
-        version: "v1.0.4 • Android 8.0+",
-        url: "https://github.com",
-        description: "Mobile Android build for browsing courses, videos, and community updates on the go."
-      },
-      {
-        id: "sw-py-toolkit",
-        name: "VedaHub Python & Bot Toolkit (.zip)",
-        platform: "Python / CLI (.zip)",
-        version: "v2.1.0 • Python 3.10+",
-        url: "https://github.com",
-        description: "Starter scripts and CLI utilities for automation, bots, and local testing labs."
-      }
     ];
 
     const BAD_WORDS = [
@@ -1366,7 +1293,7 @@
     function containsLink(text) {
       const raw = String(text || "");
       return /(?:https?:\/\/|www\.|discord\.gg\/|t\.me\/|youtu\.be\/|youtube\.com\/|bit\.ly\/|tinyurl\.com\/)/i.test(raw) ||
-             /\b[a-z0-9-]+(?:\.[a-z0-9-]+)+\b/i.test(raw);
+             / [a-z0-9-]+(?:\.[a-z0-9-]+)+ /i.test(raw);
     }
 
     function containsBadWord(text) {
@@ -1408,6 +1335,7 @@
     const auth = getAuth(app);
     const db = getFirestore(app);
     const googleProvider = new GoogleAuthProvider();
+    const githubProvider = new GithubAuthProvider();
 
     document.getElementById("year").textContent = new Date().getFullYear();
 
@@ -1452,7 +1380,7 @@
     let accountCompletedLessons = new Set();
     let isAdmin = false;
     let allMedia = [];
-    let customSoftware = [];
+    let firestoreSoftware = [];
     let mutedMap = new Map();
     const commentUnsubs = new Map();
     let customCourses = [];
@@ -1462,7 +1390,7 @@
     let selectedShortCategory = "All";
     let authMode = "signin";
 
-    function requireSignedIn(actionLabel = "post messages or comments") {
+    function requireSignedIn(actionLabel = "use this feature") {
       if (!currentUser) {
         openUserAuthModal();
         document.getElementById("userAuthErr").textContent = `Please sign in to ${actionLabel}.`;
@@ -1621,13 +1549,15 @@
 
     const LIKED_KEY = "vh_liked_ids_v1";
     function getLikedSet() {
-      try { return new Set(JSON.parse(localStorage.getItem(LIKED_KEY)) || []); }
+      if (!currentUser) return new Set();
+      try { return new Set(JSON.parse(localStorage.getItem(`${LIKED_KEY}_${currentUser.uid}`)) || []); }
       catch { return new Set(); }
     }
     function setLikedId(id, liked) {
+      if (!currentUser) return;
       const set = getLikedSet();
       if (liked) set.add(id); else set.delete(id);
-      localStorage.setItem(LIKED_KEY, JSON.stringify([...set]));
+      localStorage.setItem(`${LIKED_KEY}_${currentUser.uid}`, JSON.stringify([...set]));
     }
 
     function isSafeUrl(url) {
@@ -1731,32 +1661,39 @@
       return null;
     }
 
-    /* DOWNLOADABLE SOFTWARE SECTION */
+    /* SOFTWARE DOWNLOADS */
+    function getAllSoftware() {
+      return [...INITIAL_SOFTWARE, ...firestoreSoftware];
+    }
+
     function renderSoftwareDownloads() {
       const grid = document.getElementById("softwareDownloadsGrid");
-      if (!grid) return;
-      const items = [...DEFAULT_SOFTWARE, ...customSoftware];
-      grid.innerHTML = "";
+      const emptyEl = document.getElementById("emptySoftware");
+      if (!grid || !emptyEl) return;
 
-      items.forEach((sw) => {
+      const list = getAllSoftware();
+      grid.innerHTML = "";
+      emptyEl.style.display = list.length ? "none" : "block";
+
+      list.forEach((sw) => {
         const card = document.createElement("div");
         card.className = "info-card";
 
         const top = document.createElement("div");
         const badge = document.createElement("span");
-        badge.className = "badge platform-tag";
+        badge.className = "badge";
         badge.textContent = sw.platform || "Software";
 
         const h3 = document.createElement("h3");
         h3.style.marginTop = "8px";
-        h3.textContent = sw.name || "Software Build";
+        h3.textContent = sw.name || "VEDA HUB v1.0.0 (Windows)";
 
         const p = document.createElement("p");
         p.textContent = sw.description || "";
 
         const meta = document.createElement("div");
         meta.className = "software-meta-row";
-        meta.textContent = sw.version || "Latest Release";
+        meta.textContent = sw.version || "v1.0.0 • 106 MB";
 
         top.appendChild(badge);
         top.appendChild(h3);
@@ -1769,7 +1706,7 @@
         bottom.style.flexWrap = "wrap";
         bottom.style.alignItems = "center";
 
-        if (isSafeUrl(sw.url)) {
+        if (sw.url && isSafeUrl(sw.url)) {
           const dlLink = document.createElement("a");
           dlLink.href = sw.url;
           dlLink.target = "_blank";
@@ -1778,9 +1715,15 @@
           dlLink.className = "btn btn-success";
           dlLink.textContent = "Download Software";
           bottom.appendChild(dlLink);
+        } else {
+          const statusSpan = document.createElement("span");
+          statusSpan.style.fontSize = "0.82rem";
+          statusSpan.style.color = "var(--muted)";
+          statusSpan.textContent = "No download link set";
+          bottom.appendChild(statusSpan);
         }
 
-        if (isAdmin && sw.isCustom && sw.docId) {
+        if (isAdmin && sw.docId) {
           const delBtn = document.createElement("button");
           delBtn.type = "button";
           delBtn.className = "btn btn-danger";
@@ -1804,7 +1747,7 @@
       if (!isAdmin) return alert("Only Admin can add downloadable software.");
       const name = document.getElementById("swNameInput").value.trim();
       const platform = document.getElementById("swPlatformInput").value;
-      const version = document.getElementById("swVersionInput").value.trim() || "Latest Build";
+      const version = document.getElementById("swVersionInput").value.trim() || "Release";
       const url = document.getElementById("swUrlInput").value.trim();
       const description = document.getElementById("swDescInput").value.trim();
 
@@ -1815,21 +1758,21 @@
           name, platform, version, url, description, createdAt: serverTimestamp()
         });
         e.target.reset();
-        alert("Software download added!");
+        alert("Software release added!");
       } catch (err) {
         alert("Failed to add software: " + err.message);
       }
     });
 
     onSnapshot(query(collection(db, "public_software"), orderBy("createdAt", "desc")), (snap) => {
-      customSoftware = [];
-      snap.forEach((d) => customSoftware.push({ docId: d.id, isCustom: true, ...d.data() }));
+      firestoreSoftware = [];
+      snap.forEach((d) => firestoreSoftware.push({ docId: d.id, ...d.data() }));
       renderSoftwareDownloads();
     }, () => renderSoftwareDownloads());
 
     renderSoftwareDownloads();
 
-    /* USER AUTH & PROFILE */
+    /* USER AUTH (GOOGLE + GITHUB + EMAIL) & PROFILE */
     const userAuthModal = document.getElementById("userAuthModal");
     const authSignedOutView = document.getElementById("authSignedOutView");
     const authSignedInView = document.getElementById("authSignedInView");
@@ -1856,7 +1799,7 @@
         authSignedOutView.style.display = "none";
         authSignedInView.style.display = "grid";
         document.getElementById("accountProfileName").textContent = getAccountName();
-        document.getElementById("accountProfileEmail").textContent = currentUser.email || "";
+        document.getElementById("accountProfileEmail").textContent = currentUser.email || "Signed-in account";
         document.getElementById("profileNameEdit").value = getAccountName();
         document.getElementById("profilePhotoEdit").value = getAccountDp();
         const avBox = document.getElementById("accountProfileAvatar");
@@ -1898,6 +1841,16 @@
         userAuthModal.classList.remove("open");
       } catch (err) {
         userAuthErr.textContent = err.message || "Google sign-in failed.";
+      }
+    });
+
+    document.getElementById("githubSignInBtn").addEventListener("click", async () => {
+      userAuthErr.textContent = "";
+      try {
+        await signInWithPopup(auth, githubProvider);
+        userAuthModal.classList.remove("open");
+      } catch (err) {
+        userAuthErr.textContent = err.message || "GitHub sign-in failed.";
       }
     });
 
@@ -2061,22 +2014,30 @@
 
     const liveLikeBtn = document.getElementById("liveLikeBtn");
     const LIVE_DOC_REF = doc(db, "live_stream_meta", "main");
+    let currentLiveLikes = 0;
+
+    function syncLiveLikeButtonUI() {
+      const isLiked = currentUser ? getLikedSet().has("live_main") : false;
+      liveLikeBtn.className = "btn btn-outline" + (isLiked ? " btn-liked" : "");
+      liveLikeBtn.textContent = `Like (${currentLiveLikes})`;
+    }
 
     onSnapshot(LIVE_DOC_REF, (snap) => {
-      const likes = snap.exists() ? Number(snap.data().likes || 0) : 0;
-      const isLiked = getLikedSet().has("live_main");
-      liveLikeBtn.className = "btn btn-outline" + (isLiked ? " btn-liked" : "");
-      liveLikeBtn.textContent = `Like (${likes})`;
+      currentLiveLikes = snap.exists() ? Number(snap.data().likes || 0) : 0;
+      syncLiveLikeButtonUI();
     }, () => {});
 
     liveLikeBtn.addEventListener("click", async () => {
+      if (!requireSignedIn("like the live stream")) return;
       const nowLiked = !getLikedSet().has("live_main");
       setLikedId("live_main", nowLiked);
+      syncLiveLikeButtonUI();
       liveLikeBtn.disabled = true;
       try {
         await setDoc(LIVE_DOC_REF, { likes: increment(nowLiked ? 1 : -1) }, { merge: true });
       } catch (err) {
         setLikedId("live_main", !nowLiked);
+        syncLiveLikeButtonUI();
         alert("Like error: " + err.message);
       } finally {
         liveLikeBtn.disabled = false;
@@ -2232,13 +2193,17 @@
             heading: "1. Clean Functions & Edge Cases",
             text: "Break logic into small functions and handle empty or unexpected inputs safely.",
             image: "",
-            code: `function cleanText(val) {\n  return typeof val === "string" ? val.trim() : "";\n}`
+            code: `function cleanText(val) {
+  return typeof val === "string" ? val.trim() : "";
+}`
           },
           {
             heading: "2. Async/Await & Error Handling",
             text: "Use try/catch around asynchronous calls so network issues never crash your UI.",
             image: "",
-            code: `async function loadData(fn) {\n  try { return await fn(); } catch (e) { return null; }\n}`
+            code: `async function loadData(fn) {
+  try { return await fn(); } catch (e) { return null; }
+}`
           }
         ]
       },
@@ -2252,7 +2217,14 @@
             heading: "1. Digital & Analog Pins",
             text: "Use pinMode for digital I/O and analogRead (0–1023) for sensors and joysticks.",
             image: "",
-            code: `void setup() {\n  Serial.begin(9600);\n  pinMode(13, OUTPUT);\n}\nvoid loop() {\n  Serial.println(analogRead(A0));\n  delay(100);\n}`
+            code: `void setup() {
+  Serial.begin(9600);
+  pinMode(13, OUTPUT);
+}
+void loop() {
+  Serial.println(analogRead(A0));
+  delay(100);
+}`
           }
         ]
       },
@@ -2266,7 +2238,8 @@
             heading: "1. Shell & System Checks",
             text: "Inspect system health, permissions, and running processes directly from the terminal.",
             image: "",
-            code: `ls -la\nuptime && df -h`
+            code: `ls -la
+uptime && df -h`
           }
         ]
       },
@@ -2280,7 +2253,9 @@
             heading: "1. Dictionaries & JSON",
             text: "Use dictionaries for fast lookups and the json module for structured data storage.",
             image: "",
-            code: `import json\ndata = {"track": "python", "active": True}\nprint(json.dumps(data, indent=2))`
+            code: `import json
+data = {"track": "python", "active": True}
+print(json.dumps(data, indent=2))`
           }
         ]
       },
@@ -2294,7 +2269,8 @@
             heading: "1. Authorized Scope & Diagnostics",
             text: "Always work within authorized targets and labs, and verify network or file details methodically.",
             image: "",
-            code: `ip a\nping -c 2 127.0.0.1`
+            code: `ip a
+ping -c 2 127.0.0.1`
           }
         ]
       }
@@ -3017,6 +2993,7 @@
 
       updateTopAuthButtons();
       updateMuteUI();
+      syncLiveLikeButtonUI();
       renderMediaLists();
       renderSoftwareDownloads();
       renderMutedList();
@@ -3324,351 +3301,358 @@
         mediaSourceType.value = "youtube";
         vidGalleryFile.style.display = "none";
         vidUrlOrId.placeholder = "YouTube Link / Shorts Link or 11-char ID *";
-        document.getElementById("mediaCategory").value = category;
+        document.getElementById("mediaCategory").value = "Home";
       } catch (err) {
         alert("Publish failed: " + err.message);
       }
     });
 
-    function clearCommentListeners() {
-      commentUnsubs.forEach((unsub) => unsub());
-      commentUnsubs.clear();
-    }
-
-    function subscribeComments(videoId, listEl, btnEl, pinnedBoxEl) {
-      const q = query(collection(db, "public_videos", videoId, "comments"), orderBy("createdAt", "desc"));
-      const unsub = onSnapshot(q, (snap) => {
-        btnEl.textContent = `Comments (${snap.size})`;
-        listEl.innerHTML = "";
-        const rows = [];
-        snap.forEach((docSnap) => rows.push({ id: docSnap.id, ...docSnap.data() }));
-
-        const pinnedItem = rows.find((r) => Boolean(r.pinned));
-        if (pinnedBoxEl) {
-          if (pinnedItem) {
-            pinnedBoxEl.classList.add("show");
-            pinnedBoxEl.innerHTML = `<span class="pinned-label">Pinned Comment</span><strong>${escapeHtml(pinnedItem.authorName || "User")}</strong><div style="font-size:0.88rem;">${escapeHtml(pinnedItem.text || "")}</div>`;
-          } else {
-            pinnedBoxEl.classList.remove("show");
-            pinnedBoxEl.innerHTML = "";
-          }
-        }
-
-        rows.sort((a, b) => Number(Boolean(b.pinned)) - Number(Boolean(a.pinned)));
-
-        if (!rows.length) {
-          listEl.innerHTML = `<div style="color:var(--muted); font-size:0.84rem;">No comments yet.</div>`;
-          return;
-        }
-
-        rows.forEach((c) => {
-          const item = document.createElement("div");
-          item.className = "comment-item" + (c.pinned ? " is-pinned" : "");
-          item.appendChild(makeAvatar(c.authorName, c.authorDp));
-
-          const main = document.createElement("div");
-          main.className = "comment-main";
-          const meta = document.createElement("div");
-          meta.className = "comment-meta";
-          const author = document.createElement("span");
-          author.className = "comment-author";
-          author.textContent = (c.pinned ? "📌 " : "") + (c.authorName || "User");
-
-          const right = document.createElement("div");
-          right.style.display = "flex";
-          right.style.alignItems = "center";
-          right.style.gap = "6px";
-
-          const time = document.createElement("span");
-          time.className = "comment-time";
-          time.textContent = formatTime(c.createdAt);
-          right.appendChild(time);
-
-          if (isAdmin) {
-            const pinBtn = document.createElement("button");
-            pinBtn.type = "button";
-            pinBtn.className = "btn btn-pin" + (c.pinned ? " pinned" : "");
-            pinBtn.textContent = c.pinned ? "Unpin" : "Pin";
-            pinBtn.addEventListener("click", async () => {
-              try {
-                const nextPinned = !Boolean(c.pinned);
-                if (nextPinned) {
-                  for (const other of rows) {
-                    if (other.id !== c.id && other.pinned) {
-                      await updateDoc(doc(db, "public_videos", videoId, "comments", other.id), { pinned: false });
-                    }
-                  }
-                }
-                await updateDoc(doc(db, "public_videos", videoId, "comments", c.id), { pinned: nextPinned });
-              } catch (err) { alert("Pin action failed: " + err.message); }
-            });
-            right.appendChild(pinBtn);
-
-            const muteKey = getMuteKeyFromItem(c);
-            if (muteKey) {
-              const isMuted = mutedMap.has(muteKey);
-              const muteBtn = document.createElement("button");
-              muteBtn.type = "button";
-              muteBtn.className = "btn btn-warn";
-              muteBtn.textContent = isMuted ? "Unmute" : "Mute";
-              muteBtn.addEventListener("click", () => toggleMuteUser(muteKey, c.authorName || "User", c.senderId || ""));
-              right.appendChild(muteBtn);
-            }
-
-            const delBtn = document.createElement("button");
-            delBtn.type = "button";
-            delBtn.className = "btn btn-danger";
-            delBtn.textContent = "Delete";
-            delBtn.addEventListener("click", async () => {
-              try { await deleteDoc(doc(db, "public_videos", videoId, "comments", c.id)); }
-              catch (err) { alert("Delete failed: " + err.message); }
-            });
-            right.appendChild(delBtn);
-          }
-
-          meta.appendChild(author);
-          meta.appendChild(right);
-
-          const text = document.createElement("div");
-          text.className = "comment-text";
-          text.textContent = c.text || "";
-
-          main.appendChild(meta);
-          main.appendChild(text);
-          item.appendChild(main);
-          listEl.appendChild(item);
-        });
-      });
-      commentUnsubs.set(videoId, unsub);
-    }
-
-    function buildCard(v, isShort, sameTypeList = []) {
-      const isLiked = getLikedSet().has(v.id);
+    function createMediaCard(v) {
+      const isShort = v.mediaType === "short";
       const isPinned = Boolean(v.pinned);
-      const categoryName = normalizeCategory(v.category);
-      const isGallery = (v.sourceType === "gallery") || (!v.ytId && isSafeVideoSrc(v.videoSrc));
-      const customThumb = (v.thumbSrc && isSafeUrl(v.thumbSrc)) ? v.thumbSrc : "";
+      const catName = normalizeCategory(v.category);
+      const isGallery = v.sourceType === "gallery" || (!v.ytId && Boolean(v.videoSrc));
 
       const card = document.createElement("article");
-      card.className = "video-card" + (isShort ? " short-card" : "") + (isPinned ? " pinned-video" : "");
+      card.className = "video-card" + (isPinned ? " is-pinned" : "");
 
-      const player = document.createElement("div");
-      player.className = "player-box";
+      const playerWrap = document.createElement("div");
+      playerWrap.className = "player-wrap";
 
-      if (isGallery && isSafeVideoSrc(v.videoSrc)) {
-        const videoEl = document.createElement("video");
-        videoEl.src = v.videoSrc;
-        videoEl.controls = true;
-        videoEl.preload = "metadata";
-        if (customThumb) videoEl.poster = customThumb;
-        player.appendChild(videoEl);
-      } else if (v.ytId) {
-        const ytEmbedSrc = `https://www.youtube.com/embed/${encodeURIComponent(v.ytId)}?autoplay=1&rel=0`;
-        const defaultYtThumb = `https://img.youtube.com/vi/${encodeURIComponent(v.ytId)}/hqdefault.jpg`;
-        const posterUrl = customThumb || defaultYtThumb;
+      function mountPlayer() {
+        playerWrap.innerHTML = "";
+        if (isGallery) {
+          if (isSafeVideoSrc(v.videoSrc)) {
+            const vid = document.createElement("video");
+            vid.src = v.videoSrc;
+            vid.controls = true;
+            vid.autoplay = true;
+            vid.playsInline = true;
+            if (v.thumbSrc && isSafeUrl(v.thumbSrc)) vid.poster = v.thumbSrc;
+            playerWrap.appendChild(vid);
+          } else {
+            playerWrap.innerHTML = `<div style="color:#fff;padding:16px;font-size:0.85rem;">Invalid video source.</div>`;
+          }
+        } else {
+          const iframe = document.createElement("iframe");
+          iframe.src = `https://www.youtube.com/embed/${encodeURIComponent(v.ytId)}?autoplay=1&rel=0`;
+          iframe.title = v.title || "Video";
+          iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+          iframe.allowFullscreen = true;
+          playerWrap.appendChild(iframe);
+        }
+      }
 
-        const overlay = document.createElement("div");
-        overlay.className = "thumb-overlay";
-        overlay.title = "Play video";
+      const customThumb = (v.thumbSrc && isSafeUrl(v.thumbSrc)) ? v.thumbSrc : "";
+      const ytThumb = (!isGallery && v.ytId) ? `https://i.ytimg.com/vi/${encodeURIComponent(v.ytId)}/hqdefault.jpg` : "";
+      const posterUrl = customThumb || ytThumb;
+
+      if (posterUrl) {
+        const posterBtn = document.createElement("button");
+        posterBtn.type = "button";
+        posterBtn.className = "thumb-poster";
+        posterBtn.setAttribute("aria-label", "Play " + (v.title || "Video"));
 
         const img = document.createElement("img");
         img.src = posterUrl;
         img.alt = v.title || "Video thumbnail";
+        img.loading = "lazy";
+        img.onerror = () => {
+          if (!isGallery && v.ytId && img.src !== `https://i.ytimg.com/vi/${encodeURIComponent(v.ytId)}/mqdefault.jpg`) {
+            img.src = `https://i.ytimg.com/vi/${encodeURIComponent(v.ytId)}/mqdefault.jpg`;
+          } else {
+            mountPlayer();
+          }
+        };
 
-        const playBadge = document.createElement("div");
-        playBadge.className = "thumb-play-badge";
-        playBadge.textContent = "▶";
+        const overlay = document.createElement("div");
+        overlay.className = "play-overlay";
+        overlay.innerHTML = `<div class="play-circle">&#9654;</div>`;
 
-        overlay.appendChild(img);
-        overlay.appendChild(playBadge);
-
-        overlay.addEventListener("click", () => {
-          const iframe = document.createElement("iframe");
-          iframe.src = ytEmbedSrc;
-          iframe.title = v.title || "Media";
-          iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
-          iframe.allowFullscreen = true;
-          player.innerHTML = "";
-          player.appendChild(iframe);
-        });
-
-        player.appendChild(overlay);
+        posterBtn.appendChild(img);
+        posterBtn.appendChild(overlay);
+        posterBtn.addEventListener("click", mountPlayer);
+        playerWrap.appendChild(posterBtn);
+      } else {
+        mountPlayer();
       }
-
-      card.appendChild(player);
 
       const body = document.createElement("div");
       body.className = "video-body";
 
-      const top = document.createElement("div");
-      top.className = "video-top";
+      const tagsRow = document.createElement("div");
+      tagsRow.className = "card-tags-row";
 
-      const titleWrap = document.createElement("div");
-      titleWrap.className = "video-title-wrap";
+      const leftTags = document.createElement("div");
+      leftTags.style.display = "flex";
+      leftTags.style.gap = "6px";
+      leftTags.style.flexWrap = "wrap";
 
-      if (isPinned) {
-        const pinBadge = document.createElement("span");
-        pinBadge.className = "badge pinned-tag";
-        pinBadge.textContent = "📌 Pinned";
-        titleWrap.appendChild(pinBadge);
-      }
+      const badge = document.createElement("span");
+      badge.className = "badge";
+      badge.textContent = isShort ? "Short (9:16)" : "Video (16:9)";
 
       const catBadge = document.createElement("span");
-      catBadge.className = "badge " + (categoryName === "Home" ? "cat-home" : "cat-tag");
-      catBadge.textContent = categoryName;
-      titleWrap.appendChild(catBadge);
+      catBadge.className = "cat-badge";
+      catBadge.textContent = catName;
 
-      const title = document.createElement("h3");
-      title.className = "video-title";
-      title.textContent = v.title || "Untitled";
-      titleWrap.appendChild(title);
-      top.appendChild(titleWrap);
+      leftTags.appendChild(badge);
+      leftTags.appendChild(catBadge);
+      tagsRow.appendChild(leftTags);
 
-      if (isAdmin) {
-        const adminActions = document.createElement("div");
-        adminActions.className = "video-admin-actions";
-
-        const editVidBtn = document.createElement("button");
-        editVidBtn.type = "button";
-        editVidBtn.className = "btn btn-outline";
-        editVidBtn.style.padding = "5px 9px";
-        editVidBtn.style.fontSize = "0.78rem";
-        editVidBtn.textContent = "Edit";
-        editVidBtn.addEventListener("click", () => openEditMediaModal(v));
-
-        const pinVidBtn = document.createElement("button");
-        pinVidBtn.type = "button";
-        pinVidBtn.className = "btn btn-pin" + (isPinned ? " pinned" : "");
-        pinVidBtn.textContent = isPinned ? "Unpin" : "Pin";
-        pinVidBtn.addEventListener("click", async () => {
-          try {
-            const nextPinned = !isPinned;
-            if (nextPinned) {
-              for (const other of sameTypeList) {
-                if (other.id !== v.id && other.pinned) {
-                  await updateDoc(doc(db, "public_videos", other.id), { pinned: false });
-                }
-              }
-            }
-            await updateDoc(doc(db, "public_videos", v.id), { pinned: nextPinned });
-          } catch (err) { alert("Video pin failed: " + err.message); }
-        });
-
-        const delVid = document.createElement("button");
-        delVid.type = "button";
-        delVid.className = "btn btn-danger";
-        delVid.textContent = "Delete";
-        delVid.addEventListener("click", async () => {
-          if (!confirm("Delete this item?")) return;
-          try { await deleteDoc(doc(db, "public_videos", v.id)); }
-          catch (err) { alert("Delete failed: " + err.message); }
-        });
-
-        adminActions.appendChild(editVidBtn);
-        adminActions.appendChild(pinVidBtn);
-        adminActions.appendChild(delVid);
-        top.appendChild(adminActions);
+      if (isPinned) {
+        const pTag = document.createElement("span");
+        pTag.className = "pinned-tag";
+        pTag.textContent = "📌 Pinned";
+        tagsRow.appendChild(pTag);
       }
 
-      body.appendChild(top);
+      const titleEl = document.createElement("div");
+      titleEl.className = "video-title";
+      titleEl.textContent = v.title || "Untitled";
+
+      body.appendChild(tagsRow);
+      body.appendChild(titleEl);
 
       if (v.description) {
-        const desc = document.createElement("p");
-        desc.className = "video-desc";
-        desc.textContent = v.description;
-        body.appendChild(desc);
+        const descEl = document.createElement("div");
+        descEl.className = "video-desc";
+        descEl.textContent = v.description;
+        body.appendChild(descEl);
       }
 
       const actionBar = document.createElement("div");
       actionBar.className = "action-bar";
 
+      let likesCount = Number(v.likes || 0);
       const likeBtn = document.createElement("button");
       likeBtn.type = "button";
-      likeBtn.className = "btn btn-outline" + (isLiked ? " btn-liked" : "");
-      likeBtn.textContent = `Like (${Number(v.likes || 0)})`;
-
-      const commentBtn = document.createElement("button");
-      commentBtn.type = "button";
-      commentBtn.className = "btn btn-outline";
-      commentBtn.textContent = "Comments (0)";
-
-      const shareBtn = document.createElement("button");
-      shareBtn.type = "button";
-      shareBtn.className = "btn btn-outline";
-      shareBtn.textContent = "Share";
-      shareBtn.addEventListener("click", async () => {
-        const link = v.ytId ? `https://youtu.be/${encodeURIComponent(v.ytId)}` : window.location.href;
-        try {
-          await navigator.clipboard.writeText(link);
-          shareBtn.textContent = "Copied!";
-          setTimeout(() => { shareBtn.textContent = "Share"; }, 1200);
-        } catch { alert(link); }
-      });
-
-      const cBox = document.createElement("div");
-      cBox.className = "comments-box";
-      commentBtn.addEventListener("click", () => cBox.classList.toggle("open"));
+      function syncLikeBtn() {
+        const liked = currentUser ? getLikedSet().has(v.id) : false;
+        likeBtn.className = "btn btn-outline" + (liked ? " btn-liked" : "");
+        likeBtn.textContent = `Like (${likesCount})`;
+      }
+      syncLikeBtn();
 
       likeBtn.addEventListener("click", async () => {
+        if (!requireSignedIn("like videos or shorts")) return;
         const nowLiked = !getLikedSet().has(v.id);
         setLikedId(v.id, nowLiked);
+        likesCount = Math.max(0, likesCount + (nowLiked ? 1 : -1));
+        syncLikeBtn();
         likeBtn.disabled = true;
         try {
           await updateDoc(doc(db, "public_videos", v.id), { likes: increment(nowLiked ? 1 : -1) });
         } catch (err) {
           setLikedId(v.id, !nowLiked);
-          alert("Like error: " + err.message);
+          likesCount = Math.max(0, likesCount + (nowLiked ? -1 : 1));
+          syncLikeBtn();
+          alert("Could not update like: " + err.message);
         } finally {
           likeBtn.disabled = false;
         }
       });
 
+      const commentBtn = document.createElement("button");
+      commentBtn.type = "button";
+      commentBtn.className = "btn btn-outline";
+      commentBtn.textContent = "Comments";
+
       actionBar.appendChild(likeBtn);
       actionBar.appendChild(commentBtn);
-      actionBar.appendChild(shareBtn);
-      body.appendChild(actionBar);
 
-      const pinnedBox = document.createElement("div");
-      pinnedBox.className = "pinned-banner";
-      cBox.appendChild(pinnedBox);
+      if (isAdmin) {
+        const pinBtn = document.createElement("button");
+        pinBtn.type = "button";
+        pinBtn.className = "btn btn-pin" + (isPinned ? " pinned" : "");
+        pinBtn.textContent = isPinned ? "Unpin" : "Pin";
+        pinBtn.addEventListener("click", async () => {
+          try { await updateDoc(doc(db, "public_videos", v.id), { pinned: !isPinned }); }
+          catch (err) { alert("Pin failed: " + err.message); }
+        });
+
+        const editBtn = document.createElement("button");
+        editBtn.type = "button";
+        editBtn.className = "btn btn-outline";
+        editBtn.textContent = "Edit";
+        editBtn.addEventListener("click", () => openEditMediaModal(v));
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "btn btn-danger";
+        delBtn.textContent = "Delete";
+        delBtn.addEventListener("click", async () => {
+          if (!confirm("Delete this item?")) return;
+          try { await deleteDoc(doc(db, "public_videos", v.id)); }
+          catch (err) { alert("Delete failed: " + err.message); }
+        });
+
+        actionBar.appendChild(pinBtn);
+        actionBar.appendChild(editBtn);
+        actionBar.appendChild(delBtn);
+      }
+
+      const commentsSection = document.createElement("div");
+      commentsSection.className = "comments-section";
 
       if (!currentUser) {
-        const lockDiv = document.createElement("div");
-        lockDiv.className = "auth-lock-box";
-        lockDiv.innerHTML = `<span>Sign in to post a comment saved to your account.</span><button type="button" class="btn btn-primary" data-open-auth="1">Sign In</button>`;
-        cBox.appendChild(lockDiv);
+        const lockBox = document.createElement("div");
+        lockBox.className = "auth-lock-box";
+        lockBox.innerHTML = `<span>Sign in to post comments.</span><button type="button" class="btn btn-primary" data-open-auth="1">Sign In</button>`;
+        commentsSection.appendChild(lockBox);
       }
+
+      const pinnedBanner = document.createElement("div");
+      pinnedBanner.className = "pinned-banner";
+      pinnedBanner.innerHTML = `<span class="pinned-label">Pinned Comment</span><strong></strong><div style="font-size:0.84rem;"></div>`;
 
       const cForm = document.createElement("form");
       cForm.className = "comment-form";
+      const cInput = document.createElement("input");
+      cInput.type = "text";
+      cInput.placeholder = currentUser ? "Write a comment (no links or profanity)..." : "Sign in to comment...";
+      cInput.disabled = !currentUser || isCurrentUserMuted();
+      cInput.maxLength = 500;
+      cInput.required = true;
 
-      const cIn = document.createElement("input");
-      cIn.type = "text";
-      cIn.placeholder = currentUser ? "Write a comment (no links or profanity)..." : "Sign in to post a comment...";
-      cIn.maxLength = 600;
-      cIn.disabled = !currentUser;
-      cIn.required = true;
+      const cSubmit = document.createElement("button");
+      cSubmit.type = "submit";
+      cSubmit.className = "btn btn-primary";
+      cSubmit.textContent = "Post";
+      cSubmit.disabled = !currentUser || isCurrentUserMuted();
 
-      const cBtn = document.createElement("button");
-      cBtn.type = "submit";
-      cBtn.className = "btn btn-primary";
-      cBtn.textContent = "Post";
-      cBtn.disabled = !currentUser;
-
-      cForm.appendChild(cIn);
-      cForm.appendChild(cBtn);
+      cForm.appendChild(cInput);
+      cForm.appendChild(cSubmit);
 
       const cList = document.createElement("div");
       cList.className = "comments-list";
 
-      cForm.addEventListener("submit", async (ev) => {
-        ev.preventDefault();
+      commentsSection.appendChild(pinnedBanner);
+      commentsSection.appendChild(cForm);
+      commentsSection.appendChild(cList);
+
+      commentBtn.addEventListener("click", () => {
+        const isOpen = commentsSection.classList.toggle("open");
+        if (isOpen && !commentUnsubs.has(v.id)) {
+          const q = query(collection(db, "public_videos", v.id, "comments"), orderBy("createdAt", "desc"));
+          const unsub = onSnapshot(q, (snap) => {
+            cList.innerHTML = "";
+            const rows = [];
+            snap.forEach((d) => rows.push({ id: d.id, ...d.data() }));
+            commentBtn.textContent = `Comments (${rows.length})`;
+
+            const pinnedRow = rows.find((r) => Boolean(r.pinned));
+            if (pinnedRow) {
+              pinnedBanner.classList.add("show");
+              pinnedBanner.querySelector("strong").textContent = pinnedRow.authorName || "User";
+              pinnedBanner.querySelector("div").textContent = pinnedRow.text || "";
+            } else {
+              pinnedBanner.classList.remove("show");
+            }
+
+            rows.sort((a, b) => Number(Boolean(b.pinned)) - Number(Boolean(a.pinned)));
+
+            if (!rows.length) {
+              cList.innerHTML = `<div style="color:var(--muted);font-size:0.8rem;">No comments yet.</div>`;
+              return;
+            }
+
+            rows.forEach((c) => {
+              const item = document.createElement("div");
+              item.className = "comment-item" + (c.pinned ? " is-pinned" : "");
+              item.appendChild(makeAvatar(c.authorName, c.authorDp));
+
+              const main = document.createElement("div");
+              main.className = "comment-main";
+              const meta = document.createElement("div");
+              meta.className = "comment-meta";
+
+              const author = document.createElement("span");
+              author.className = "comment-author";
+              author.textContent = (c.pinned ? "📌 " : "") + (c.authorName || "User");
+
+              const right = document.createElement("div");
+              right.style.display = "flex";
+              right.style.alignItems = "center";
+              right.style.gap = "4px";
+
+              const tEl = document.createElement("span");
+              tEl.className = "comment-time";
+              tEl.textContent = formatTime(c.createdAt);
+              right.appendChild(tEl);
+
+              if (isAdmin) {
+                const pBtn = document.createElement("button");
+                pBtn.type = "button";
+                pBtn.className = "btn btn-pin" + (c.pinned ? " pinned" : "");
+                pBtn.style.padding = "2px 6px";
+                pBtn.style.fontSize = "0.7rem";
+                pBtn.textContent = c.pinned ? "Unpin" : "Pin";
+                pBtn.addEventListener("click", async () => {
+                  try {
+                    const nextP = !Boolean(c.pinned);
+                    if (nextP) {
+                      for (const other of rows) {
+                        if (other.id !== c.id && other.pinned) {
+                          await updateDoc(doc(db, "public_videos", v.id, "comments", other.id), { pinned: false });
+                        }
+                      }
+                    }
+                    await updateDoc(doc(db, "public_videos", v.id, "comments", c.id), { pinned: nextP });
+                  } catch (err) { alert("Pin failed: " + err.message); }
+                });
+                right.appendChild(pBtn);
+
+                const muteKey = getMuteKeyFromItem(c);
+                if (muteKey) {
+                  const isMuted = mutedMap.has(muteKey);
+                  const mBtn = document.createElement("button");
+                  mBtn.type = "button";
+                  mBtn.className = "btn btn-warn";
+                  mBtn.style.padding = "2px 6px";
+                  mBtn.style.fontSize = "0.7rem";
+                  mBtn.textContent = isMuted ? "Unmute" : "Mute";
+                  mBtn.addEventListener("click", () => toggleMuteUser(muteKey, c.authorName || "User", c.senderId || ""));
+                  right.appendChild(mBtn);
+                }
+
+                const dBtn = document.createElement("button");
+                dBtn.type = "button";
+                dBtn.className = "btn btn-danger";
+                dBtn.style.padding = "2px 6px";
+                dBtn.style.fontSize = "0.7rem";
+                dBtn.textContent = "Del";
+                dBtn.addEventListener("click", async () => {
+                  try { await deleteDoc(doc(db, "public_videos", v.id, "comments", c.id)); }
+                  catch (err) { alert("Delete failed: " + err.message); }
+                });
+                right.appendChild(dBtn);
+              }
+
+              meta.appendChild(author);
+              meta.appendChild(right);
+
+              const txt = document.createElement("div");
+              txt.className = "comment-text";
+              txt.textContent = c.text || "";
+
+              main.appendChild(meta);
+              main.appendChild(txt);
+              item.appendChild(main);
+              cList.appendChild(item);
+            });
+          });
+          commentUnsubs.set(v.id, unsub);
+        }
+      });
+
+      cForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
         if (!requireSignedIn("post comments")) return;
         if (blockIfMuted()) return;
-        const text = cIn.value.trim();
+        const text = cInput.value.trim();
         if (!text || !validateUserText(text, "Comment")) return;
-
-        cBtn.disabled = true;
+        cSubmit.disabled = true;
         try {
           await addDoc(collection(db, "public_videos", v.id, "comments"), {
             senderId: getAccountSenderId(),
@@ -3678,104 +3662,113 @@
             pinned: false,
             createdAt: serverTimestamp()
           });
-          cIn.value = "";
-          cBox.classList.add("open");
+          cInput.value = "";
+          commentsSection.classList.add("open");
         } catch (err) {
-          alert("Failed to post comment: " + err.message);
+          alert("Comment failed: " + err.message);
         } finally {
-          cBtn.disabled = !currentUser;
+          cSubmit.disabled = !currentUser || isCurrentUserMuted();
         }
       });
 
-      cBox.appendChild(cForm);
-      cBox.appendChild(cList);
-      body.appendChild(cBox);
+      body.appendChild(actionBar);
+      body.appendChild(commentsSection);
+      card.appendChild(playerWrap);
       card.appendChild(body);
-
-      subscribeComments(v.id, cList, commentBtn, pinnedBox);
       return card;
     }
 
-    function sortHomeFirst(items) {
-      return [...items].sort((a, b) => {
-        const aHome = normalizeCategory(a.category) === "Home" ? 1 : 0;
-        const bHome = normalizeCategory(b.category) === "Home" ? 1 : 0;
-        if (bHome !== aHome) return bHome - aHome;
-        return Number(Boolean(b.pinned)) - Number(Boolean(a.pinned));
-      });
+    function compareByPinnedThenNewest(a, b) {
+      const pinDiff = Number(Boolean(b.pinned)) - Number(Boolean(a.pinned));
+      if (pinDiff !== 0) return pinDiff;
+      const aSec = a.createdAt && a.createdAt.seconds ? a.createdAt.seconds : 0;
+      const bSec = b.createdAt && b.createdAt.seconds ? b.createdAt.seconds : 0;
+      return bSec - aSec;
     }
 
     function renderMediaLists() {
-      clearCommentListeners();
+      commentUnsubs.forEach((u) => u());
+      commentUnsubs.clear();
       renderCategoryFilterBars();
 
-      const videosAll = sortHomeFirst(allMedia.filter((m) => (m.mediaType || "video") === "video"));
-      const shortsAll = sortHomeFirst(allMedia.filter((m) => m.mediaType === "short"));
+      const videosAll = allMedia.filter((m) => m.mediaType !== "short").sort(compareByPinnedThenNewest);
+      const shortsAll = allMedia.filter((m) => m.mediaType === "short").sort(compareByPinnedThenNewest);
 
       document.getElementById("homeVideoCount").textContent = String(videosAll.length);
       document.getElementById("homeShortCount").textContent = String(shortsAll.length);
 
-      const fGrid = document.getElementById("homeFeaturedGrid");
-      const fEmpty = document.getElementById("homeEmptyFeatured");
-      fGrid.innerHTML = "";
-      const featured = videosAll.slice(0, 6);
-      fEmpty.style.display = featured.length ? "none" : "block";
-      featured.forEach((v) => fGrid.appendChild(buildCard(v, false, videosAll)));
+      const homeGrid = document.getElementById("homeFeaturedGrid");
+      const homeEmpty = document.getElementById("homeEmptyFeatured");
+      homeGrid.innerHTML = "";
+      const homeFirstVideos = [
+        ...videosAll.filter((v) => normalizeCategory(v.category) === "Home"),
+        ...videosAll.filter((v) => normalizeCategory(v.category) !== "Home")
+      ].slice(0, 6);
 
-      const vTerm = document.getElementById("searchVideosInput").value.trim().toLowerCase();
-      const sTerm = document.getElementById("searchShortsInput").value.trim().toLowerCase();
+      if (!homeFirstVideos.length) {
+        homeEmpty.style.display = "block";
+      } else {
+        homeEmpty.style.display = "none";
+        homeFirstVideos.forEach((v) => homeGrid.appendChild(createMediaCard(v)));
+      }
 
-      const videos = videosAll.filter((m) => {
-        const cat = normalizeCategory(m.category);
-        if (selectedVideoCategory !== "All" && cat !== selectedVideoCategory) return false;
-        if (onlyPinnedVideos && !m.pinned) return false;
-        return (m.title || "").toLowerCase().includes(vTerm) ||
-               (m.description || "").toLowerCase().includes(vTerm) ||
-               cat.toLowerCase().includes(vTerm);
-      });
-
-      const shorts = shortsAll.filter((m) => {
-        const cat = normalizeCategory(m.category);
-        if (selectedShortCategory !== "All" && cat !== selectedShortCategory) return false;
-        if (onlyPinnedShorts && !m.pinned) return false;
-        return (m.title || "").toLowerCase().includes(sTerm) ||
-               (m.description || "").toLowerCase().includes(sTerm) ||
-               cat.toLowerCase().includes(sTerm);
-      });
-
+      const vQuery = (document.getElementById("searchVideosInput").value || "").trim().toLowerCase();
       const vGrid = document.getElementById("videosGrid");
       const vEmpty = document.getElementById("emptyVideos");
       vGrid.innerHTML = "";
-      vEmpty.style.display = videos.length ? "none" : "block";
-      videos.forEach((v) => vGrid.appendChild(buildCard(v, false, videosAll)));
+      const filteredVideos = videosAll.filter((v) => {
+        if (onlyPinnedVideos && !v.pinned) return false;
+        if (selectedVideoCategory !== "All" && normalizeCategory(v.category) !== selectedVideoCategory) return false;
+        if (!vQuery) return true;
+        return (v.title || "").toLowerCase().includes(vQuery) ||
+               (v.description || "").toLowerCase().includes(vQuery) ||
+               normalizeCategory(v.category).toLowerCase().includes(vQuery);
+      });
+      vEmpty.style.display = filteredVideos.length ? "none" : "block";
+      filteredVideos.forEach((v) => vGrid.appendChild(createMediaCard(v)));
 
+      const sQuery = (document.getElementById("searchShortsInput").value || "").trim().toLowerCase();
       const sGrid = document.getElementById("shortsGrid");
       const sEmpty = document.getElementById("emptyShorts");
       sGrid.innerHTML = "";
-      sEmpty.style.display = shorts.length ? "none" : "block";
-      shorts.forEach((s) => sGrid.appendChild(buildCard(s, true, shortsAll)));
+      const filteredShorts = shortsAll.filter((s) => {
+        if (onlyPinnedShorts && !s.pinned) return false;
+        if (selectedShortCategory !== "All" && normalizeCategory(s.category) !== selectedShortCategory) return false;
+        if (!sQuery) return true;
+        return (s.title || "").toLowerCase().includes(sQuery) ||
+               (s.description || "").toLowerCase().includes(sQuery) ||
+               normalizeCategory(s.category).toLowerCase().includes(sQuery);
+      });
+      sEmpty.style.display = filteredShorts.length ? "none" : "block";
+      filteredShorts.forEach((s) => sGrid.appendChild(createMediaCard(s)));
     }
+
+    document.getElementById("searchVideosInput").addEventListener("input", renderMediaLists);
+    document.getElementById("searchShortsInput").addEventListener("input", renderMediaLists);
 
     document.getElementById("filterPinnedVideosBtn").addEventListener("click", (e) => {
       onlyPinnedVideos = !onlyPinnedVideos;
-      e.currentTarget.classList.toggle("btn-active-filter", onlyPinnedVideos);
+      e.currentTarget.classList.toggle("btn-liked", onlyPinnedVideos);
       renderMediaLists();
     });
 
     document.getElementById("filterPinnedShortsBtn").addEventListener("click", (e) => {
       onlyPinnedShorts = !onlyPinnedShorts;
-      e.currentTarget.classList.toggle("btn-active-filter", onlyPinnedShorts);
+      e.currentTarget.classList.toggle("btn-liked", onlyPinnedShorts);
       renderMediaLists();
     });
-
-    document.getElementById("searchVideosInput").addEventListener("input", renderMediaLists);
-    document.getElementById("searchShortsInput").addEventListener("input", renderMediaLists);
 
     onSnapshot(query(collection(db, "public_videos"), orderBy("createdAt", "desc")), (snap) => {
       allMedia = [];
       snap.forEach((d) => allMedia.push({ id: d.id, ...d.data() }));
       renderMediaLists();
-    }, () => {});
+    }, (err) => {
+      document.getElementById("homeEmptyFeatured").style.display = "block";
+      document.getElementById("homeEmptyFeatured").textContent = "Error loading media: " + err.message;
+    });
+
+    renderCourseSidebar();
+    renderCourseReader();
   </script>
 </body>
 </html>
