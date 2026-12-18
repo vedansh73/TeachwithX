@@ -111,12 +111,12 @@
     .btn {
       border: 1px solid transparent; border-radius: 10px;
       padding: 8px 13px; font-size: 0.84rem; font-weight: 600;
-      cursor: pointer; transition: 0.15s; display: inline-flex;
+      cursor: pointer; transition: 0.18s ease; display: inline-flex;
       align-items: center; justify-content: center; gap: 6px;
       text-decoration: none;
     }
     .btn-primary { background: var(--primary); color: #fff; }
-    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-primary:hover { background: var(--primary-hover); transform: translateY(-1px); }
     .btn-outline { background: var(--surface); color: var(--text); border-color: var(--border); }
     .btn-outline:hover { background: #f1f5f9; }
     .btn-danger { background: #fef2f2; color: var(--danger); border-color: #fecaca; }
@@ -126,7 +126,10 @@
     .btn-success { background: #ecfdf5; color: var(--success); border-color: #a7f3d0; }
     .btn-success:hover { background: #d1fae5; }
     .btn-liked { background: var(--primary-soft); color: var(--primary); border-color: #c4b5fd; }
-    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-heart { background: #fff1f2; color: #e11d48; border-color: #fecdd3; }
+    .btn-heart:hover { background: #ffe4e6; }
+    .btn-heart.given { background: #e11d48; color: #fff; border-color: #e11d48; }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
 
     .btn-pin { background: #f8fafc; color: #475569; border-color: #cbd5e1; }
     .btn-pin.pinned { background: #fef3c7; color: #b45309; border-color: #fcd34d; }
@@ -137,11 +140,181 @@
     }
 
     .page-view { display: none; }
-    .page-view.active { display: block; animation: fadeIn 0.2s ease; }
+    .page-view.active { display: block; animation: fadeIn 0.25s ease; }
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
+      from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
+
+    /* ============ ANIMATED EYE-CATCHING HOME PAGE ============ */
+    @keyframes auroraShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    @keyframes floatOrb {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(18px, -16px) scale(1.06); }
+      66% { transform: translate(-12px, 14px) scale(0.95); }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes textShimmer {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .hero-card {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(125deg, #1e1b4b, #4c1d95, #6d28d9, #0f172a, #3b0764);
+      background-size: 320% 320%;
+      animation: auroraShift 12s ease infinite, fadeUp 0.55s ease both;
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 22px;
+      padding: 36px 32px;
+      box-shadow: 0 20px 50px rgba(76, 29, 149, 0.25);
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 28px;
+      align-items: center;
+      margin-bottom: 32px;
+    }
+
+    .hero-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(48px);
+      pointer-events: none;
+      opacity: 0.45;
+      animation: floatOrb 9s ease-in-out infinite;
+    }
+    .hero-orb.orb-1 {
+      width: 240px; height: 240px;
+      top: -70px; right: -40px;
+      background: radial-gradient(circle, #c084fc, transparent 70%);
+    }
+    .hero-orb.orb-2 {
+      width: 220px; height: 220px;
+      bottom: -80px; left: 10%;
+      background: radial-gradient(circle, #38bdf8, transparent 70%);
+      animation-delay: -3.5s;
+    }
+    .hero-orb.orb-3 {
+      width: 160px; height: 160px;
+      top: 40%; right: 32%;
+      background: radial-gradient(circle, #f472b6, transparent 70%);
+      animation-delay: -6s;
+    }
+
+    .hero-content, .hero-stats { position: relative; z-index: 2; }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(10px);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: #ede9fe;
+      margin-bottom: 14px;
+      animation: fadeUp 0.55s ease 0.08s both;
+    }
+    .hero-pill-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: #4ade80;
+      box-shadow: 0 0 10px #4ade80;
+      animation: pulseLive 1.4s infinite;
+    }
+
+    .hero-card h1 {
+      font-size: clamp(1.85rem, 3.4vw, 2.75rem);
+      line-height: 1.16;
+      margin-bottom: 12px;
+      font-weight: 900;
+      letter-spacing: -0.025em;
+      background: linear-gradient(90deg, #ffffff, #e9d5ff, #7dd3fc, #f5d0fe, #ffffff);
+      background-size: 240% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: textShimmer 7s linear infinite, fadeUp 0.6s ease 0.14s both;
+    }
+
+    .hero-card p {
+      color: rgba(241, 245, 249, 0.88);
+      font-size: 0.98rem;
+      margin-bottom: 22px;
+      max-width: 560px;
+      animation: fadeUp 0.6s ease 0.22s both;
+    }
+
+    .hero-actions {
+      display: flex; gap: 10px; flex-wrap: wrap;
+      animation: fadeUp 0.6s ease 0.3s both;
+    }
+    .hero-card .btn-outline {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.28);
+      backdrop-filter: blur(8px);
+    }
+    .hero-card .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.22);
+      transform: translateY(-2px);
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .stat-box {
+      background: rgba(255, 255, 255, 0.11);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 16px;
+      padding: 18px 12px;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.22);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+      animation: fadeUp 0.65s ease both;
+    }
+    .stat-box:nth-child(1) { animation-delay: 0.2s; }
+    .stat-box:nth-child(2) { animation-delay: 0.32s; }
+    .stat-box:nth-child(3) { animation-delay: 0.44s; }
+    .stat-box:hover {
+      transform: translateY(-6px) scale(1.03);
+      background: rgba(255, 255, 255, 0.18);
+      box-shadow: 0 14px 32px rgba(192, 132, 252, 0.35);
+    }
+    .stat-num {
+      font-size: 1.7rem; font-weight: 900;
+      color: #ffffff; display: block;
+      text-shadow: 0 2px 12px rgba(192, 132, 252, 0.6);
+    }
+    .stat-label {
+      font-size: 0.78rem; color: #e2e8f0; font-weight: 600;
+    }
+
+    #homeFeaturedGrid .video-card {
+      animation: fadeUp 0.55s ease both;
+    }
+    #homeFeaturedGrid .video-card:nth-child(1) { animation-delay: 0.06s; }
+    #homeFeaturedGrid .video-card:nth-child(2) { animation-delay: 0.12s; }
+    #homeFeaturedGrid .video-card:nth-child(3) { animation-delay: 0.18s; }
+    #homeFeaturedGrid .video-card:nth-child(4) { animation-delay: 0.24s; }
+    #homeFeaturedGrid .video-card:nth-child(5) { animation-delay: 0.30s; }
+    #homeFeaturedGrid .video-card:nth-child(6) { animation-delay: 0.36s; }
 
     .admin-panel {
       display: none; background: var(--surface);
@@ -177,33 +350,13 @@
       box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.12);
     }
 
-    .hero-card {
-      background: linear-gradient(135deg, #ffffff 0%, #f5f3ff 100%);
-      border: 1px solid var(--border); border-radius: 18px;
-      padding: 28px; box-shadow: var(--shadow);
-      display: grid; grid-template-columns: 1.4fr 1fr;
-      gap: 24px; align-items: center; margin-bottom: 28px;
-    }
-    .hero-card h1 { font-size: clamp(1.6rem, 3vw, 2.3rem); line-height: 1.2; margin-bottom: 10px; }
-    .hero-card p { color: var(--muted); font-size: 0.96rem; margin-bottom: 18px; }
-    .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
-
-    .hero-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-    .stat-box {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 12px; padding: 14px; text-align: center;
-      box-shadow: var(--shadow-sm);
-    }
-    .stat-num { font-size: 1.4rem; font-weight: 800; color: var(--primary); display: block; }
-    .stat-label { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
-
     .section-head {
       display: flex; align-items: center; justify-content: space-between;
       gap: 12px; margin-bottom: 14px; flex-wrap: wrap;
     }
     .section-head h2 { font-size: 1.3rem; }
     .filter-controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-    .search-input { max-width: 240px; }
+    .search-input { max-width: 260px; }
 
     .category-filter-bar {
       display: flex; gap: 6px; flex-wrap: wrap;
@@ -232,10 +385,16 @@
       background: var(--surface); border: 1px solid var(--border);
       border-radius: var(--radius); overflow: hidden;
       box-shadow: var(--shadow); display: flex; flex-direction: column;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .video-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(124, 58, 237, 0.45);
+      box-shadow: 0 16px 34px rgba(124, 58, 237, 0.14);
     }
     .video-card.is-pinned { border-color: #f59e0b; box-shadow: 0 8px 24px rgba(245, 158, 11, 0.14); }
 
-    .player-wrap { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; }
+    .player-wrap { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; overflow: hidden; }
     .shorts-grid .player-wrap { aspect-ratio: 9 / 16; max-height: 430px; }
     .player-wrap iframe,
     .player-wrap video {
@@ -248,7 +407,11 @@
       border: none; padding: 0; cursor: pointer; background: #0f172a;
       display: block; overflow: hidden;
     }
-    .thumb-poster img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .thumb-poster img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform 0.4s ease;
+    }
+    .video-card:hover .thumb-poster img { transform: scale(1.06); }
     .play-overlay {
       position: absolute; inset: 0;
       background: radial-gradient(circle, rgba(15, 23, 42, 0.18) 0%, rgba(15, 23, 42, 0.52) 100%);
@@ -259,7 +422,9 @@
       background: rgba(124, 58, 237, 0.92); color: #fff;
       font-size: 1.3rem; display: flex; align-items: center;
       justify-content: center; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+      transition: transform 0.25s ease;
     }
+    .video-card:hover .play-circle { transform: scale(1.1); }
 
     .video-body {
       padding: 14px; display: flex; flex-direction: column;
@@ -319,16 +484,151 @@
     .comment-item { display: flex; gap: 8px; align-items: flex-start; font-size: 0.84rem; }
     .comment-item.is-pinned .comment-main { background: #fffbeb; border-color: #fcd34d; }
 
+    /* ============ AVATAR WITH ADMIN HEART & CLICKABLE PROFILE ============ */
+    .avatar-wrap {
+      position: relative;
+      display: inline-flex;
+      flex-shrink: 0;
+      width: 30px; height: 30px;
+      cursor: pointer;
+    }
+    .avatar-wrap.lg { width: 64px; height: 64px; }
+    .avatar-wrap.xl { width: 84px; height: 84px; }
+
     .avatar-img {
-      width: 28px; height: 28px; border-radius: 50%;
-      object-fit: cover; flex-shrink: 0; border: 1px solid var(--border);
+      width: 100%; height: 100%; border-radius: 50%;
+      object-fit: cover; border: 2px solid var(--border);
+      transition: transform 0.2s ease, border-color 0.2s ease;
     }
     .avatar-fallback {
-      width: 28px; height: 28px; border-radius: 50%;
-      background: var(--primary-soft); color: var(--primary);
-      font-weight: 700; font-size: 0.75rem; display: flex;
-      align-items: center; justify-content: center; flex-shrink: 0;
+      width: 100%; height: 100%; border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary-soft), #ddd6fe);
+      color: var(--primary);
+      font-weight: 800; font-size: 0.8rem; display: flex;
+      align-items: center; justify-content: center;
+      border: 2px solid var(--border);
+      transition: transform 0.2s ease, border-color 0.2s ease;
     }
+    .avatar-wrap.lg .avatar-fallback { font-size: 1.5rem; }
+    .avatar-wrap.xl .avatar-fallback { font-size: 2rem; }
+    .avatar-wrap:hover .avatar-img,
+    .avatar-wrap:hover .avatar-fallback {
+      transform: scale(1.06);
+      border-color: var(--primary);
+    }
+
+    .admin-heart-badge {
+      position: absolute;
+      bottom: -3px;
+      right: -3px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 2px 6px rgba(225, 29, 72, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      line-height: 1;
+      border: 1px solid #fecdd3;
+      animation: heartPop 0.35s ease;
+    }
+    .avatar-wrap.lg .admin-heart-badge {
+      width: 24px; height: 24px; font-size: 13px; bottom: -2px; right: -2px;
+    }
+    .avatar-wrap.xl .admin-heart-badge {
+      width: 28px; height: 28px; font-size: 15px; bottom: 0; right: 0;
+    }
+    @keyframes heartPop {
+      0% { transform: scale(0.4); }
+      70% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+
+    .clickable-author {
+      cursor: pointer;
+      transition: color 0.15s ease;
+    }
+    .clickable-author:hover {
+      color: var(--primary);
+      text-decoration: underline;
+    }
+
+    /* ============ COMMUNITY TAB USER CARDS ============ */
+    .community-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 20px;
+    }
+    .user-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .user-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(124, 58, 237, 0.4);
+      box-shadow: 0 14px 30px rgba(124, 58, 237, 0.12);
+    }
+    .user-card-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .user-card-meta {
+      min-width: 0;
+      flex: 1;
+    }
+    .user-card-name {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .user-card-subs {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-top: 2px;
+    }
+    .user-card-bio {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.45;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      min-height: 58px;
+      max-height: 110px;
+      overflow: hidden;
+      word-break: break-word;
+    }
+    .user-card-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: auto;
+    }
+
+    .word-counter-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .word-counter-row.over { color: var(--danger); }
 
     .comment-main {
       background: var(--surface-2); border-radius: 10px;
@@ -490,6 +790,12 @@
       border-radius: var(--radius); padding: 20px;
       box-shadow: var(--shadow); display: flex;
       flex-direction: column; justify-content: space-between; gap: 12px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .info-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(124, 58, 237, 0.4);
+      box-shadow: 0 14px 30px rgba(124, 58, 237, 0.12);
     }
     .info-card h3 { font-size: 1.08rem; margin-bottom: 6px; }
     .info-card p { color: var(--muted); font-size: 0.9rem; }
@@ -653,6 +959,7 @@
           <button type="button" class="tab-btn" data-page="videos">Videos</button>
           <button type="button" class="tab-btn" data-page="shorts">Short Videos</button>
           <button type="button" class="tab-btn" data-page="courses">Courses</button>
+          <button type="button" class="tab-btn" data-page="community">Community</button>
           <button type="button" class="tab-btn" data-page="security">Security &amp; Software</button>
           <button type="button" class="tab-btn" data-page="contact">Contact</button>
         </nav>
@@ -773,15 +1080,22 @@
     <!-- HOME PAGE -->
     <section class="page-view active" id="page-home">
       <div class="hero-card">
-        <div>
+        <div class="hero-orb orb-1"></div>
+        <div class="hero-orb orb-2"></div>
+        <div class="hero-orb orb-3"></div>
+        <div class="hero-content">
+          <div class="hero-pill">
+            <span class="hero-pill-dot"></span>
+            Welcome to VEDA HUB
+          </div>
           <h1>Learn, Watch &amp; Build with VEDA HUB</h1>
           <p>
-            Sign in with Google, GitHub, or Email to like posts, sync course progress, post comments,
-            ask Q&amp;A questions, and chat—or explore live streams, videos, shorts, and courses.
+            Sign in with Google, GitHub, or Email to like posts, sync course progress, build your profile bio,
+            subscribe to creators, post comments, ask Q&amp;A questions, and chat—or explore live streams, videos, shorts, and courses.
           </p>
           <div class="hero-actions">
             <button type="button" class="btn btn-primary" data-page="courses">Explore Courses</button>
-            <button type="button" class="btn btn-outline" data-page="security">Software &amp; Security</button>
+            <button type="button" class="btn btn-outline" data-page="community">Explore Community</button>
             <button type="button" class="btn btn-outline" data-page="live">Watch Live</button>
             <button type="button" class="btn btn-outline" id="heroSignInBtn">Sign In to Sync Account</button>
           </div>
@@ -918,6 +1232,19 @@
       </div>
     </section>
 
+    <!-- COMMUNITY PAGE (NEW) -->
+    <section class="page-view" id="page-community">
+      <div class="section-head">
+        <h2>Community Members</h2>
+        <div class="filter-controls">
+          <input type="search" class="search-input" id="searchUsersInput" placeholder="Search users by name..." />
+          <button type="button" class="btn btn-primary" id="editMyBioQuickBtn">Edit My Bio</button>
+        </div>
+      </div>
+      <div class="community-grid" id="communityGrid"></div>
+      <div class="empty-state" id="emptyCommunity" style="display:none;">No matching members found.</div>
+    </section>
+
     <!-- SECURITY & SOFTWARE PAGE -->
     <section class="page-view" id="page-security">
       <div class="section-head">
@@ -1009,6 +1336,7 @@
       <div class="footer-links">
         <button type="button" class="btn btn-outline" data-page="home">Home</button>
         <button type="button" class="btn btn-outline" data-page="courses">Courses</button>
+        <button type="button" class="btn btn-outline" data-page="community">Community</button>
         <button type="button" class="btn btn-outline" data-page="security">Security &amp; Software</button>
         <button type="button" class="btn btn-outline" data-page="contact">Contact</button>
         <a href="https://discord.gg/Qrr8HNWqN" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Discord</a>
@@ -1019,7 +1347,7 @@
 
   <!-- USER ACCOUNT SIGN-IN / SIGN-UP / PROFILE MODAL -->
   <div class="modal" id="userAuthModal">
-    <div class="modal-card" style="max-width: 440px;">
+    <div class="modal-card" style="max-width: 460px;">
       <div class="modal-head">
         <h3 id="userAuthModalTitle">Sign In to VEDA HUB</h3>
         <button type="button" class="btn btn-outline" id="closeUserAuthBtn">Close</button>
@@ -1070,11 +1398,44 @@
             <button type="button" class="btn btn-outline file-mini-btn" id="profilePhotoPickBtn">Gallery</button>
           </div>
           <input type="file" id="profilePhotoFile" accept="image/*" style="display:none;" />
-          <button type="submit" class="btn btn-primary">Save Profile to Account</button>
+
+          <div class="field-label">Bio Data (Max 200 words, no links or bad words)</div>
+          <textarea id="profileBioEdit" rows="4" placeholder="Write about yourself (max 200 words, no links or bad words)..."></textarea>
+          <div class="word-counter-row" id="bioWordCounterRow">
+            <span id="bioWordCount">0 / 200 words</span>
+            <span id="bioValidationErr" class="err-inline" style="min-height:auto; text-align:right;"></span>
+          </div>
+
+          <button type="submit" class="btn btn-primary" id="saveProfileSubmitBtn">Save Profile to Account</button>
         </form>
 
         <button type="button" class="btn btn-danger" id="userSignOutBtn" style="padding:10px;">Sign Out</button>
       </div>
+    </div>
+  </div>
+
+  <!-- VIEW USER PROFILE MODAL (CLICK DP ANYWHERE) -->
+  <div class="modal" id="userProfileModal">
+    <div class="modal-card" style="max-width: 440px;">
+      <div class="modal-head">
+        <h3>Member Profile</h3>
+        <button type="button" class="btn btn-outline" id="closeUserProfileBtn">Close</button>
+      </div>
+      <div style="display:flex; flex-direction:column; align-items:center; text-align:center; gap:10px; padding:10px 4px;">
+        <div id="viewProfileAvatarBox"></div>
+        <div style="font-size:1.3rem; font-weight:800;" id="viewProfileName">User</div>
+        <span class="badge" id="viewProfileSubs">0 Subscribers</span>
+        <div id="viewProfileHeartTag" style="display:none; font-size:0.8rem; font-weight:700; color:#e11d48; background:#fff1f2; border:1px solid #fecdd3; padding:3px 10px; border-radius:999px;">
+          ❤️ Liked by Admin
+        </div>
+      </div>
+      <div style="background:var(--surface-2); border:1px solid var(--border); border-radius:12px; padding:14px;">
+        <div class="field-label" style="margin-bottom:6px;">Bio Data</div>
+        <div id="viewProfileBio" style="font-size:0.9rem; color:var(--text); white-space:pre-line; word-break:break-word;">
+          No bio added yet.
+        </div>
+      </div>
+      <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;" id="viewProfileActions"></div>
     </div>
   </div>
 
@@ -1239,7 +1600,7 @@
     } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
     import {
       getFirestore, collection, doc, getDoc, addDoc, setDoc, updateDoc, deleteDoc,
-      onSnapshot, query, orderBy, serverTimestamp, increment
+      onSnapshot, query, orderBy, serverTimestamp, increment, arrayUnion, arrayRemove
     } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
     const ADMIN_UID = "dWCG8hK7BUTD1hcvk3NVqSg7pJA2";
@@ -1247,6 +1608,7 @@
     const MAX_LOGIN_FAILS = 2;
     const LOCK_48H_MS = 48 * 60 * 60 * 1000;
     const LOCK_STORAGE_KEY = "vedahub_admin_48h_lock_v1";
+    const BIO_MAX_WORDS = 200;
 
     const REAL_RELEASE_ZIP_URL = "https://github.com/vedansh73/TeachwithX/releases/download/v1.0.0/VEDA.HUB-1.0.0-win.zip";
 
@@ -1293,7 +1655,7 @@
     function containsLink(text) {
       const raw = String(text || "");
       return /(?:https?:\/\/|www\.|discord\.gg\/|t\.me\/|youtu\.be\/|youtube\.com\/|bit\.ly\/|tinyurl\.com\/)/i.test(raw) ||
-             / [a-z0-9-]+(?:\.[a-z0-9-]+)+ /i.test(raw);
+             /\b[a-z0-9-]+(?:\.[a-z0-9-]+)+\b/i.test(raw);
     }
 
     function containsBadWord(text) {
@@ -1305,6 +1667,12 @@
         if (bad.length <= 2) return words.includes(bad);
         return words.includes(bad) || compact.includes(bad);
       });
+    }
+
+    function countWords(text) {
+      const trimmed = String(text || "").trim();
+      if (!trimmed) return 0;
+      return trimmed.split(/\s+/).filter(Boolean).length;
     }
 
     function validateUserText(text, fieldLabel = "Message") {
@@ -1376,10 +1744,11 @@
     });
 
     let currentUser = null;
-    let userProfile = { name: "", dp: "", email: "" };
+    let userProfile = { name: "", dp: "", email: "", bio: "" };
     let accountCompletedLessons = new Set();
     let isAdmin = false;
     let allMedia = [];
+    let allUsersMap = new Map();
     let firestoreSoftware = [];
     let mutedMap = new Map();
     const commentUnsubs = new Map();
@@ -1389,6 +1758,7 @@
     let selectedVideoCategory = "All";
     let selectedShortCategory = "All";
     let authMode = "signin";
+    let activeViewedProfileUid = null;
 
     function requireSignedIn(actionLabel = "use this feature") {
       if (!currentUser) {
@@ -1415,7 +1785,7 @@
 
     async function syncUserDocFromFirestore(user) {
       if (!user) {
-        userProfile = { name: "", dp: "", email: "" };
+        userProfile = { name: "", dp: "", email: "", bio: "" };
         accountCompletedLessons = new Set();
         return;
       }
@@ -1426,14 +1796,16 @@
         userProfile = {
           name: d.displayName || user.displayName || (user.email || "User").split("@")[0],
           dp: d.photoURL || user.photoURL || "",
-          email: user.email || d.email || ""
+          email: user.email || d.email || "",
+          bio: d.bio || ""
         };
         accountCompletedLessons = new Set(Array.isArray(d.completedLessons) ? d.completedLessons : []);
       } else {
         userProfile = {
           name: user.displayName || (user.email || "User").split("@")[0],
           dp: user.photoURL || "",
-          email: user.email || ""
+          email: user.email || "",
+          bio: ""
         };
         accountCompletedLessons = new Set();
         await setDoc(userRef, {
@@ -1441,6 +1813,10 @@
           displayName: userProfile.name,
           email: userProfile.email,
           photoURL: userProfile.dp,
+          bio: "",
+          subscribers: [],
+          subscriptions: [],
+          adminHeart: false,
           completedLessons: [],
           createdAt: serverTimestamp(),
           updatedAt: serverTimestamp()
@@ -1620,7 +1996,24 @@
       return VIDEO_CATEGORIES.includes(clean) ? clean : "Other";
     }
 
-    function makeAvatar(name, logoUrl) {
+    function getUserHasAdminHeart(uid) {
+      if (!uid) return false;
+      const u = allUsersMap.get(uid);
+      return Boolean(u && u.adminHeart);
+    }
+
+    function makeAvatar(name, logoUrl, options = {}) {
+      const { uid = "", size = "", clickable = false, showHeart = false } = options;
+      const wrap = document.createElement("div");
+      wrap.className = "avatar-wrap" + (size ? " " + size : "");
+      if (clickable && uid) {
+        wrap.title = `View ${name || "User"}'s profile`;
+        wrap.addEventListener("click", (e) => {
+          e.stopPropagation();
+          openUserProfileModal(uid, name, logoUrl);
+        });
+      }
+
       const initial = ((name || "U").trim().charAt(0) || "U").toUpperCase();
       if (logoUrl && isSafeUrl(logoUrl)) {
         const img = document.createElement("img");
@@ -1633,12 +2026,24 @@
           fb.textContent = initial;
           img.replaceWith(fb);
         };
-        return img;
+        wrap.appendChild(img);
+      } else {
+        const fb = document.createElement("div");
+        fb.className = "avatar-fallback";
+        fb.textContent = initial;
+        wrap.appendChild(fb);
       }
-      const fb = document.createElement("div");
-      fb.className = "avatar-fallback";
-      fb.textContent = initial;
-      return fb;
+
+      const hasHeart = showHeart || getUserHasAdminHeart(uid);
+      if (hasHeart) {
+        const heart = document.createElement("span");
+        heart.className = "admin-heart-badge";
+        heart.title = "Admin Heart ❤️";
+        heart.textContent = "❤️";
+        wrap.appendChild(heart);
+      }
+
+      return wrap;
     }
 
     function formatTime(ts) {
@@ -1660,6 +2065,276 @@
       }
       return null;
     }
+
+    /* ============ COMMUNITY, SUBSCRIBE, ADMIN HEART & USER PROFILE MODAL ============ */
+    const userProfileModal = document.getElementById("userProfileModal");
+
+    document.getElementById("closeUserProfileBtn").addEventListener("click", () => {
+      activeViewedProfileUid = null;
+      userProfileModal.classList.remove("open");
+    });
+
+    document.getElementById("editMyBioQuickBtn").addEventListener("click", () => {
+      if (!requireSignedIn("edit your bio")) return;
+      openUserAuthModal();
+      setTimeout(() => {
+        const bioEl = document.getElementById("profileBioEdit");
+        if (bioEl) bioEl.focus();
+      }, 150);
+    });
+
+    async function toggleSubscribeUser(targetUid) {
+      if (!requireSignedIn("subscribe to members")) return;
+      if (!targetUid || targetUid === currentUser.uid) return;
+      const targetUser = allUsersMap.get(targetUid);
+      const subs = targetUser && Array.isArray(targetUser.subscribers) ? targetUser.subscribers : [];
+      const isSubscribed = subs.includes(currentUser.uid);
+
+      try {
+        await updateDoc(doc(db, "users", targetUid), {
+          subscribers: isSubscribed ? arrayRemove(currentUser.uid) : arrayUnion(currentUser.uid)
+        });
+        await setDoc(doc(db, "users", currentUser.uid), {
+          subscriptions: isSubscribed ? arrayRemove(targetUid) : arrayUnion(targetUid)
+        }, { merge: true });
+      } catch (err) {
+        alert("Subscribe action failed: " + err.message);
+      }
+    }
+
+    async function toggleAdminHeart(targetUid) {
+      if (!isAdmin) return alert("Only Admin can give or remove hearts.");
+      if (!targetUid) return;
+      const targetUser = allUsersMap.get(targetUid);
+      const nextHeart = !(targetUser && targetUser.adminHeart);
+      try {
+        await setDoc(doc(db, "users", targetUid), {
+          adminHeart: nextHeart,
+          updatedAt: serverTimestamp()
+        }, { merge: true });
+      } catch (err) {
+        alert("Admin heart action failed: " + err.message);
+      }
+    }
+
+    function renderProfileModalContent(uid, fallbackName = "User", fallbackDp = "") {
+      const u = allUsersMap.get(uid) || {};
+      const name = u.displayName || fallbackName || "Member";
+      const dp = u.photoURL || fallbackDp || "";
+      const bio = (u.bio || "").trim();
+      const subs = Array.isArray(u.subscribers) ? u.subscribers : [];
+      const hasHeart = Boolean(u.adminHeart);
+      const isSubscribed = Boolean(currentUser && subs.includes(currentUser.uid));
+
+      const avBox = document.getElementById("viewProfileAvatarBox");
+      avBox.innerHTML = "";
+      avBox.appendChild(makeAvatar(name, dp, { uid, size: "xl", showHeart: hasHeart }));
+
+      document.getElementById("viewProfileName").textContent = name;
+      document.getElementById("viewProfileSubs").textContent = `${subs.length} Subscriber${subs.length === 1 ? "" : "s"}`;
+      document.getElementById("viewProfileHeartTag").style.display = hasHeart ? "inline-flex" : "none";
+      document.getElementById("viewProfileBio").textContent = bio || "No bio added yet.";
+
+      const actions = document.getElementById("viewProfileActions");
+      actions.innerHTML = "";
+
+      if (uid && (!currentUser || currentUser.uid !== uid)) {
+        const subBtn = document.createElement("button");
+        subBtn.type = "button";
+        subBtn.className = "btn " + (isSubscribed ? "btn-liked" : "btn-primary");
+        subBtn.textContent = isSubscribed ? "Subscribed ✓" : "Subscribe";
+        subBtn.addEventListener("click", () => toggleSubscribeUser(uid));
+        actions.appendChild(subBtn);
+      }
+
+      if (isAdmin && uid) {
+        const heartBtn = document.createElement("button");
+        heartBtn.type = "button";
+        heartBtn.className = "btn btn-heart" + (hasHeart ? " given" : "");
+        heartBtn.textContent = hasHeart ? "Remove Heart ❤️" : "Give Heart ❤️";
+        heartBtn.addEventListener("click", () => toggleAdminHeart(uid));
+        actions.appendChild(heartBtn);
+      }
+    }
+
+    async function openUserProfileModal(uid, fallbackName = "User", fallbackDp = "") {
+      if (!uid) return;
+      activeViewedProfileUid = uid;
+      renderProfileModalContent(uid, fallbackName, fallbackDp);
+      userProfileModal.classList.add("open");
+
+      try {
+        const snap = await getDoc(doc(db, "users", uid));
+        if (snap.exists()) {
+          allUsersMap.set(uid, { uid, ...snap.data() });
+          if (activeViewedProfileUid === uid) {
+            renderProfileModalContent(uid, fallbackName, fallbackDp);
+          }
+        }
+      } catch {}
+    }
+
+    function renderCommunityGrid() {
+      const grid = document.getElementById("communityGrid");
+      const emptyEl = document.getElementById("emptyCommunity");
+      if (!grid || !emptyEl) return;
+
+      const qText = (document.getElementById("searchUsersInput").value || "").trim().toLowerCase();
+      const users = Array.from(allUsersMap.values()).filter((u) => {
+        if (!qText) return true;
+        return (u.displayName || "").toLowerCase().includes(qText) ||
+               (u.bio || "").toLowerCase().includes(qText);
+      });
+
+      users.sort((a, b) => {
+        const heartDiff = Number(Boolean(b.adminHeart)) - Number(Boolean(a.adminHeart));
+        if (heartDiff !== 0) return heartDiff;
+        const subA = Array.isArray(a.subscribers) ? a.subscribers.length : 0;
+        const subB = Array.isArray(b.subscribers) ? b.subscribers.length : 0;
+        return subB - subA;
+      });
+
+      grid.innerHTML = "";
+      emptyEl.style.display = users.length ? "none" : "block";
+
+      users.forEach((u) => {
+        const uid = u.uid;
+        const name = u.displayName || "Member";
+        const dp = u.photoURL || "";
+        const bio = (u.bio || "").trim();
+        const subs = Array.isArray(u.subscribers) ? u.subscribers : [];
+        const hasHeart = Boolean(u.adminHeart);
+        const isSelf = Boolean(currentUser && currentUser.uid === uid);
+        const isSubscribed = Boolean(currentUser && subs.includes(currentUser.uid));
+
+        const card = document.createElement("div");
+        card.className = "user-card";
+
+        const head = document.createElement("div");
+        head.className = "user-card-head";
+        head.appendChild(makeAvatar(name, dp, { uid, size: "lg", clickable: true, showHeart: hasHeart }));
+
+        const meta = document.createElement("div");
+        meta.className = "user-card-meta";
+        const nameEl = document.createElement("div");
+        nameEl.className = "user-card-name clickable-author";
+        nameEl.textContent = name;
+        nameEl.addEventListener("click", () => openUserProfileModal(uid, name, dp));
+
+        const subEl = document.createElement("div");
+        subEl.className = "user-card-subs";
+        subEl.textContent = `${subs.length} Subscriber${subs.length === 1 ? "" : "s"}`;
+
+        meta.appendChild(nameEl);
+        meta.appendChild(subEl);
+        head.appendChild(meta);
+
+        const bioEl = document.createElement("div");
+        bioEl.className = "user-card-bio";
+        bioEl.textContent = bio || "No bio added yet.";
+
+        const actions = document.createElement("div");
+        actions.className = "user-card-actions";
+
+        if (!isSelf) {
+          const subBtn = document.createElement("button");
+          subBtn.type = "button";
+          subBtn.className = "btn " + (isSubscribed ? "btn-liked" : "btn-primary");
+          subBtn.textContent = isSubscribed ? "Subscribed ✓" : "Subscribe";
+          subBtn.addEventListener("click", () => toggleSubscribeUser(uid));
+          actions.appendChild(subBtn);
+        }
+
+        const viewBtn = document.createElement("button");
+        viewBtn.type = "button";
+        viewBtn.className = "btn btn-outline";
+        viewBtn.textContent = "View Profile";
+        viewBtn.addEventListener("click", () => openUserProfileModal(uid, name, dp));
+        actions.appendChild(viewBtn);
+
+        if (isAdmin) {
+          const heartBtn = document.createElement("button");
+          heartBtn.type = "button";
+          heartBtn.className = "btn btn-heart" + (hasHeart ? " given" : "");
+          heartBtn.textContent = hasHeart ? "Remove Heart" : "Give Heart ❤️";
+          heartBtn.addEventListener("click", () => toggleAdminHeart(uid));
+          actions.appendChild(heartBtn);
+        }
+
+        card.appendChild(head);
+        card.appendChild(bioEl);
+        card.appendChild(actions);
+        grid.appendChild(card);
+      });
+    }
+
+    document.getElementById("searchUsersInput").addEventListener("input", renderCommunityGrid);
+
+    onSnapshot(collection(db, "users"), (snap) => {
+      allUsersMap.clear();
+      snap.forEach((d) => {
+        allUsersMap.set(d.id, { uid: d.id, ...d.data() });
+      });
+      renderCommunityGrid();
+      if (activeViewedProfileUid && userProfileModal.classList.contains("open")) {
+        renderProfileModalContent(activeViewedProfileUid);
+      }
+      if (latestLiveSnap) renderLiveCommentsSnap(latestLiveSnap);
+    }, () => {});
+
+    /* ============ BIO VALIDATION (200 WORDS MAX, STRICT NO LINK/BAD WORD) ============ */
+    const profileBioEdit = document.getElementById("profileBioEdit");
+    const bioWordCount = document.getElementById("bioWordCount");
+    const bioWordCounterRow = document.getElementById("bioWordCounterRow");
+    const bioValidationErr = document.getElementById("bioValidationErr");
+    const saveProfileSubmitBtn = document.getElementById("saveProfileSubmitBtn");
+
+    function validateBioLive() {
+      let val = profileBioEdit.value;
+      const wordsArr = val.trim() ? val.trim().split(/\s+/).filter(Boolean) : [];
+      let wCount = wordsArr.length;
+
+      if (wCount > BIO_MAX_WORDS) {
+        val = wordsArr.slice(0, BIO_MAX_WORDS).join(" ");
+        profileBioEdit.value = val;
+        wCount = BIO_MAX_WORDS;
+        bioWordCounterRow.classList.add("over");
+        bioValidationErr.textContent = `Maximum ${BIO_MAX_WORDS} words allowed! Extra words trimmed.`;
+        bioWordCount.textContent = `${wCount} / ${BIO_MAX_WORDS} words`;
+        saveProfileSubmitBtn.disabled = false;
+        return true;
+      }
+
+      bioWordCount.textContent = `${wCount} / ${BIO_MAX_WORDS} words`;
+      bioWordCounterRow.classList.remove("over");
+
+      if (val.trim()) {
+        if (containsLink(val)) {
+          bioValidationErr.textContent = "Links are not allowed in bio data!";
+          saveProfileSubmitBtn.disabled = true;
+          return false;
+        }
+        if (containsBadWord(val)) {
+          bioValidationErr.textContent = "Bad words / profanity are not allowed in bio data!";
+          saveProfileSubmitBtn.disabled = true;
+          return false;
+        }
+      }
+
+      bioValidationErr.textContent = "";
+      saveProfileSubmitBtn.disabled = false;
+      return true;
+    }
+
+    profileBioEdit.addEventListener("input", validateBioLive);
+    profileBioEdit.addEventListener("paste", (e) => {
+      const pasted = (e.clipboardData || window.clipboardData).getData("text");
+      if (containsLink(pasted) || containsBadWord(pasted)) {
+        e.preventDefault();
+        bioValidationErr.textContent = "Blocked paste: Links and bad words are not allowed in bio!";
+        saveProfileSubmitBtn.disabled = true;
+      }
+    });
 
     /* SOFTWARE DOWNLOADS */
     function getAllSoftware() {
@@ -1802,9 +2477,16 @@
         document.getElementById("accountProfileEmail").textContent = currentUser.email || "Signed-in account";
         document.getElementById("profileNameEdit").value = getAccountName();
         document.getElementById("profilePhotoEdit").value = getAccountDp();
+        profileBioEdit.value = userProfile.bio || "";
+        validateBioLive();
+
         const avBox = document.getElementById("accountProfileAvatar");
         avBox.innerHTML = "";
-        avBox.appendChild(makeAvatar(getAccountName(), getAccountDp()));
+        avBox.appendChild(makeAvatar(getAccountName(), getAccountDp(), {
+          uid: currentUser.uid,
+          size: "lg",
+          showHeart: getUserHasAdminHeart(currentUser.uid)
+        }));
       } else {
         title.textContent = "Sign In to VEDA HUB";
         authSignedOutView.style.display = "grid";
@@ -1871,6 +2553,10 @@
             displayName: dName,
             email,
             photoURL: "",
+            bio: "",
+            subscribers: [],
+            subscriptions: [],
+            adminHeart: false,
             completedLessons: [],
             createdAt: serverTimestamp(),
             updatedAt: serverTimestamp()
@@ -1890,21 +2576,30 @@
       if (!currentUser) return;
       const newName = document.getElementById("profileNameEdit").value.trim();
       const newDp = document.getElementById("profilePhotoEdit").value.trim();
+      const newBio = profileBioEdit.value.trim();
+
       if (!newName || !validateUserText(newName, "Display name")) return;
       if (newDp && !isSafeUrl(newDp)) return alert("Enter a valid image URL or pick a photo from gallery.");
+      if (countWords(newBio) > BIO_MAX_WORDS) return alert(`Bio cannot exceed ${BIO_MAX_WORDS} words.`);
+      if (newBio && !validateBioLive()) return;
+      if (newBio && (containsLink(newBio) || containsBadWord(newBio))) {
+        return alert("Links and bad words are strictly not allowed in bio data.");
+      }
 
       try {
         await setDoc(doc(db, "users", currentUser.uid), {
           displayName: newName,
           photoURL: newDp,
+          bio: newBio,
           updatedAt: serverTimestamp()
         }, { merge: true });
         await updateProfile(currentUser, { displayName: newName, photoURL: newDp || null }).catch(() => {});
         userProfile.name = newName;
         userProfile.dp = newDp;
+        userProfile.bio = newBio;
         updateTopAuthButtons();
         refreshAuthModalUI();
-        document.getElementById("accountStatusMsg").textContent = "Profile saved to your account.";
+        document.getElementById("accountStatusMsg").textContent = "Profile & Bio saved to your account!";
       } catch (err) {
         alert("Failed to update profile: " + err.message);
       }
@@ -2077,15 +2772,18 @@
       rows.forEach((c) => {
         const item = document.createElement("div");
         item.className = "comment-item" + (c.pinned ? " is-pinned" : "");
-        item.appendChild(makeAvatar(c.authorName, c.authorDp));
+        item.appendChild(makeAvatar(c.authorName, c.authorDp, { uid: c.senderId, clickable: true }));
 
         const main = document.createElement("div");
         main.className = "comment-main";
         const meta = document.createElement("div");
         meta.className = "comment-meta";
         const author = document.createElement("span");
-        author.className = "comment-author";
+        author.className = "comment-author clickable-author";
         author.textContent = (c.pinned ? "📌 " : "") + (c.authorName || "User");
+        if (c.senderId) {
+          author.addEventListener("click", () => openUserProfileModal(c.senderId, c.authorName, c.authorDp));
+        }
 
         const right = document.createElement("div");
         right.style.display = "flex";
@@ -2193,17 +2891,13 @@
             heading: "1. Clean Functions & Edge Cases",
             text: "Break logic into small functions and handle empty or unexpected inputs safely.",
             image: "",
-            code: `function cleanText(val) {
-  return typeof val === "string" ? val.trim() : "";
-}`
+            code: `function cleanText(val) {\n  return typeof val === "string" ? val.trim() : "";\n}`
           },
           {
             heading: "2. Async/Await & Error Handling",
             text: "Use try/catch around asynchronous calls so network issues never crash your UI.",
             image: "",
-            code: `async function loadData(fn) {
-  try { return await fn(); } catch (e) { return null; }
-}`
+            code: `async function loadData(fn) {\n  try { return await fn(); } catch (e) { return null; }\n}`
           }
         ]
       },
@@ -2217,14 +2911,7 @@
             heading: "1. Digital & Analog Pins",
             text: "Use pinMode for digital I/O and analogRead (0–1023) for sensors and joysticks.",
             image: "",
-            code: `void setup() {
-  Serial.begin(9600);
-  pinMode(13, OUTPUT);
-}
-void loop() {
-  Serial.println(analogRead(A0));
-  delay(100);
-}`
+            code: `void setup() {\n  Serial.begin(9600);\n  pinMode(13, OUTPUT);\n}\nvoid loop() {\n  Serial.println(analogRead(A0));\n  delay(100);\n}`
           }
         ]
       },
@@ -2238,8 +2925,7 @@ void loop() {
             heading: "1. Shell & System Checks",
             text: "Inspect system health, permissions, and running processes directly from the terminal.",
             image: "",
-            code: `ls -la
-uptime && df -h`
+            code: `ls -la\nuptime && df -h`
           }
         ]
       },
@@ -2253,9 +2939,7 @@ uptime && df -h`
             heading: "1. Dictionaries & JSON",
             text: "Use dictionaries for fast lookups and the json module for structured data storage.",
             image: "",
-            code: `import json
-data = {"track": "python", "active": True}
-print(json.dumps(data, indent=2))`
+            code: `import json\ndata = {"track": "python", "active": True}\nprint(json.dumps(data, indent=2))`
           }
         ]
       },
@@ -2269,8 +2953,7 @@ print(json.dumps(data, indent=2))`
             heading: "1. Authorized Scope & Diagnostics",
             text: "Always work within authorized targets and labs, and verify network or file details methodically.",
             image: "",
-            code: `ip a
-ping -c 2 127.0.0.1`
+            code: `ip a\nping -c 2 127.0.0.1`
           }
         ]
       }
@@ -2995,12 +3678,16 @@ ping -c 2 127.0.0.1`
       updateMuteUI();
       syncLiveLikeButtonUI();
       renderMediaLists();
+      renderCommunityGrid();
       renderSoftwareDownloads();
       renderMutedList();
       renderCourseSidebar();
       renderCourseReader();
       if (latestLiveSnap) renderLiveCommentsSnap(latestLiveSnap);
       if (userAuthModal.classList.contains("open")) refreshAuthModalUI();
+      if (activeViewedProfileUid && userProfileModal.classList.contains("open")) {
+        renderProfileModalContent(activeViewedProfileUid);
+      }
     });
 
     /* PERSONAL CHAT */
@@ -3063,15 +3750,18 @@ ping -c 2 127.0.0.1`
         const isMine = currentUser && m.senderId === currentUser.uid;
         const row = document.createElement("div");
         row.className = "chat-msg" + (isMine ? " mine" : "");
-        row.appendChild(makeAvatar(m.senderName, m.senderLogo));
+        row.appendChild(makeAvatar(m.senderName, m.senderLogo, { uid: m.senderId, clickable: true }));
 
         const main = document.createElement("div");
         main.className = "comment-main";
         const meta = document.createElement("div");
         meta.className = "comment-meta";
         const author = document.createElement("span");
-        author.className = "comment-author";
+        author.className = "comment-author clickable-author";
         author.textContent = m.senderName || "Member";
+        if (m.senderId) {
+          author.addEventListener("click", () => openUserProfileModal(m.senderId, m.senderName, m.senderLogo));
+        }
 
         const controls = document.createElement("div");
         controls.style.display = "flex";
@@ -3560,7 +4250,7 @@ ping -c 2 127.0.0.1`
             rows.forEach((c) => {
               const item = document.createElement("div");
               item.className = "comment-item" + (c.pinned ? " is-pinned" : "");
-              item.appendChild(makeAvatar(c.authorName, c.authorDp));
+              item.appendChild(makeAvatar(c.authorName, c.authorDp, { uid: c.senderId, clickable: true }));
 
               const main = document.createElement("div");
               main.className = "comment-main";
@@ -3568,8 +4258,11 @@ ping -c 2 127.0.0.1`
               meta.className = "comment-meta";
 
               const author = document.createElement("span");
-              author.className = "comment-author";
+              author.className = "comment-author clickable-author";
               author.textContent = (c.pinned ? "📌 " : "") + (c.authorName || "User");
+              if (c.senderId) {
+                author.addEventListener("click", () => openUserProfileModal(c.senderId, c.authorName, c.authorDp));
+              }
 
               const right = document.createElement("div");
               right.style.display = "flex";
